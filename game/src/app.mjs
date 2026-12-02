@@ -1,0 +1,27 @@
+// Web-standard Request/Response boundary; can later be adapted to Workers.
+const headers = {
+  'Content-Security-Policy': "default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
+  'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+};
+const json = (value, status = 200, extra = {}) => new Response(JSON.stringify(value), {status, headers: {...headers, 'Content-Type': 'application/json; charset=utf-8', ...extra}});
+export async function handle(request, { health, assets, origin }) {
+  try {
+    const url = new URL(request.url);
+    if (url.origin !== origin) return json({error:'invalid_origin'}, 403);
+    if (request.headers.has('origin') && request.headers.get('origin') !== origin) return json({error:'invalid_origin'}, 403);
+    if (request.method !== 'GET') return json({error:'method_not_allowed'}, 405, {Allow:'GET'});
+    if (url.pathname === '/api/health') {
+      const ready = await health();
+      return ready === true ? json({status:'ok', stage:1, database:'ready'}) : json({status:'unavailable'}, 503);
+    }
+    if (Object.hasOwn(assets, url.pathname)) {
+      const asset = assets[url.pathname];
+      return new Response(asset.body, {headers:{...headers, 'Content-Type':asset.type}});
+    }
+    return json({error:'not_found'}, 404);
+  } catch {
+    return json({error:'service_unavailable'}, 503);
+  }
+}
