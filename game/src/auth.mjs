@@ -14,11 +14,15 @@ function readToken(request) {
   const token=matches[0].slice(cookieName.length+1);
   return /^[a-f0-9]{64}$/.test(token) ? token : null;
 }
+export function authenticatedAccount(db,request,clock=Date.now) {
+  const token=readToken(request);
+  return token ? db.prepare('SELECT c.account_id AS id,c.username FROM sessions s JOIN credentials c ON c.account_id=s.account_id WHERE s.token_hash=? AND s.expires_at>?').get(digest(token),clock()) : null;
+}
 export function createAuth(db,{clock=Date.now}={}) {
   // Loopback-only, process-wide bounds; reset on restart. No unbounded per-user map.
   let windowStart=clock(), attempts=0, active=0;
   const reserve=()=>{const now=clock();if(now-windowStart>=60000){windowStart=now;attempts=0;}if(attempts>=20||active>=2)return false;attempts++;active++;return true;};
-  const account = request => {const token=readToken(request);return token ? db.prepare('SELECT c.account_id AS id,c.username FROM sessions s JOIN credentials c ON c.account_id=s.account_id WHERE s.token_hash=? AND s.expires_at>?').get(digest(token),clock()) : null;};
+  const account = request => authenticatedAccount(db,request,clock);
   const transact = fn => {db.exec('BEGIN IMMEDIATE');try{const result=fn();db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}};
   return async function auth(request,path,json) {
     if(path==='/api/auth/me') {

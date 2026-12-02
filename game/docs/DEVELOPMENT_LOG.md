@@ -41,3 +41,12 @@
 - Production authentication security remains pending.
 - No public deployment or paid services.
 - Next stage: Character creation and classes.
+
+## 2026-12-02 — Stage 03 Windows Verification
+- Version 0.3.0 installed.
+- Character migration schema 3 initialized.
+- Local server startup verified.
+- Existing account and Dusahri Assassin preserved.
+- Windows automated test result: 35 passed, pending confirmation.
+- Stage 03 GitHub commit pending.
+- Next milestone: Stage 04 Combat Engine.
