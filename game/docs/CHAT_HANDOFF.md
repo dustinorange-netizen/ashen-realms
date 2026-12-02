@@ -29,3 +29,16 @@
 - Account security and GitHub push pending.
 - Next milestone: Stage 02 Authentication.
 - No public deployment or paid services.
+
+## 2026-12-02 - Stage 02 Windows Verification
+- Version: 0.2.0
+- Baseline Git commit: 9743e30
+- Work PC automated tests: 24 passed, 0 failed.
+- Development HTTP checks: 12 passed.
+- Database schema 2 initialized.
+- Test player registration and login verified.
+- Browser refresh, logout and re-login verified.
+- Stage 02 local verification: PASS.
+- Production authentication security remains pending.
+- No public deployment or paid services.
+- Next stage: Character creation and classes.

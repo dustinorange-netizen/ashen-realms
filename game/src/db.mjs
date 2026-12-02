@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const defaultDbPath = resolve(root, 'data', 'ashen-local.sqlite');
 const migration = readFileSync(new URL('../migrations/001_foundation.sql', import.meta.url), 'utf8');
+const authMigration = readFileSync(new URL('../migrations/002_auth.sql', import.meta.url), 'utf8');
 export function openDatabase(path = defaultDbPath) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
@@ -13,8 +14,12 @@ export function openDatabase(path = defaultDbPath) {
     db.exec('BEGIN IMMEDIATE');
     const exists = db.prepare("SELECT 1 AS present FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'").get();
     if (!exists) db.exec(migration);
-    const versions = db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
-    if (versions.length !== 1 || versions[0].version !== 1) throw new Error('Unsupported database schema');
+    let versions = db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    if (versions.length === 1 && versions[0].version === 1) {
+      db.exec(authMigration);
+      versions = db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length !== 2 || versions[0].version !== 1 || versions[1].version !== 2) throw new Error('Unsupported database schema');
     db.exec('COMMIT');
     return db;
   } catch (error) {

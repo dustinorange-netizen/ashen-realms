@@ -1,8 +1,6 @@
-const status = document.getElementById('status');
-(async () => {
-  try {
-    const response = await fetch('/api/health',{cache:'no-store'});
-    const result = await response.json();
-    status.textContent = response.ok && result.database === 'ready' ? 'Local server and database ready.' : 'Local database unavailable.';
-  } catch { status.textContent = 'Cannot reach local server.'; }
-})();
+const $=id=>document.getElementById(id);
+const form=$('auth-form'), message=$('message'), buttons=[...document.querySelectorAll('button')];
+async function refresh(){const response=await fetch('/api/auth/me');if(response.status===401){form.hidden=false;$('signed-in').hidden=true;return;}if(!response.ok)throw new Error('Unavailable');const {account}=await response.json();$('account').textContent=`Signed in as ${account.username}`;form.hidden=true;$('signed-in').hidden=false;}
+async function action(kind){if(kind!=='logout'&&!form.reportValidity())return;buttons.forEach(b=>b.disabled=true);message.textContent='Working…';try{const body=kind==='logout'?{}:{username:$('username').value,password:$('password').value};const response=await fetch(`/api/auth/${kind}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const result=await response.json();$('password').value='';if(!response.ok){message.textContent=({invalid_credentials:'Incorrect username or password.',username_unavailable:'Username unavailable.',try_again_later:'Too many attempts. Try again in a minute.',invalid_input:'Check username and password requirements.'})[result.error]??'Request failed.';return;}message.textContent=kind==='register'?'Account created. Sign in with your password.':kind==='login'?'Welcome, adventurer.':'Signed out.';await refresh();}catch{message.textContent='Local service unavailable.';}finally{buttons.forEach(b=>b.disabled=false);}}
+form.addEventListener('submit',e=>{e.preventDefault();action('login');});$('register').addEventListener('click',()=>action('register'));$('logout').addEventListener('click',()=>action('logout'));
+(async()=>{try{const response=await fetch('/api/health');const result=await response.json();$('status').textContent=response.ok&&result.database==='ready'?'Local server and database ready.':'Local database unavailable.';await refresh();}catch{$('status').textContent='Cannot reach local server.';}})();
