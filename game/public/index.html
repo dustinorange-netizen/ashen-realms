@@ -1,1 +1,54 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ashen Realms | Development</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head><body><main><p class="kicker">ORANGEHOBBIES · PRIVATE DEVELOPMENT</p><h1>Ashen Realms</h1><p class="subtitle">Your legend begins here.</p><section><p class="kicker">STAGE 03 / CHARACTER FOUNDATION</p><h2>Adventurer access</h2><p id="status" role="status">Checking local database…</p><form id="auth-form"><label for="username">Username</label><input id="username" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]+"><label for="password">Password (at least 12 characters)</label><input id="password" type="password" autocomplete="current-password" required minlength="12" maxlength="256"><div class="actions"><button id="login" type="submit">Sign in</button><button id="register" type="button">Create account</button></div></form><div id="signed-in" hidden><p id="account"></p><button id="logout" type="button">Sign out</button><div id="characters-panel"><h2>Your adventurers</h2><p id="slots" class="muted"></p><div id="roster"></div><form id="character-form"><h3>Create a character</h3><label for="character-name">Character name (3–24 letters, numbers or underscores; starts with a letter)</label><input id="character-name" required minlength="3" maxlength="24" pattern="[A-Za-z][A-Za-z0-9_]{2,23}"><label for="class-id">Choose a class</label><select id="class-id" required></select><div id="class-preview" class="class-preview"></div><button type="submit">Create adventurer</button></form><p id="character-message" role="status"></p></div></div><p id="message" role="status"></p><p class="muted">Local test accounts only. Use a unique throwaway password. No combat, multiplayer or public access.</p></section><footer>Version 0.3.0 · Local build</footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ashen Realms | Development</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="kicker">ORANGEHOBBIES · PRIVATE DEVELOPMENT</p>
+    <h1>Ashen Realms</h1>
+    <p class="subtitle">The Ashen Wilds are waiting.</p>
+    <section>
+      <p class="kicker">STAGE 04 / COMBAT ENGINE</p>
+      <h2>Adventurer access</h2>
+      <p id="status" role="status">Checking local database…</p>
+      <form id="auth-form">
+        <label for="username">Username</label>
+        <input id="username" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]+">
+        <label for="password">Password (at least 12 characters)</label>
+        <input id="password" type="password" autocomplete="current-password" required minlength="12" maxlength="256">
+        <div class="actions">
+          <button id="login" type="submit">Sign in</button>
+          <button id="register" type="button">Create account</button>
+        </div>
+      </form>
+      <div id="signed-in" hidden>
+        <p id="account"></p>
+        <button id="logout" type="button">Sign out</button>
+        <div id="characters-panel">
+          <h2>Your adventurers</h2>
+          <p id="slots" class="muted"></p>
+          <div id="roster"></div>
+          <form id="character-form">
+            <h3>Create a character</h3>
+            <label for="character-name">Character name (3–24 letters, numbers or underscores; starts with a letter)</label>
+            <input id="character-name" required minlength="3" maxlength="24" pattern="[A-Za-z][A-Za-z0-9_]{2,23}">
+            <label for="class-id">Choose a class</label>
+            <select id="class-id" required></select>
+            <div id="class-preview" class="class-preview"></div>
+            <button type="submit">Create adventurer</button>
+          </form>
+          <p id="character-message" role="status"></p>
+        </div>
+      </div>
+      <p id="message" role="status"></p>
+      <p class="muted">Local development only. Combat, XP, gold and character health are saved in the local database. No public access or multiplayer yet.</p>
+    </section>
+    <footer>Version 0.4.0 · Local build · Stage 04 Combat Engine</footer>
+  </main>
+</body>
+</html>

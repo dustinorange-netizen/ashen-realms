@@ -51,3 +51,21 @@
 - Windows automated test result: 35 passed, pending confirmation.
 - Stage 03 GitHub commit pending.
 - Next milestone: Stage 04 Combat Engine.
+
+
+## 2026-12-02 — Stage 03 Commit Confirmation
+- User screenshot confirms Stage 03 Windows automated tests: 35 passed, 0 failed.
+- Stage 03 commit d531c9f: "Stage 03: Verified character creation and persistence".
+- Push completed successfully; origin/main and local HEAD synchronized at d531c9f.
+- Stage 03 is committed. Existing local database is not in Git.
+
+## 2026-12-02 — Stage 04 v0.4.0 Candidate
+- Source basis: exact `ashen-realms-stage03-source.zip` uploaded in this conversation; actual Stage 03 modules/tests/docs inspected before coding.
+- Stage 04 implements local server-authoritative turn-based combat, five starter enemies, six class-specific abilities, persistent health/mana, XP/gold rewards, leveling, flee, defeat and recovery.
+- Added additive schema 004; existing account/session/character/progression rows are preserved. Migration initializes current characters at their derived max health/mana.
+- Added browser combat controls and persistent encounter display.
+- Build-environment test result: 52 passed, 0 failed on Node.js 22.16.0.
+- Live HTTP smoke: 7/7 checks passed on loopback (health, registration, login, character creation, encounter start, combat action and persisted encounter readback).
+- Stage 04 is a candidate only. Not yet installed on the user's Windows work computer; Windows tests and manual browser verification are pending.
+- Do not deploy. This is not yet an MMO: no multiplayer, chat, inventory, drops, final art, Cloudflare Worker/D1 adapter or production identity.
+- Next: install additive patch with server stopped and database backup, run Windows tests, migrate schema 004, sign in with existing local account, confirm Dusahri, play and verify a starter battle, then commit/push Stage 04.

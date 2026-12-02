@@ -7,6 +7,7 @@ export const defaultDbPath = resolve(root, 'data', 'ashen-local.sqlite');
 const migration = readFileSync(new URL('../migrations/001_foundation.sql', import.meta.url), 'utf8');
 const authMigration = readFileSync(new URL('../migrations/002_auth.sql', import.meta.url), 'utf8');
 const characterMigration = readFileSync(new URL('../migrations/003_characters.sql', import.meta.url), 'utf8');
+const combatMigration = readFileSync(new URL('../migrations/004_combat.sql', import.meta.url), 'utf8');
 export function openDatabase(path = defaultDbPath) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
@@ -24,7 +25,11 @@ export function openDatabase(path = defaultDbPath) {
       db.exec(characterMigration);
       versions = db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
     }
-    if (versions.length !== 3 || versions[0].version !== 1 || versions[1].version !== 2 || versions[2].version !== 3) throw new Error('Unsupported database schema');
+    if (versions.length === 3 && versions[0].version === 1 && versions[1].version === 2 && versions[2].version === 3) {
+      db.exec(combatMigration);
+      versions = db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length !== 4 || versions[0].version !== 1 || versions[1].version !== 2 || versions[2].version !== 3 || versions[3].version !== 4) throw new Error('Unsupported database schema');
     db.exec('COMMIT');
     return db;
   } catch (error) {

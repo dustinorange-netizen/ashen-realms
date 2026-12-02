@@ -17,13 +17,15 @@ export function characterView(row) {
   const maxHealth=50+vitality*10,maxMana=20+intelligence*8;
   return {id:row.id,name:row.name,classId:c.id,className:c.name,level:row.level,xp:row.xp,gold:row.gold,
     xpForNextLevel:row.level>=100?null:100*row.level,
-    stats:{strength,dexterity,intelligence,vitality,maxHealth,maxMana,health:maxHealth,mana:maxMana}};
+    stats:{strength,dexterity,intelligence,vitality,maxHealth,maxMana,
+      health:Math.max(0,Math.min(maxHealth,Number.isInteger(row.health)?row.health:maxHealth)),
+      mana:Math.max(0,Math.min(maxMana,Number.isInteger(row.mana)?row.mana:maxMana))}};
 }
 export function createCharacters(db,{clock=Date.now}={}) {
-  const list=db.prepare('SELECT id,name,class_id,level,xp,gold FROM characters WHERE account_id=? ORDER BY created_at,id');
+  const list=db.prepare('SELECT id,name,class_id,level,xp,gold,health,mana FROM characters WHERE account_id=? ORDER BY created_at,id');
   const byName=db.prepare('SELECT 1 FROM characters WHERE name=? COLLATE NOCASE');
-  const insert=db.prepare('INSERT INTO characters(id,account_id,name,class_id) VALUES (?,?,?,?)');
-  const read=db.prepare('SELECT id,name,class_id,level,xp,gold FROM characters WHERE id=? AND account_id=?');
+  const insert=db.prepare('INSERT INTO characters(id,account_id,name,class_id,health,mana) VALUES (?,?,?,?,?,?)');
+  const read=db.prepare('SELECT id,name,class_id,level,xp,gold,health,mana FROM characters WHERE id=? AND account_id=?');
   return async function characters(request,path,json) {
     if(path!=='/api/characters')return json({error:'not_found'},404);
     if(!['GET','POST'].includes(request.method))return json({error:'method_not_allowed'},405,{Allow:'GET, POST'});
@@ -42,7 +44,8 @@ export function createCharacters(db,{clock=Date.now}={}) {
     try {
       if(list.all(current.id).length>=maxCharacters){db.exec('ROLLBACK');return json({error:'character_limit'},409);}
       if(byName.get(body.name)){db.exec('ROLLBACK');return json({error:'name_unavailable'},409);}
-      const id=randomUUID();insert.run(id,current.id,body.name,body.classId);
+      const id=randomUUID(),definition=classes[body.classId];
+      insert.run(id,current.id,body.name,body.classId,50+definition.vitality*10,20+definition.intelligence*8);
       const result=characterView(read.get(id,current.id));db.exec('COMMIT');return json({character:result},201);
     }catch(error){try{db.exec('ROLLBACK');}catch{}throw error;}
   };

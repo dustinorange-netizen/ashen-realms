@@ -50,3 +50,20 @@
 - Windows automated test result: 35 passed, pending confirmation.
 - Stage 03 GitHub commit pending.
 - Next milestone: Stage 04 Combat Engine.
+
+
+## 2026-12-02 — Stage 03 Windows Commit Confirmation
+- User screenshot confirms Stage 03 automated tests: 35 passed, 0 failed.
+- Stage 03 commit: d531c9f — "Stage 03: Verified character creation and persistence".
+- Push to origin/main completed; local HEAD and origin/main both show d531c9f.
+- Stage 03 source, migration and handoff logs are committed. Local SQLite database remains excluded from Git.
+
+## 2026-12-02 — Stage 04 v0.4.0 Candidate Built
+- Built against the exact Stage 03 source ZIP supplied in this conversation.
+- Added migration 004 for persistent health/mana, combat encounters and idempotent request receipts.
+- Added server-authoritative turn-based combat, five starter enemies, six class abilities, attacks, enemy retaliation, critical/evasion rolls, flee, XP/gold rewards, leveling, defeat and recovery.
+- Added combat controls and event feedback to the local browser UI.
+- Automated verification on Node.js 22.16.0: 52 passed, 0 failed.
+- Live HTTP smoke: 7/7 checks passed (health, registration, login, character creation, encounter start, combat action and persisted encounter readback).
+- Windows installation, existing local database migration and manual browser combat verification pending.
+- No player database, credentials, Cloudflare resources or paid services included or created.

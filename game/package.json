@@ -1,8 +1,14 @@
 {
   "name": "ashen-realms",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.13.0" },
-  "scripts": { "start": "node src/server.mjs", "test": "node --test", "db:init": "node src/init-db.mjs" }
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test",
+    "db:init": "node src/init-db.mjs"
+  }
 }
