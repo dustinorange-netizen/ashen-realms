@@ -1,0 +1,2 @@
+Ashen Realms 0.9.3 | Frostveil Marches opening chapter
+Requires v0.9.2. Stop server and back up game/data. Merge game/ at repository root. No database files are included. Never run db:init. From game/ run npm.cmd test then npm.cmd start. Ctrl+F5 in browser. Schema 14 applies automatically. If startup fails, stop and preserve the backup; do not reset data.

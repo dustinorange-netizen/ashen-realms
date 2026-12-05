@@ -1,0 +1,267 @@
+{
+  "status": "development catalog; placeholder SVGs are installed; premium art pending",
+  "baseline": "0.7.1",
+  "starterRoute": "The Forsaken Path",
+  "zones": [
+    {
+      "id": "blackened_treeline",
+      "mapMarker": 1,
+      "name": "The Blackened Treeline",
+      "enemies": [
+        {
+          "id": "cinderback_boar",
+          "name": "Cinderback Boar",
+          "targetLevel": 4,
+          "role": "standard",
+          "artBrief": "Charred boar with ember-lit tusks; charging silhouette",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-cinderback_boar-placeholder.svg"
+        },
+        {
+          "id": "emberwing_harrier",
+          "name": "Emberwing Harrier",
+          "targetLevel": 4,
+          "role": "standard",
+          "artBrief": "Broad-winged raptor with scorched feathers; diving silhouette",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-emberwing_harrier-placeholder.svg"
+        },
+        {
+          "id": "blackbark_husk",
+          "name": "Blackbark Husk",
+          "targetLevel": 5,
+          "role": "standard",
+          "artBrief": "Walking tree husk with split bark and root hands",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-blackbark_husk-placeholder.svg"
+        },
+        {
+          "id": "briarhorn_stag",
+          "name": "Briarhorn Stag",
+          "targetLevel": 5,
+          "role": "standard",
+          "artBrief": "Corrupted stag with sprawling thorn antlers",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-briarhorn_stag-placeholder.svg"
+        },
+        {
+          "id": "dreadmaw_bear",
+          "name": "Dreadmaw Bear",
+          "targetLevel": 6,
+          "role": "guardian",
+          "artBrief": "Massive scarred bear with a coal-black mane",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-dreadmaw_bear-placeholder.svg"
+        }
+      ]
+    },
+    {
+      "id": "drowned_hollow",
+      "mapMarker": 2,
+      "name": "The Drowned Hollow",
+      "enemies": [
+        {
+          "id": "fen_leech",
+          "name": "Fen Leech",
+          "targetLevel": 6,
+          "role": "standard",
+          "artBrief": "Oversized segmented leech with lamprey jaws",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-fen_leech-placeholder.svg"
+        },
+        {
+          "id": "rotspore_crawler",
+          "name": "Rotspore Crawler",
+          "targetLevel": 6,
+          "role": "standard",
+          "artBrief": "Fungal insect with bulbous spore sacs",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-rotspore_crawler-placeholder.svg"
+        },
+        {
+          "id": "drowned_revenant",
+          "name": "Drowned Revenant",
+          "targetLevel": 7,
+          "role": "standard",
+          "artBrief": "Waterlogged undead with torn burial cloth and dripping armor",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-drowned_revenant-placeholder.svg"
+        },
+        {
+          "id": "bogscale_basilisk",
+          "name": "Bogscale Basilisk",
+          "targetLevel": 7,
+          "role": "standard",
+          "artBrief": "Low reptilian predator with mottled scales and crest",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-bogscale_basilisk-placeholder.svg"
+        },
+        {
+          "id": "mirehide_behemoth",
+          "name": "Mirehide Behemoth",
+          "targetLevel": 8,
+          "role": "guardian",
+          "artBrief": "Huge amphibian brute with mud-plated hide",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-mirehide_behemoth-placeholder.svg"
+        }
+      ]
+    },
+    {
+      "id": "fallen_ruins",
+      "mapMarker": 3,
+      "name": "Scavengers in the Ruins",
+      "enemies": [
+        {
+          "id": "ruin_skulker",
+          "name": "Ruin Skulker",
+          "targetLevel": 8,
+          "role": "standard",
+          "artBrief": "Masked scavenger with twin hooked knives",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-ruin_skulker-placeholder.svg"
+        },
+        {
+          "id": "ironbound_marauder",
+          "name": "Ironbound Marauder",
+          "targetLevel": 8,
+          "role": "standard",
+          "artBrief": "Heavy raider carrying a two-handed iron maul",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-ironbound_marauder-placeholder.svg"
+        },
+        {
+          "id": "ashen_crossbowman",
+          "name": "Ashen Crossbowman",
+          "targetLevel": 9,
+          "role": "standard",
+          "artBrief": "Armored ranged mercenary with mechanical crossbow",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-ashen_crossbowman-placeholder.svg"
+        },
+        {
+          "id": "hexbound_sentry",
+          "name": "Hexbound Sentry",
+          "targetLevel": 9,
+          "role": "standard",
+          "artBrief": "Ancient rune-powered stone construct",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-hexbound_sentry-placeholder.svg"
+        },
+        {
+          "id": "ruinblade_captain",
+          "name": "Ruinblade Captain",
+          "targetLevel": 10,
+          "role": "guardian",
+          "artBrief": "Armored captain with broad sword and damaged shield",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-ruinblade_captain-placeholder.svg"
+        }
+      ]
+    },
+    {
+      "id": "briars_and_bone",
+      "mapMarker": 4,
+      "name": "Briars and Bone",
+      "enemies": [
+        {
+          "id": "needlewing_moth",
+          "name": "Needlewing Moth",
+          "targetLevel": 10,
+          "role": "standard",
+          "artBrief": "Giant predatory moth with needle-like proboscis and torn wings",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-needlewing_moth-placeholder.svg"
+        },
+        {
+          "id": "bramble_gnasher",
+          "name": "Bramble Gnasher",
+          "targetLevel": 10,
+          "role": "standard",
+          "artBrief": "Low four-legged beast with tangled thorn hide and heavy jaws",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-bramble_gnasher-placeholder.svg"
+        },
+        {
+          "id": "vinebound_horror",
+          "name": "Vinebound Horror",
+          "targetLevel": 11,
+          "role": "standard",
+          "artBrief": "Tall vine-entangled humanoid with grasping roots",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-vinebound_horror-placeholder.svg"
+        },
+        {
+          "id": "thornback_mantis",
+          "name": "Thornback Mantis",
+          "targetLevel": 11,
+          "role": "standard",
+          "artBrief": "Angular mantis with barbed scythe forelimbs",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-thornback_mantis-placeholder.svg"
+        },
+        {
+          "id": "briarheart_colossus",
+          "name": "Briarheart Colossus",
+          "targetLevel": 12,
+          "role": "guardian",
+          "artBrief": "Towering root-and-stone guardian with glowing heartwood",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-briarheart_colossus-placeholder.svg"
+        }
+      ]
+    },
+    {
+      "id": "forgotten_barrow",
+      "mapMarker": 5,
+      "name": "The Forgotten Barrow",
+      "enemies": [
+        {
+          "id": "barrow_wraith",
+          "name": "Barrow Wraith",
+          "targetLevel": 12,
+          "role": "standard",
+          "artBrief": "Tattered floating spirit with spectral hands",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-barrow_wraith-placeholder.svg"
+        },
+        {
+          "id": "crypt_scarab",
+          "name": "Crypt Scarab",
+          "targetLevel": 12,
+          "role": "standard",
+          "artBrief": "Oversized armored beetle with ancient engraved shell",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-crypt_scarab-placeholder.svg"
+        },
+        {
+          "id": "bonebound_archer",
+          "name": "Bonebound Archer",
+          "targetLevel": 13,
+          "role": "standard",
+          "artBrief": "Undead archer with a long bone bow",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-bonebound_archer-placeholder.svg"
+        },
+        {
+          "id": "sepulcher_knight",
+          "name": "Sepulcher Knight",
+          "targetLevel": 14,
+          "role": "standard",
+          "artBrief": "Burial knight with rusted plate, sword and tower shield",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-sepulcher_knight-placeholder.svg"
+        },
+        {
+          "id": "pale_castellan",
+          "name": "The Pale Castellan",
+          "targetLevel": 15,
+          "role": "guardian",
+          "artBrief": "Ancient crowned undead guardian wielding a ceremonial halberd",
+          "artStatus": "placeholder",
+          "placeholderAsset": "mob-pale_castellan-placeholder.svg"
+        }
+      ]
+    }
+  ]
+}

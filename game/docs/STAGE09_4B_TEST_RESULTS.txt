@@ -1,0 +1,4 @@
+Node v22.16.0, npm test: 209 tests, 209 pass, 0 fail, 0 skipped.
+Focused title and legacy equipment regression: 10/10 pass.
+Actual loopback HTTP title selection and roster metadata; deterministic combat damage; compact picker simulated DOM; non-stacking and gear separation; unchanged resources and existing save schema.
+Windows/browser visual and long-term balance verification pending.

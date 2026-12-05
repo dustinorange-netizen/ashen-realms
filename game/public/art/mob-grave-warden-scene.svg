@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 420" role="img" aria-label="Grave Warden, the Barrow Sentinel">
+<defs>
+ <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a29a8e"/><stop offset=".35" stop-color="#57545a"/><stop offset="1" stop-color="#24252b"/></linearGradient>
+ <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#776d7e"/><stop offset=".55" stop-color="#34303e"/><stop offset="1" stop-color="#17171e"/></linearGradient>
+ <linearGradient id="rune" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2d0ff"/><stop offset=".4" stop-color="#a56be1"/><stop offset="1" stop-color="#4b2b81"/></linearGradient>
+ <filter id="violetGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="groundBlur"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<style>
+@keyframes wardenFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes runePulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes weaponSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes headTilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.5deg)}}
+.warden-body{transform-box:fill-box;transform-origin:center;animation:wardenFloat 3.8s ease-in-out infinite}
+.warden-runes{animation:runePulse 2.5s ease-in-out infinite;filter:url(#violetGlow)}
+.warden-weapon{transform-box:fill-box;transform-origin:15% 20%;animation:weaponSway 4.4s ease-in-out infinite}
+.warden-head{transform-box:fill-box;transform-origin:center;animation:headTilt 5s ease-in-out infinite}
+</style>
+<ellipse cx="186" cy="393" rx="120" ry="15" fill="#050407" opacity=".7" filter="url(#groundBlur)"/>
+<g class="warden-weapon"><path d="M309 96L346 63 365 84 344 119 331 275 313 275Z" fill="#302a37" stroke="#17151e" stroke-width="8"/><path d="M299 79L346 29 374 63 348 111Z" fill="url(#stone)" stroke="#1b1822" stroke-width="8"/><path d="M310 73l35 -31 14 20 -34 35Z" fill="url(#rune)" opacity=".8"/><path d="M317 275h29l15 25h-60Z" fill="#25232b" stroke="#17151e" stroke-width="7"/></g>
+<g class="warden-body">
+ <path d="M105 122Q65 139 55 207L71 330Q106 369 190 373Q275 366 308 327L322 203Q300 139 263 122L235 104H132Z" fill="url(#iron)" stroke="#17171d" stroke-width="10"/>
+ <path d="M86 155L42 198 63 262 115 247 128 174ZM278 153L330 191 311 262 264 244 250 173Z" fill="url(#stone)" stroke="#17171d" stroke-width="9"/>
+ <path d="M119 160L190 143 259 162 244 270 190 306 133 267Z" fill="url(#stone)" stroke="#1a1920" stroke-width="9"/>
+ <path d="M143 177L190 163 236 178 226 246 190 270 153 246Z" fill="#26232d" stroke="#817487" stroke-width="4"/>
+ <path d="M190 178l-18 31 18 26 18 -26Z" fill="url(#rune)" class="warden-runes"/>
+ <path d="M143 283l-20 69 29 25 38 -31 38 31 29 -25 -20 -69" fill="#27242d" stroke="#15151b" stroke-width="8"/>
+ <path d="M130 195l-28 30 27 14M250 194l28 31 -27 14M151 299l39 21 39 -21" fill="none" stroke="#b2a3ba" stroke-width="5" opacity=".6"/>
+ <g class="warden-head"><path d="M133 74L150 32 190 16 230 33 247 76 235 133 190 157 145 133Z" fill="url(#stone)" stroke="#17161d" stroke-width="9"/><path d="M146 67L119 30 160 45M234 67L262 30 221 45" fill="#3a3541" stroke="#17161d" stroke-width="8"/><path d="M155 91L182 80 190 101 198 80 225 91 218 119 190 136 162 119Z" fill="#211e27"/><path d="M164 99l16 4M200 103l16 -4" stroke="url(#rune)" stroke-width="8" stroke-linecap="round" class="warden-runes"/><path d="M190 111l-8 16 16 0Z" fill="#b9a9bb"/><path d="M174 139l16 7 16 -7" fill="none" stroke="#17161d" stroke-width="6"/></g>
+ <path d="M99 194l16 28 -8 29 20 28M278 190l-18 31 8 28 -20 29M151 168l-12 38 15 20M229 168l12 38 -15 20" fill="none" stroke="url(#rune)" stroke-width="4" class="warden-runes"/>
+ <path d="M74 321Q40 354 62 390L108 377 133 341M287 322Q326 351 304 390L260 376 244 341" fill="#25212c" stroke="#17151d" stroke-width="7"/>
+</g>
+<g fill="#b98be7" class="warden-runes"><circle cx="81" cy="124" r="4"/><circle cx="298" cy="120" r="4"/><circle cx="54" cy="292" r="3"/><circle cx="327" cy="292" r="3"/></g>
+</svg>

@@ -1,0 +1,23 @@
+ASHEN REALMS v0.8.2 — STAGE 08.2 TEST RESULTS
+Date: 2026-12-03
+
+AUTOMATED TESTS
+- Node test suite: 120 passed, 0 failed.
+- JavaScript syntax: public/app.js and src/app.mjs passed node --check.
+- Existing combat, route, expanded-area, equipment, authentication and migration regression tests all remain in the suite.
+
+CHROMIUM OFFLINE UI FIXTURE
+- Navigation DOM order: sticky navigation precedes battlefield; selected tab content follows battlefield.
+- Sticky behavior: navigation remains at 8px from viewport top while scrolling.
+- Left loadout: four equipped item names appear after the profile stats.
+- Manage shortcut: selects Ashen Camp and exposes the Camp equipment and recovery panel.
+- Defeat recovery: one visible Free Recovery action calls the existing /api/combat/recover endpoint once.
+- Recovery result: mocked HP increases from 0 to 150/300 (50%); defeat CTA disappears; result changes to RECOVERED / You have recovered.
+- Camp recovery remains available.
+- Mobile viewport: navigation and equipment use two columns.
+- JavaScript page errors: none.
+
+LIMITATIONS
+- The Chromium fixture uses mocked server responses and does not connect to Dustin's local SQLite save.
+- Windows Chrome acceptance on the user's actual installation remains pending.
+- No database migration, schema remains 7.

@@ -1,0 +1,7 @@
+Ashen Realms v0.9.5-art.6 — Install over v0.9.5-art.5
+1. Stop the local server. Back up game/data.
+2. Extract this ZIP at the repository root (overlay game/).
+3. From game/: npm.cmd test; npm.cmd start.
+4. Ctrl+F5 in Chrome. Footer must show 0.9.5-art.6.
+Never run db:init. No DB or migration files included.
+Test Assassin normal attack, Shadow Strike, victory, old reactions, camp width and all destinations.

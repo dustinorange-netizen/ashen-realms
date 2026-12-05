@@ -1,0 +1,16 @@
+Ashen Realms v0.8.7 / Stage 08.7
+Base: v0.8.6 / schema 10
+Result: v0.8.7 / schema 10
+Patch type: presentation-only overlay; merge into existing repository root
+Scope: universal premium equipment artwork and rendering
+Assets: six transparent 512×512 WebP images (weapon, helmet, armor, boots, ring, necklace)
+UI: left profile, Ashen Camp equipped slots, General Store, inventory and Buyback
+Class handling: same art per equipment slot for all six classes
+Rarity: existing six rarity colors retained and extended to art frames
+Database: no migration; schema remains 10
+Automated tests: 146/146 PASS
+User database: NOT INCLUDED / NOT ACCESSED
+Secrets and credentials: NOT INCLUDED
+node_modules: NOT INCLUDED
+
+See docs/STAGE08_7_INSTALL.md before installation.

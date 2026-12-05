@@ -1,0 +1,14 @@
+Ashen Realms v0.8.5 / Stage 08.5
+Base: v0.8.4 / schema 9
+Result: v0.8.5 / schema 10
+Patch type: overlay; merge into existing repository root
+Files: 28 modified/new files
+Database: migration 010_accessories_buyback.sql; automatic schema 9 -> 10
+Automated tests: 141/141 PASS
+Local HTTP smoke: PASS
+Windows Chrome visual acceptance: PENDING
+User database: NOT INCLUDED / NOT ACCESSED
+Secrets and credentials: NOT INCLUDED
+node_modules: NOT INCLUDED
+
+See STAGE08_5_INSTALL.md before installation.

@@ -1,0 +1,1 @@
+154/154 automated tests passed, Node syntax passed. Offline Chromium fixture: 1600px and 390px; 5 primary images decoded, 8 stats, 6 rarity entries; correct gear breakdown and tooltip opening, no horizontal overflow at 390px. No live browser or Windows acceptance claimed. No user database accessed.

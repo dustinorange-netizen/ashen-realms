@@ -1,6 +1,18 @@
+import {recordVictoryMilestone,milestoneHistory} from './milestones.mjs';
+import {classAbility} from './progression.mjs';
+import {journalSnapshot} from './journal.mjs';
+import {createFairPlay} from './fair-play.mjs';
+import {frontierAreas,grantFrontierReward} from './frontier.mjs';
 import { createHash, randomInt, randomUUID } from 'node:crypto';
 import { authenticatedAccount } from './auth.mjs';
-import { characterView } from './characters.mjs';
+import { savedCharacterView } from './characters.mjs';
+import { createRoute, routeNodes } from './route.mjs';
+import { expandedAreas, createExpandedAreas } from './expanded-areas.mjs';
+import { equipmentSnapshot } from './equipment.mjs';
+import { towerFloors, towerSnapshot, grantTowerFloorReward, hasTowerVictory } from './tower.mjs';
+import { huntContracts, huntSnapshot } from './hunts.mjs';
+
+import { potionTypes, potionLimit, potionStockLimit, potionOffer, potionQuantity, potionUsed, potionSnapshot } from './consumables.mjs';
 
 const enemyDefinitions = [
   {id:'ash_wolf',name:'Ash Wolf',description:'A lean predator prowling the blackened treeline.',level:1,health:44,attack:8,defense:1,evasion:0.08,xp:34,gold:11},
@@ -15,30 +27,34 @@ const publicEnemies = Object.freeze(enemyDefinitions.map(e=>Object.freeze({
   maxHealth:e.health,xpReward:e.xp,goldReward:e.gold
 })));
 
-const abilityDefinitions = Object.freeze({
-  warrior:{id:'shieldbreaker',name:'Shieldbreaker',description:'A crushing strike that overwhelms armor.',manaCost:8},
-  mage:{id:'arcane_bolt',name:'Arcane Bolt',description:'A focused burst of elemental force.',manaCost:12},
-  ranger:{id:'piercing_shot',name:'Piercing Shot',description:'A precise shot that finds a gap in the guard.',manaCost:8},
-  assassin:{id:'shadow_strike',name:'Shadow Strike',description:'A swift ambush with an increased critical chance.',manaCost:10},
-  necromancer:{id:'soul_drain',name:'Soul Drain',description:'Dark magic that damages the foe and restores health.',manaCost:12},
-  paladin:{id:'radiant_smite',name:'Radiant Smite',description:'A holy blow that also restores a little health.',manaCost:10}
-});
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-function maxima(row) {
-  const view=characterView(row);
+function maxima(row,db) {
+  const view=savedCharacterView(db,row);
   return {health:view.stats.maxHealth,mana:view.stats.maxMana,stats:view.stats};
 }
-function encounterView(row) {
+function restorationOptions(row,db) {
+  const max=maxima(row,db);
+  const missingHealth=Math.max(0,max.health-row.health);
+  const missingMana=Math.max(0,max.mana-row.mana);
+  const healthAmount=Math.min(missingHealth,Math.ceil(max.health*0.35));
+  const manaAmount=Math.min(missingMana,Math.ceil(max.mana*0.35));
+  const level=Math.max(1,row.level??1);
+  return {
+    health:{amount:healthAmount,goldCost:healthAmount>0?40+level*12:0},
+    mana:{amount:manaAmount,goldCost:manaAmount>0?35+level*10:0}
+  };
+}
+function encounterView(row,db) {
   if(!row)return null;
   let lastEvents=[];
   try { const parsed=JSON.parse(row.last_events); if(Array.isArray(parsed))lastEvents=parsed.filter(x=>typeof x==='string').slice(0,8); } catch {}
   return {
-    id:row.id,characterId:row.character_id,status:row.status,turn:row.turn,
+    id:row.id,characterId:row.character_id,status:row.status,turn:row.turn,routeNode:row.route_node??null,areaId:row.area_id??null,towerFloor:row.tower_floor??null,huntId:row.hunt_id??null,
     enemy:{id:row.enemy_id,name:row.enemy_name,level:row.enemy_level,health:row.enemy_health,maxHealth:row.enemy_max_health},
-    xpReward:row.xp_reward,goldReward:row.gold_reward,lastEvents,
+    xpReward:row.status==='active'&&row.tower_floor&&hasTowerVictory(db,row.character_id,row.tower_floor)?0:row.xp_reward,goldReward:row.gold_reward,lastEvents,
     startedAt:row.started_at,completedAt:row.completed_at
   };
 }
@@ -52,7 +68,12 @@ function exactKeys(body,keys) {
     Object.keys(body).length===keys.length && keys.every(k=>Object.hasOwn(body,k));
 }
 
-export function createCombat(db,{clock=Date.now,rng=randomSource}={}) {
+export function createCombat(db,{clock=Date.now,rng=randomSource,expandedEnabled=false,fairPlay=false,fairPlayOptions={}}={}) {
+  const guard=fairPlay?createFairPlay(db,{clock,...fairPlayOptions}):null;
+  const viewCharacter=row=>savedCharacterView(db,row);
+  const routeView=createRoute(db);
+  const expandedView=createExpandedAreas(db,routeView,expandedEnabled);
+  const towerView=(characterId,expanded,encounter=null)=>towerSnapshot(db,characterId,expanded,encounter);
   const readCharacter=db.prepare('SELECT id,name,class_id,level,xp,gold,health,mana FROM characters WHERE id=? AND account_id=?');
   const readEncounter=db.prepare(`SELECT e.* FROM combat_encounters e
     JOIN characters c ON c.id=e.character_id WHERE e.id=? AND e.character_id=? AND c.account_id=?`);
@@ -80,13 +101,13 @@ export function createCombat(db,{clock=Date.now,rng=randomSource}={}) {
   const getOwnedCharacter=(id,account)=>readCharacter.get(id,account.id);
 
   function grantVictory(character,enemy) {
-    const oldMax=maxima(character);
+    const oldMax=maxima(character,db);
     let level=character.level,xp=character.xp+enemy.xp,gold=character.gold+enemy.gold;
     const levelUps=[];
     while(level<100&&xp>=100*level){xp-=100*level;level++;levelUps.push(level);}
     if(level>=100)xp=0;
     const updated={...character,level,xp,gold};
-    const newMax=maxima(updated);
+    const newMax=maxima(updated,db);
     const health=Math.min(newMax.health,character.health+(newMax.health-oldMax.health));
     const mana=Math.min(newMax.mana,character.mana+(newMax.mana-oldMax.mana));
     db.prepare('UPDATE characters SET level=?,xp=?,gold=?,health=?,mana=? WHERE id=?')
@@ -105,15 +126,32 @@ export function createCombat(db,{clock=Date.now,rng=randomSource}={}) {
       const character=getOwnedCharacter(characterId,account);
       if(!character)return jsonError(json,'not_found',404);
       const encounter=readActive.get(characterId)??readLatest.get(characterId);
+      const options=restorationOptions(character,db);
+      const available=encounter?.status!=='active';
+      const expanded=expandedView(characterId,encounter);
       return json({
-        character:characterView(character),
+        fairPlay:guard?.view(account.id)??null,
+        journal:journalSnapshot(db,character,clock()),
+        milestones:milestoneHistory(db,character.id),
+        character:viewCharacter(character),
+        equipment:equipmentSnapshot(db,character.id),
+        potions:potionSnapshot(db,character,maxima(character,db),encounter),
         enemies:publicEnemies,
-        ability:abilityDefinitions[character.class_id],
-        encounter:encounterView(encounter)
+        hunts:huntSnapshot(expanded,encounter),
+        ability:classAbility(character.class_id,character.level),
+        encounter:encounterView(encounter,db),
+        route:routeView(characterId,encounter),
+        expanded,
+        tower:towerView(characterId,expanded,encounter),
+        restore:{
+          available,
+          health:{...options.health,canAfford:character.gold>=options.health.goldCost},
+          mana:{...options.mana,canAfford:character.gold>=options.mana.goldCost}
+        }
       });
     }
 
-    if(!['/api/combat/start','/api/combat/action','/api/combat/recover'].includes(path))
+    if(!['/api/combat/start','/api/combat/action','/api/combat/recover','/api/combat/restore','/api/combat/potion-buy','/api/combat/activity-check','/api/combat/quest-claim','/api/combat/title-select'].includes(path))
       return jsonError(json,'not_found',404);
     if(request.method!=='POST')return jsonError(json,'method_not_allowed',405,{Allow:'POST'});
     if(request.headers.get('origin')!==new URL(request.url).origin)return jsonError(json,'invalid_origin',403);
@@ -124,11 +162,77 @@ export function createCombat(db,{clock=Date.now,rng=randomSource}={}) {
     let body;try{body=JSON.parse(raw);}catch{return jsonError(json,'invalid_json',400);}
     const current=authenticatedAccount(db,request,clock);
     if(!current)return jsonError(json,'not_authenticated',401);
+    if(typeof body?.characterId==='string'&&uuidPattern.test(body.characterId)&&!getOwnedCharacter(body.characterId,current))return jsonError(json,'not_found',404);
+
+    if(path==='/api/combat/quest-claim'||path==='/api/combat/title-select'){
+      const claim=path==='/api/combat/quest-claim';
+      if(!exactKeys(body,claim?['characterId','questId','day','requestId']:['characterId','titleId','requestId'])||typeof body.characterId!=='string'||!uuidPattern.test(body.characterId)||typeof body.requestId!=='string'||!uuidPattern.test(body.requestId)||(claim?(typeof body.questId!=='string'||typeof body.day!=='string'):(body.titleId!==null&&typeof body.titleId!=='string')))return jsonError(json,'invalid_input',400);
+      begin();try{
+        const hero=getOwnedCharacter(body.characterId,current);if(!hero){rollback();return jsonError(json,'not_found',404);}
+        const duplicate=prior(json,current,body);if(duplicate){rollback();return duplicate;}
+        if(readActive.get(hero.id)){rollback();return jsonError(json,'encounter_active',409);}
+        const journal=journalSnapshot(db,hero,clock());
+        if(claim){
+          const quest=journal.quests.find(q=>q.id===body.questId);
+          if(body.day!==journal.day){rollback();return jsonError(json,'quest_day_changed',409);}
+          if(!quest||quest.claimed||quest.progress<quest.target){rollback();return jsonError(json,'quest_unavailable',409);}
+          db.prepare('INSERT INTO daily_quest_claims(character_id,day,quest_id) VALUES (?,?,?)').run(hero.id,journal.day,quest.id);
+          db.prepare('UPDATE characters SET gold=gold+? WHERE id=?').run(quest.gold,hero.id);
+        }else{
+          if(body.titleId!==null&&!journal.achievements.some(a=>a.id===body.titleId&&a.unlocked)){rollback();return jsonError(json,'title_locked',409);}
+          if(body.titleId===null)db.prepare('DELETE FROM character_titles WHERE character_id=?').run(hero.id);
+          else db.prepare('INSERT INTO character_titles(character_id,title_id) VALUES (?,?) ON CONFLICT(character_id) DO UPDATE SET title_id=excluded.title_id').run(hero.id,body.titleId);
+        }
+        const updated=getOwnedCharacter(hero.id,current);
+        return finish(json,current,body,200,{ok:true,character:viewCharacter(updated),journal:journalSnapshot(db,updated,clock())});
+      }catch(error){rollback();throw error;}
+    }
+
+    if(path==='/api/combat/activity-check'){
+      if(!guard)return jsonError(json,'activity_not_required',409);
+      if(!exactKeys(body,['characterId','challengeId','choiceId','requestId'])||!['characterId','challengeId','choiceId','requestId'].every(k=>typeof body[k]==='string'&&uuidPattern.test(body[k])))return jsonError(json,'invalid_input',400);
+      begin();try{
+        const duplicate=prior(json,current,body);if(duplicate){rollback();return duplicate;}
+        if(!getOwnedCharacter(body.characterId,current)){rollback();return jsonError(json,'not_found',404);}
+        const error=guard.verify(current.id,body.challengeId,body.choiceId);
+        if(error){db.exec('COMMIT');return jsonError(json,error,error==='invalid_input'?400:409);}
+        return finish(json,current,body,200,{ok:true,fairPlay:guard.view(current.id)});
+      }catch(error){rollback();throw error;}
+    }
+
+    if(path==='/api/combat/potion-buy'){
+      if(!exactKeys(body,['characterId','potionId','quantity','requestId'])||typeof body.characterId!=='string'||!uuidPattern.test(body.characterId)||!potionTypes.includes(body.potionId)||![1,5].includes(body.quantity)||typeof body.requestId!=='string'||!uuidPattern.test(body.requestId))return jsonError(json,'invalid_input',400);
+      begin();
+      try{
+        const duplicate=prior(json,current,body);if(duplicate){rollback();return duplicate;}
+        const character=getOwnedCharacter(body.characterId,current);if(!character){rollback();return jsonError(json,'not_found',404);}
+        if(readActive.get(character.id)){rollback();return jsonError(json,'encounter_active',409);}
+        const owned=potionQuantity(db,character.id,body.potionId);
+        if(owned+body.quantity>potionStockLimit){rollback();return jsonError(json,'potion_stock_limit',409);}
+        const offer=potionOffer(character,body.potionId,maxima(character,db)),cost=offer.goldCost*body.quantity;
+        if(character.gold<cost){rollback();return jsonError(json,'insufficient_gold',409);}
+        db.prepare('UPDATE characters SET gold=gold-? WHERE id=?').run(cost,character.id);
+        db.prepare(`INSERT INTO character_consumables(character_id,potion_id,quantity) VALUES (?,?,?) ON CONFLICT(character_id,potion_id) DO UPDATE SET quantity=quantity+excluded.quantity`).run(character.id,body.potionId,body.quantity);
+        const updated=getOwnedCharacter(character.id,current);
+        return finish(json,current,body,200,{ok:true,character:viewCharacter(updated),goldSpent:cost,potions:potionSnapshot(db,updated,maxima(updated,db),null),events:[`Purchased ${body.quantity} ${offer.name}${body.quantity===1?'':'s'} for ${cost} Gold.`]});
+      }catch(error){rollback();throw error;}
+    }
 
     if(path==='/api/combat/start') {
-      if(!exactKeys(body,['characterId','enemyId','requestId'])||
+      const story=exactKeys(body,['characterId','routeNode','requestId']);
+      const area=exactKeys(body,['characterId','areaId','enemyId','requestId']);
+      const tower=exactKeys(body,['characterId','towerFloor','requestId']);
+      const hunt=exactKeys(body,['characterId','huntId','requestId']);
+      const zone=area?[...expandedAreas,...frontierAreas].find(a=>a.id===body.areaId):null;
+      const towerFloor=tower?towerFloors.find(f=>f.floor===body.towerFloor):null;
+      const huntContract=hunt?huntContracts.find(contract=>contract.id===body.huntId):null;
+      if(!(story||area||tower||hunt||exactKeys(body,['characterId','enemyId','requestId']))||
         typeof body.characterId!=='string'||!uuidPattern.test(body.characterId)||
-        typeof body.enemyId!=='string'||!Object.hasOwn(enemies,body.enemyId)||
+        (story ? !Number.isInteger(body.routeNode)||!routeNodes.some(n=>n.id===body.routeNode) :
+          area ? !zone||!zone.enemies.some(e=>e.id===body.enemyId) :
+          tower ? !Number.isInteger(body.towerFloor)||!towerFloor :
+          hunt ? !huntContract :
+          typeof body.enemyId!=='string'||!Object.hasOwn(enemies,body.enemyId))||
         typeof body.requestId!=='string'||!uuidPattern.test(body.requestId))
         return jsonError(json,'invalid_input',400);
       const account=authenticatedAccount(db,request,clock);
@@ -143,18 +247,78 @@ export function createCombat(db,{clock=Date.now,rng=randomSource}={}) {
         if(character.health<=0){rollback();return jsonError(json,'recovery_required',409);}
         const active=readActive.get(character.id);
         if(active){rollback();return jsonError(json,'encounter_active',409);}
-        const enemy=enemies[body.enemyId],id=randomUUID();
+        const routeNode=story?routeNodes.find(n=>n.id===body.routeNode):null;
+        if(story&&!['available','cleared'].includes(routeView(character.id,null).nodes.find(n=>n.id===routeNode.id).status)){
+          rollback();return jsonError(json,'route_locked',409);
+        }
+        const expanded=expandedView(character.id,null);
+        if(area){
+          if(!expandedEnabled){rollback();return jsonError(json,'area_content_pending',409);}
+          const candidate=[...expanded.areas,...expanded.beyond.areas].find(a=>a.id===zone.id).enemies.find(e=>e.id===body.enemyId);
+          if(!['available','cleared'].includes(candidate.status)){rollback();return jsonError(json,'area_locked',409);}
+        }
+        if(hunt){
+          if(!expandedEnabled){rollback();return jsonError(json,'area_content_pending',409);}
+          const contractArea=expanded.areas.find(a=>a.id===huntContract.areaId);
+          if(!contractArea||contractArea.status==='locked'){rollback();return jsonError(json,'hunt_locked',409);}
+        }
+        if(tower){
+          const progress=towerView(character.id,expanded,null);
+          const candidate=progress.floors.find(f=>f.floor===body.towerFloor);
+          if(!progress.eligible){rollback();return jsonError(json,'tower_locked',409);}
+          if(!candidate||!['available','cleared'].includes(candidate.status)){rollback();return jsonError(json,'tower_floor_locked',409);}
+        }
+        const enemy=area?zone.enemies.find(e=>e.id===body.enemyId):hunt?huntContract.enemy:tower?towerFloor:enemies[routeNode?.enemyId??body.enemyId],id=randomUUID();
+        if(guard){
+          if(guard.cooldown(account.id)>0){rollback();return jsonError(json,'combat_cooldown',429);}
+          const repeat=hunt||(!story&&!area&&!tower)||Boolean(db.prepare(`SELECT 1 FROM combat_encounters WHERE character_id=? AND status='victory' AND enemy_id=? AND route_node IS ? AND area_id IS ? AND tower_floor IS ? AND hunt_id IS NULL LIMIT 1`).get(character.id,enemy.id,routeNode?.id??null,zone?.id??null,tower?body.towerFloor:null));
+          if(repeat&&!guard.repeat(account.id)){db.exec('COMMIT');return jsonError(json,'activity_required',409);}
+          guard.stamp(account.id);
+        }
+        // Legacy saves may contain MP above the new curve. Never spend the excess.
+        const cappedMana=viewCharacter(character).stats.mana;
+        if(character.mana!==cappedMana){db.prepare('UPDATE characters SET mana=? WHERE id=?').run(cappedMana,character.id);character.mana=cappedMana;}
         db.prepare(`INSERT INTO combat_encounters
           (id,start_request_id,character_id,enemy_id,enemy_name,enemy_level,enemy_health,enemy_max_health,
-           enemy_attack,enemy_defense,enemy_evasion,xp_reward,gold_reward)
-          VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
+           enemy_attack,enemy_defense,enemy_evasion,xp_reward,gold_reward,route_node,area_id,tower_floor,hunt_id)
+          VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
           id,body.requestId,character.id,enemy.id,enemy.name,enemy.level,enemy.health,enemy.health,
-          enemy.attack,enemy.defense,enemy.evasion,enemy.xp,enemy.gold
+          enemy.attack,enemy.defense,enemy.evasion,tower&&hasTowerVictory(db,character.id,body.towerFloor)?0:enemy.xp,enemy.gold,routeNode?.id??null,zone?.id??null,
+          tower?body.towerFloor:null,hunt?huntContract.id:null
         );
         const row=db.prepare('SELECT * FROM combat_encounters WHERE id=?').get(id);
-        const payload={ok:true,encounter:encounterView(row),character:characterView(character),
-          events:[`You enter the Ashen Wilds. ${enemy.name} blocks your path.`]};
+        const destination=hunt?`the Hunt Contract · ${huntContract.title}`:tower?`the Trial Tower · Floor ${body.towerFloor}`:zone?.name??routeNode?.title??'the Ashen Wilds';
+        const payload={ok:true,encounter:encounterView(row,db),character:viewCharacter(character),
+          events:[`You enter ${destination}. ${enemy.name} blocks your path.`]};
         return finish(json,account,body,201,payload);
+      }catch(error){rollback();throw error;}
+    }
+
+    if(path==='/api/combat/restore') {
+      if(!exactKeys(body,['characterId','resource','requestId'])||
+        typeof body.characterId!=='string'||!uuidPattern.test(body.characterId)||
+        !['health','mana'].includes(body.resource)||
+        typeof body.requestId!=='string'||!uuidPattern.test(body.requestId))
+        return jsonError(json,'invalid_input',400);
+      const account=authenticatedAccount(db,request,clock);
+      if(!account||account.id!==current.id)return jsonError(json,'not_authenticated',401);
+      begin();
+      try {
+        const duplicate=prior(json,account,body);if(duplicate){db.exec('ROLLBACK');return duplicate;}
+        const character=getOwnedCharacter(body.characterId,account);
+        if(!character){rollback();return jsonError(json,'not_found',404);}
+        if(readActive.get(character.id)){rollback();return jsonError(json,'encounter_active',409);}
+        const option=restorationOptions(character,db)[body.resource];
+        if(option.amount<=0){rollback();return jsonError(json,'restore_not_needed',409);}
+        if(character.gold<option.goldCost){rollback();return json({error:'insufficient_gold',requiredGold:option.goldCost,currentGold:character.gold},409);}
+        const column=body.resource;
+        db.prepare(`UPDATE characters SET ${column}=${column}+?,gold=gold-? WHERE id=?`)
+          .run(option.amount,option.goldCost,character.id);
+        const updated=getOwnedCharacter(character.id,account);
+        const payload={ok:true,character:viewCharacter(updated),goldSpent:option.goldCost,
+          restored:{resource:body.resource,amount:option.amount},
+          events:[`The Ashen Camp restores ${option.amount} ${body.resource} for ${option.goldCost} gold.`]};
+        return finish(json,account,body,200,payload);
       }catch(error){rollback();throw error;}
     }
 
@@ -171,26 +335,27 @@ export function createCombat(db,{clock=Date.now,rng=randomSource}={}) {
         const character=getOwnedCharacter(body.characterId,account);
         if(!character){rollback();return jsonError(json,'not_found',404);}
         if(character.health>0){rollback();return jsonError(json,'recovery_not_needed',409);}
-        const max=maxima(character);
+        const max=maxima(character,db);
         const health=Math.max(1,Math.ceil(max.health*0.5));
         const mana=Math.ceil(max.mana*0.5);
         db.prepare('UPDATE characters SET health=?,mana=? WHERE id=?').run(health,mana,character.id);
         const updated=getOwnedCharacter(character.id,account);
-        const payload={ok:true,character:characterView(updated),events:['You recover at the Ashen Camp. Your health and mana are partially restored.']};
+        const payload={ok:true,character:viewCharacter(updated),events:['You recover at the Ashen Camp. Your health and mana are partially restored.']};
         return finish(json,account,body,200,payload);
       }catch(error){rollback();throw error;}
     }
 
     const actionKeys=['characterId','encounterId','expectedTurn','action','requestId'];
     const abilityKeys=[...actionKeys,'abilityId'];
+    const potionKeys=[...actionKeys,'potionId'];
     if(!body||typeof body!=='object'||Array.isArray(body)||
-      !(exactKeys(body,actionKeys)||exactKeys(body,abilityKeys))||
+      !(exactKeys(body,actionKeys)||exactKeys(body,abilityKeys)||exactKeys(body,potionKeys))||
       typeof body.characterId!=='string'||!uuidPattern.test(body.characterId)||
       typeof body.encounterId!=='string'||!uuidPattern.test(body.encounterId)||
       !Number.isSafeInteger(body.expectedTurn)||body.expectedTurn<0||
-      !['attack','ability','flee'].includes(body.action)||
+      !['attack','ability','flee','potion'].includes(body.action)||
       typeof body.requestId!=='string'||!uuidPattern.test(body.requestId)||
-      (body.action==='ability' ? !exactKeys(body,abilityKeys)||typeof body.abilityId!=='string' : !exactKeys(body,actionKeys)))
+      (body.action==='ability' ? !exactKeys(body,abilityKeys)||typeof body.abilityId!=='string' : body.action==='potion' ? !exactKeys(body,potionKeys)||!potionTypes.includes(body.potionId) : !exactKeys(body,actionKeys)))
       return jsonError(json,'invalid_input',400);
     const account=authenticatedAccount(db,request,clock);
     if(!account||account.id!==current.id)return jsonError(json,'not_authenticated',401);
@@ -203,21 +368,22 @@ export function createCombat(db,{clock=Date.now,rng=randomSource}={}) {
       if(encounter.turn!==body.expectedTurn){rollback();return jsonError(json,'stale_turn',409);}
       const character=getOwnedCharacter(body.characterId,account);
       if(!character){rollback();return jsonError(json,'not_found',404);}
-      const stats=characterView(character).stats;
+      if(guard&&body.action!=='flee'&&guard.cooldown(account.id)>0){rollback();return jsonError(json,'combat_cooldown',429);}
+      const stats=viewCharacter(character).stats;
       const events=[];
-      let enemyHealth=encounter.enemy_health,health=character.health,mana=character.mana,status='active';
-      let reward=null,levelUps=[];
+      let enemyHealth=encounter.enemy_health,health=stats.health,mana=stats.mana,status='active';
+      let reward=null,levelUps=[],towerReward=null,frontierReward=null,previousAchievements=null;
       if(body.action==='attack') {
         const hitChance=clamp(0.94-encounter.enemy_evasion+stats.dexterity*0.002,0.68,0.98);
         if(rng()<hitChance) {
           const critical=rng()<(0.05+stats.dexterity*0.003);
-          let damage=Math.max(1,Math.floor(stats.strength*1.25+stats.dexterity*0.2+randomWhole(rng,0,4))-encounter.enemy_defense);
+          let damage=Math.max(1,Math.floor(stats.strength*1.25+stats.dexterity*0.2+(stats.weaponPower??0)+randomWhole(rng,0,4))-encounter.enemy_defense);
           if(critical)damage=Math.floor(damage*1.75);
           enemyHealth=Math.max(0,enemyHealth-damage);
           events.push(critical?`Critical hit! You deal ${damage} damage.`:`You strike for ${damage} damage.`);
         } else events.push('Your attack misses.');
       } else if(body.action==='ability') {
-        const ability=abilityDefinitions[character.class_id];
+        const ability=classAbility(character.class_id,character.level);
         if(!ability||body.abilityId!==ability.id){rollback();return jsonError(json,'invalid_ability',400);}
         if(mana<ability.manaCost){rollback();return jsonError(json,'insufficient_mana',409);}
         mana-=ability.manaCost;
@@ -233,19 +399,29 @@ export function createCombat(db,{clock=Date.now,rng=randomSource}={}) {
         const hitChance=clamp(0.98-encounter.enemy_evasion,0.78,0.99);
         if(rng()<hitChance) {
           const critical=rng()<(0.05+stats.dexterity*0.003+critBonus);
-          let damage=Math.max(1,Math.floor(power+randomWhole(rng,0,4))-encounter.enemy_defense);
+          let damage=Math.max(1,Math.floor(power*(1+ability.powerBonusPercent/100)+(stats.weaponPower??0)+randomWhole(rng,0,4))-encounter.enemy_defense);
           if(critical)damage=Math.floor(damage*1.75);
           enemyHealth=Math.max(0,enemyHealth-damage);
           events.push(`${ability.name}${critical?' critical hit':''} deals ${damage} damage.`);
           if(character.class_id==='necromancer') {
-            const healing=Math.min(maxima(character).health-health,Math.max(1,Math.floor(damage*0.3)));
+            const healing=Math.min(maxima(character,db).health-health,Math.max(1,Math.floor(damage*0.3)));
             health+=healing;if(healing)events.push(`Soul Drain restores ${healing} health.`);
           }
           if(character.class_id==='paladin') {
-            const healing=Math.min(maxima(character).health-health,Math.max(1,Math.floor(maxima(character).health*0.05)));
+            const healing=Math.min(maxima(character,db).health-health,Math.max(1,Math.floor(maxima(character,db).health*0.05)));
             health+=healing;if(healing)events.push(`Radiant light restores ${healing} health.`);
           }
         } else events.push(`${ability.name} misses.`);
+      } else if(body.action==='potion') {
+        if(potionUsed(db,encounter.id)>=potionLimit){rollback();return jsonError(json,'potion_battle_limit',409);}
+        if(potionQuantity(db,character.id,body.potionId)<=0){rollback();return jsonError(json,'potion_empty',409);}
+        const max=maxima(character,db),offer=potionOffer(character,body.potionId,max);
+        const amount=Math.min(offer.restoreAmount,Math.max(0,max[body.potionId]-(body.potionId==='health'?health:mana)));
+        if(amount<=0){rollback();return jsonError(json,'restore_not_needed',409);}
+        db.prepare('UPDATE character_consumables SET quantity=quantity-1 WHERE character_id=? AND potion_id=?').run(character.id,body.potionId);
+        db.prepare('INSERT INTO encounter_potion_usage(encounter_id,used) VALUES (?,1) ON CONFLICT(encounter_id) DO UPDATE SET used=used+1').run(encounter.id);
+        if(body.potionId==='health')health+=amount;else mana+=amount;
+        events.push(`You drink a ${offer.name} and restore ${amount} ${body.potionId}.`);
       } else {
         const fleeChance=clamp(0.55+stats.dexterity*0.012,0.55,0.90);
         if(rng()<fleeChance) {
@@ -255,16 +431,25 @@ export function createCombat(db,{clock=Date.now,rng=randomSource}={}) {
 
       if(enemyHealth<=0) {
         status='victory';
-        const enemy={xp:encounter.xp_reward,gold:encounter.gold_reward};
+        previousAchievements=journalSnapshot(db,character,clock()).achievements;
+        // Check again inside the victory transaction, including encounters begun before this patch.
+        const replay=encounter.tower_floor!=null&&hasTowerVictory(db,character.id,encounter.tower_floor);
+        const enemy={xp:replay?0:encounter.xp_reward,gold:encounter.gold_reward};
+        if(replay)db.prepare('UPDATE combat_encounters SET xp_reward=0 WHERE id=?').run(encounter.id);
         const grant=grantVictory({...character,health,mana},enemy);
         health=grant.character.health;mana=grant.character.mana;levelUps=grant.levelUps;
         reward={xp:enemy.xp,gold:enemy.gold,levelsGained:levelUps};
-        events.push(`Victory! You earn ${enemy.xp} XP and ${enemy.gold} gold.`);
+        if(encounter.tower_floor){
+          towerReward=grantTowerFloorReward(db,character.id,encounter.tower_floor);
+          if(towerReward)events.push(`Tower cache secured: ${towerReward.name} (${towerReward.rarity}). Visit Ashen Camp to equip it.`);
+        }
+        if(encounter.area_id){frontierReward=grantFrontierReward(db,character.id,encounter.area_id,encounter.enemy_id);if(frontierReward)events.push(`Frontier cache secured: ${frontierReward.name} (${frontierReward.rarity}).`);}
+        events.push(replay?`Victory! You earn ${enemy.gold} gold. First-clear XP already claimed.`:`Victory! You earn ${enemy.xp} XP and ${enemy.gold} gold.`);
         for(const level of levelUps)events.push(`Level up! You are now level ${level}.`);
       } else if(status==='active'&&health>0) {
         const enemyHitChance=clamp(0.88-stats.dexterity*0.003,0.70,0.90);
         if(rng()<enemyHitChance) {
-          const damage=Math.max(1,encounter.enemy_attack+randomWhole(rng,0,3)-Math.floor(stats.vitality*0.12));
+          const damage=Math.max(1,encounter.enemy_attack+randomWhole(rng,0,3)-Math.floor(stats.vitality*0.12)-(stats.defense??0));
           health=Math.max(0,health-damage);
           events.push(`${encounter.enemy_name} hits you for ${damage} damage.`);
           if(health===0){status='defeat';events.push('You have been defeated. Recover at the Ashen Camp before fighting again.');}
@@ -275,12 +460,16 @@ export function createCombat(db,{clock=Date.now,rng=randomSource}={}) {
       db.prepare(`UPDATE combat_encounters SET enemy_health=?,status=?,turn=turn+1,last_events=?,
         updated_at=CURRENT_TIMESTAMP,completed_at=CASE WHEN ?='active' THEN NULL ELSE CURRENT_TIMESTAMP END
         WHERE id=?`).run(enemyHealth,status,JSON.stringify(events),status,encounter.id);
+      guard?.stamp(account.id);
       // Bound receipt growth while retaining a one-week retry window.
       db.prepare("DELETE FROM combat_request_receipts WHERE created_at < datetime('now','-7 days')").run();
       const updatedCharacter=getOwnedCharacter(character.id,account);
       const updatedEncounter=db.prepare('SELECT * FROM combat_encounters WHERE id=?').get(encounter.id);
-      const payload={ok:true,encounter:encounterView(updatedEncounter),character:characterView(updatedCharacter),events,
-        ...(reward?{reward}:{})};
+      const after=viewCharacter(updatedCharacter);
+      const milestone=status==='victory'?recordVictoryMilestone(db,{before:{...character,id:character.id,classId:character.class_id,stats},after,previousAchievements,encounterId:encounter.id,towerReward,frontierReward,now:clock()}):null;
+      const payload={ok:true,encounter:encounterView(updatedEncounter,db),character:after,events,
+        ...(milestone?{milestone}:{}),
+        ...(reward?{reward}:{}),...(towerReward?{towerReward}:{}),...(frontierReward?{frontierReward}:{})};
       return finish(json,account,body,200,payload);
     }catch(error){rollback();throw error;}
   };

@@ -1,0 +1,31 @@
+Node v22.16.0
+Reconstructed v0.8.11 baseline: 158/158
+Final npm test results:
+# Balance warrior floor 11 level 16: 9 turns, 138/490 HP
+# Balance warrior floor 11 level 21: 7 turns, 332/590 HP
+# Balance warrior floor 25 level 35: 11 turns, 270/930 HP
+# Balance mage floor 11 level 16: 7 turns, 180/450 HP
+# Balance mage floor 11 level 21: 6 turns, 335/550 HP
+# Balance mage floor 25 level 35: 9 turns, 362/890 HP
+# Balance ranger floor 11 level 16: 8 turns, 162/470 HP
+# Balance ranger floor 11 level 21: 7 turns, 312/570 HP
+# Balance ranger floor 25 level 35: 10 turns, 316/910 HP
+# Balance assassin floor 11 level 16: 7 turns, 190/460 HP
+# Balance assassin floor 11 level 21: 6 turns, 345/560 HP
+# Balance assassin floor 25 level 35: 9 turns, 372/900 HP
+# Balance necromancer floor 11 level 16: 9 turns, 262/470 HP
+# Balance necromancer floor 11 level 21: 8 turns, 430/570 HP
+# Balance necromancer floor 25 level 35: 12 turns, 569/910 HP
+# Balance paladin floor 11 level 16: 8 turns, 350/490 HP
+# Balance paladin floor 11 level 21: 7 turns, 506/590 HP
+# Balance paladin floor 25 level 35: 10 turns, 750/930 HP
+# tests 166
+# pass 166
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+
+HTTP: 29 asset byte matches; health stage 9, database ready.
+Syntax checks: app.js, tower.mjs, db.mjs, server.mjs PASS.
+No live Windows acceptance, no randomized balance validation, no player save access.

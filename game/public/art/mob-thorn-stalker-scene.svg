@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 410" role="img" aria-label="Thorn Stalker, the Briar Widow">
+<defs>
+ <linearGradient id="stalkerBark" x1=".05" y1="0" x2=".95" y2="1"><stop stop-color="#a08b67"/><stop offset=".32" stop-color="#514b3b"/><stop offset=".7" stop-color="#252923"/><stop offset="1" stop-color="#101714"/></linearGradient>
+ <linearGradient id="stalkerShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b6b4d"/><stop offset=".4" stop-color="#42372d"/><stop offset="1" stop-color="#171c19"/></linearGradient>
+ <linearGradient id="stalkerThorn" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6bd88"/><stop offset=".5" stop-color="#7b6245"/><stop offset="1" stop-color="#282820"/></linearGradient>
+ <radialGradient id="stalkerEye"><stop stop-color="#fff0a0"/><stop offset=".3" stop-color="#ff633f"/><stop offset="1" stop-color="#741d1c"/></radialGradient>
+ <filter id="stalkerGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="stalkerShadow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<style>
+@keyframes stalkerBreath{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-4px) scaleY(1.025)}}
+@keyframes stalkerLegA{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+@keyframes stalkerLegB{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+@keyframes stalkerMandible{0%,100%{transform:translateY(0)}55%{transform:translateY(4px)}}
+@keyframes stalkerEyes{0%,65%,100%{opacity:.75}78%{opacity:1}}
+.stalker-body{transform-box:fill-box;transform-origin:center;animation:stalkerBreath 3s ease-in-out infinite}
+.stalker-legs-left{transform-box:fill-box;transform-origin:80% 30%;animation:stalkerLegA 2.5s ease-in-out infinite}
+.stalker-legs-right{transform-box:fill-box;transform-origin:20% 30%;animation:stalkerLegB 2.7s ease-in-out infinite}
+.stalker-mandible{transform-box:fill-box;transform-origin:50% 0%;animation:stalkerMandible 2.2s ease-in-out infinite}
+.stalker-eyes{animation:stalkerEyes 2.4s ease-in-out infinite;filter:url(#stalkerGlow)}
+</style>
+<ellipse cx="266" cy="373" rx="210" ry="19" fill="#020403" opacity=".72" filter="url(#stalkerShadow)"/>
+<g class="stalker-legs-left" fill="none" stroke="url(#stalkerBark)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M180 226Q115 180 78 129L34 116 18 86"/><path d="M176 255Q105 245 67 281L28 295 13 330"/><path d="M197 285Q142 321 122 352L74 363 55 389"/><path d="M220 199Q173 139 163 99L131 70 123 39"/>
+</g>
+<g class="stalker-legs-right" fill="none" stroke="url(#stalkerBark)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M315 226Q382 178 426 132L470 119 493 87"/><path d="M320 254Q394 244 439 278L481 291 505 325"/><path d="M300 286Q355 322 382 354L429 363 452 389"/><path d="M286 198Q330 137 341 98L375 68 383 38"/>
+</g>
+<g fill="url(#stalkerThorn)" stroke="#211f19" stroke-width="5" stroke-linejoin="round">
+ <path d="M34 116l-22 -32 37 16M28 295l-24 31 42 -9M74 363l-31 29 47 -11M131 70l-12 -39 32 28M470 119l35 -33 -14 42M481 291l35 29 -43 -8M429 363l33 30 -49 -12M375 68l10 -39 -31 27"/>
+</g>
+<g class="stalker-body">
+ <path d="M151 189Q153 120 221 107Q293 83 351 139Q388 177 363 251Q339 312 265 318Q184 313 150 256Z" fill="url(#stalkerShell)" stroke="#171b17" stroke-width="10"/>
+ <path d="M174 185Q194 135 252 132Q316 118 345 173L327 245Q292 284 248 278Q193 273 169 235Z" fill="url(#stalkerBark)" stroke="#171b17" stroke-width="7"/>
+ <path d="M185 191Q224 159 258 175Q296 151 333 191L315 238Q270 263 225 244Z" fill="#211f1a" stroke="#111713" stroke-width="6"/>
+ <path d="M203 195l22 7 18 -9M282 194l20 8 17 -7" fill="none" stroke="#b38d60" stroke-width="5" opacity=".8"/>
+ <g class="stalker-eyes"><ellipse cx="230" cy="202" rx="13" ry="9" fill="url(#stalkerEye)"/><ellipse cx="302" cy="202" rx="13" ry="9" fill="url(#stalkerEye)"/></g>
+ <path d="M243 216Q263 230 286 215L278 252 261 265 246 251Z" fill="#0d1210" stroke="#0b100e" stroke-width="5"/>
+ <g class="stalker-mandible"><path d="M244 238l-19 34 25 -14 14 26 12 -26 27 15 -20 -35" fill="#5a4632" stroke="#181c17" stroke-width="5"/><path d="M245 243l-8 17M282 244l9 17" stroke="#e2d0a7" stroke-width="5" stroke-linecap="round"/></g>
+ <path d="M194 157L174 112 205 135 224 86 244 131 271 77 286 132 324 102 318 153" fill="url(#stalkerThorn)" stroke="#201e18" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M174 229l-22 35 38 -9M342 225l28 31 -42 -7" fill="none" stroke="#c49a65" stroke-width="6" opacity=".7"/>
+ <path d="M212 271l-19 28 36 -12M302 270l22 28 -40 -12" fill="none" stroke="#a17c52" stroke-width="6"/>
+ <path d="M208 139l-9 -33 26 22M297 137l18 -34 7 39" fill="none" stroke="#d3b27b" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g fill="url(#stalkerThorn)" stroke="#211f19" stroke-width="4"><path d="M251 110L240 48 270 94Z"/><path d="M286 123L311 63 311 131Z"/><path d="M174 177L132 151 181 155Z"/><path d="M349 178L393 150 359 196Z"/></g>
+<g fill="#f16b46" filter="url(#stalkerGlow)"><circle cx="230" cy="202" r="3"/><circle cx="302" cy="202" r="3"/></g>
+</svg>

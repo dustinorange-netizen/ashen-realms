@@ -1,0 +1,2 @@
+ASHEN REALMS v0.9.3-art.2-hf.1
+Cumulative patch for art.1 or art.2. Stop server. Back up game/data. Extract at repository root (parent of game) and overwrite included files. From game: npm.cmd test (198 expected), npm.cmd start. Ctrl+F5. Footer must read 0.9.3-art.2-hf.1. Use Active adventurer selector. No schema changes. Never run db:init.

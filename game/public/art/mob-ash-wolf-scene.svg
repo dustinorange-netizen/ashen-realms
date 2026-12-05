@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" role="img" aria-label="Ash Wolf, the Cinder Stalker">
+<defs>
+ <linearGradient id="fur" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#7d7772"/><stop offset=".42" stop-color="#343538"/><stop offset="1" stop-color="#111619"/></linearGradient>
+ <linearGradient id="furLight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c0aaa0"/><stop offset=".45" stop-color="#635a58"/><stop offset="1" stop-color="#252528"/></linearGradient>
+ <linearGradient id="ember" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd08a"/><stop offset=".45" stop-color="#ed6b32"/><stop offset="1" stop-color="#702b21"/></linearGradient>
+ <radialGradient id="eye"><stop stop-color="#fff2b0"/><stop offset=".35" stop-color="#ff9c42"/><stop offset="1" stop-color="#d3421e"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<style>
+@keyframes wolfBreath{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(1.025)}}
+@keyframes wolfTail{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-10deg)}}
+@keyframes wolfHead{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-2deg)}70%{transform:rotate(2deg)}}
+@keyframes wolfJaw{0%,65%,100%{transform:translateY(0)}78%,88%{transform:translateY(6px)}}
+@keyframes wolfEmber{0%,100%{opacity:.55}50%{opacity:1}}
+.wolf-body{transform-box:fill-box;transform-origin:center;animation:wolfBreath 2.6s ease-in-out infinite}
+.wolf-tail{transform-box:fill-box;transform-origin:88% 70%;animation:wolfTail 2.1s ease-in-out infinite}
+.wolf-head{transform-box:fill-box;transform-origin:80% 70%;animation:wolfHead 3.4s ease-in-out infinite}
+.wolf-jaw{transform-box:fill-box;transform-origin:50% 0%;animation:wolfJaw 3.2s ease-in-out infinite}
+.wolf-cracks{animation:wolfEmber 2.3s ease-in-out infinite;filter:url(#glow)}
+</style>
+<ellipse cx="248" cy="292" rx="172" ry="17" fill="#020405" opacity=".65" filter="url(#shadow)"/>
+<g class="wolf-tail"><path d="M337 159Q397 112 431 142Q411 169 389 185Q424 187 444 211Q401 224 359 201L328 190Z" fill="url(#fur)" stroke="#17191b" stroke-width="7"/><path d="M389 157Q414 145 430 150M386 184Q414 190 431 205" fill="none" stroke="#b5a29a" stroke-width="5" stroke-linecap="round" opacity=".6"/><path d="M417 151l24 -13 -7 22M414 200l27 11 -22 7" fill="#77706c"/></g>
+<g class="wolf-body">
+ <path d="M117 137Q154 96 225 111Q300 104 356 157L376 215Q356 263 297 267L162 261Q106 245 86 205Z" fill="url(#fur)" stroke="#141719" stroke-width="8"/>
+ <path d="M141 139Q177 112 226 126Q270 115 323 157L338 197Q299 218 248 211Q188 228 128 198Z" fill="url(#furLight)" opacity=".7"/>
+ <path d="M131 165l-30 13 24 8 -27 19 37 -3 17 24 8 -34M181 123l-22 -25 34 12 15 -22 10 34M259 124l26 -25 2 31 31 -4 -24 23" fill="#5d5856" stroke="#242629" stroke-width="5"/>
+ <path d="M159 203Q204 229 244 203Q283 229 329 196" fill="none" stroke="#17191b" stroke-width="9"/>
+ <path class="wolf-cracks" d="M180 144l19 20 -8 19 23 13M266 139l-18 23 13 17 -12 23M314 168l-18 12 12 18" fill="none" stroke="url(#ember)" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g fill="url(#fur)" stroke="#17191b" stroke-width="7" stroke-linejoin="round">
+ <path d="M133 220Q122 250 115 279L98 291Q86 300 103 305L145 302Q158 295 154 282L169 239Z"/>
+ <path d="M192 230Q192 258 182 284L168 297Q159 307 178 309L214 304Q224 298 216 282L224 239Z"/>
+ <path d="M296 222Q309 251 312 280L299 295Q290 307 309 309L345 302Q353 295 342 280L335 232Z"/>
+ <path d="M346 208Q364 236 369 266L357 283Q350 296 369 299L400 291Q409 284 395 267L389 218Z"/>
+</g>
+<g fill="#b4a7a0" opacity=".75"><path d="M94 292l-10 12 27 1M164 296l-7 13 25 0M295 294l-8 14 25 -1M356 284l-5 15 24 -1"/></g>
+<g class="wolf-head">
+ <path d="M70 166Q48 133 65 91L105 116Q128 82 163 105L185 141Q179 187 145 214L100 211Q76 197 70 166Z" fill="url(#furLight)" stroke="#15181b" stroke-width="8"/>
+ <path d="M72 123Q42 87 50 53Q86 66 106 106Z" fill="#3a393a" stroke="#16191b" stroke-width="7"/>
+ <path d="M139 111Q156 73 194 65Q194 105 173 135Z" fill="#302f31" stroke="#17191b" stroke-width="7"/>
+ <path d="M59 64Q78 86 88 112M174 80Q167 103 159 121" fill="none" stroke="#b5a7a1" stroke-width="6" opacity=".55"/>
+ <path d="M87 147Q118 122 158 142L168 164 133 183 91 173Z" fill="#242529"/>
+ <ellipse cx="121" cy="151" rx="8" ry="6" fill="url(#eye)" filter="url(#glow)"/>
+ <path d="M87 177Q119 164 163 180L151 210Q117 225 89 201Z" fill="#272528" stroke="#171719" stroke-width="5"/>
+ <g class="wolf-jaw"><path d="M88 185Q123 198 161 183L151 220Q118 235 94 209Z" fill="#5b4641" stroke="#171719" stroke-width="5"/><path d="M104 192l7 20 8 -16 8 19 9 -22" fill="#f0e2cf" stroke="#c7b6a7" stroke-width="2"/></g>
+ <path d="M79 161l-14 11 18 5" fill="#171719"/><path d="M72 136l22 8" stroke="#d6c2ad" stroke-width="4" opacity=".5"/>
+ <path class="wolf-cracks" d="M101 121l13 12 -5 10 15 8" fill="none" stroke="url(#ember)" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g fill="#ffb05c" filter="url(#glow)" class="wolf-cracks"><circle cx="205" cy="137" r="3"/><circle cx="277" cy="177" r="3"/><circle cx="326" cy="145" r="2.5"/><circle cx="242" cy="237" r="2.5"/></g>
+</svg>

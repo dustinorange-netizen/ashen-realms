@@ -1,0 +1,3 @@
+# v0.8.11 overlay installation
+
+Install only over v0.8.10. Stop the server with Ctrl+C and make a backup of the entire game/data folder. Extract the ZIP into the existing repository root (containing game/), merge/replace files, then run `npm.cmd test` in PowerShell inside game. Expected: 157 tests passed. Only if all pass, run `npm.cmd start`. Refresh Chrome with Ctrl+F5. Do not run db:init or replace the database. Schema 10 unchanged. Verify Forgotten Barrow cards/battle and a Tower replay; a previously earned milestone no longer awards duplicate gear even after sale. Gold/XP replay rewards and buyback remain available. Dedicated Tower landscape is pending.

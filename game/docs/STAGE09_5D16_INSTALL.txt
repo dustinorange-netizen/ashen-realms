@@ -1,0 +1,1 @@
+Install over 0.9.5-art.15. Stop server; back up game/data; extract at repo root (game/ overlay); npm.cmd test; npm.cmd start; Ctrl+F5. Footer 0.9.5-art.16. No migration. Never run db:init.

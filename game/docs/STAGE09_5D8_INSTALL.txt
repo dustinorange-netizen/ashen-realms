@@ -1,0 +1,4 @@
+Ashen Realms v0.9.5-art.8 — Install over v0.9.5-art.7
+Stop server; back up game/data; extract ZIP at repository root (overlay game/).
+From game/: npm.cmd test; npm.cmd start. Ctrl+F5. Footer must show 0.9.5-art.8.
+Never db:init. No database or migration files included. Verify Tower and ordinary encounter scenery and victory rewards.

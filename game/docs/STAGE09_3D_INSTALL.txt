@@ -1,0 +1,2 @@
+Stage 09.3d v0.9.3-art.2
+Requires Stage 09.3c v0.9.3-art.1. Stop server, back up game/data, extract at repository root (parent of game). From game: npm.cmd test (196 passed expected), npm.cmd start, Ctrl+F5. No migration; do not run db:init. Check all five classes in battle, idle/attack/ability/retaliation and nameplate stability. Existing Assassin remains unchanged.

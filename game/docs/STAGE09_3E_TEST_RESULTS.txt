@@ -1,0 +1,1258 @@
+
+> ashen-realms@0.9.3-ui.3 test
+> node --test
+
+TAP version 13
+# (node:16854) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registration hashes password, preserves case-insensitive unique accounts, no auto login
+ok 1 - registration hashes password, preserves case-insensitive unique accounts, no auto login
+  ---
+  duration_ms: 617.716924
+  type: 'test'
+  ...
+# Subtest: valid login issues opaque cookie and me returns only own account
+ok 2 - valid login issues opaque cookie and me returns only own account
+  ---
+  duration_ms: 574.469797
+  type: 'test'
+  ...
+# Subtest: unknown account and wrong password return same failure
+ok 3 - unknown account and wrong password return same failure
+  ---
+  duration_ms: 794.676448
+  type: 'test'
+  ...
+# Subtest: logout revokes session server side and clears cookie
+ok 4 - logout revokes session server side and clears cookie
+  ---
+  duration_ms: 492.002407
+  type: 'test'
+  ...
+# Subtest: expired sessions cannot authenticate
+ok 5 - expired sessions cannot authenticate
+  ---
+  duration_ms: 591.387748
+  type: 'test'
+  ...
+# Subtest: login rotates prior browser session
+ok 6 - login rotates prior browser session
+  ---
+  duration_ms: 818.87724
+  type: 'test'
+  ...
+# Subtest: foreign or missing origin rejected and non JSON rejected
+ok 7 - foreign or missing origin rejected and non JSON rejected
+  ---
+  duration_ms: 24.265505
+  type: 'test'
+  ...
+# Subtest: malformed data and client supplied economy fields rejected
+ok 8 - malformed data and client supplied economy fields rejected
+  ---
+  duration_ms: 13.585283
+  type: 'test'
+  ...
+# Subtest: auth throttles concurrent expensive requests and resets fixed window
+ok 9 - auth throttles concurrent expensive requests and resets fixed window
+  ---
+  duration_ms: 4769.182081
+  type: 'test'
+  ...
+# Subtest: migration upgrades real schema 1 without dropping character progression
+ok 10 - migration upgrades real schema 1 without dropping character progression
+  ---
+  duration_ms: 28.832789
+  type: 'test'
+  ...
+# (node:16855) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: authenticated roster offers exactly six classes and three slots
+ok 11 - authenticated roster offers exactly six classes and three slots
+  ---
+  duration_ms: 37.187262
+  type: 'test'
+  ...
+# Subtest: anonymous, forged, and expired sessions cannot read or create characters
+ok 12 - anonymous, forged, and expired sessions cannot read or create characters
+  ---
+  duration_ms: 23.050698
+  type: 'test'
+  ...
+# Subtest: server assigns character ownership, level, experience, gold and class attributes
+ok 13 - server assigns character ownership, level, experience, gold and class attributes
+  ---
+  duration_ms: 16.839822
+  type: 'test'
+  ...
+# Subtest: all six classes have server-defined, distinct starting attributes
+ok 14 - all six classes have server-defined, distinct starting attributes
+  ---
+  duration_ms: 19.651653
+  type: 'test'
+  ...
+# Subtest: account isolation: no other roster or client-specified owner
+ok 15 - account isolation: no other roster or client-specified owner
+  ---
+  duration_ms: 17.120454
+  type: 'test'
+  ...
+# Subtest: reject forged stats, invalid names, class prototype keys and malformed inputs
+ok 16 - reject forged stats, invalid names, class prototype keys and malformed inputs
+  ---
+  duration_ms: 16.782375
+  type: 'test'
+  ...
+# Subtest: case-insensitive character names are globally unique
+ok 17 - case-insensitive character names are globally unique
+  ---
+  duration_ms: 14.914344
+  type: 'test'
+  ...
+# Subtest: parallel requests cannot exceed three slots or duplicate names
+ok 18 - parallel requests cannot exceed three slots or duplicate names
+  ---
+  duration_ms: 14.69861
+  type: 'test'
+  ...
+# Subtest: foreign or absent Origin, non-JSON and mutation methods are denied
+ok 19 - foreign or absent Origin, non-JSON and mutation methods are denied
+  ---
+  duration_ms: 28.384395
+  type: 'test'
+  ...
+# Subtest: logout invalidates access to character roster and creation
+ok 20 - logout invalidates access to character roster and creation
+  ---
+  duration_ms: 14.75253
+  type: 'test'
+  ...
+# Subtest: schema 2 migration preserves credentials, sessions and existing progression; persists class
+ok 21 - schema 2 migration preserves credentials, sessions and existing progression; persists class
+  ---
+  duration_ms: 36.882303
+  type: 'test'
+  ...
+# (node:16866) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: schema 4 migration preserves progression and initializes persistent health and mana
+ok 22 - schema 4 migration preserves progression and initializes persistent health and mana
+  ---
+  duration_ms: 39.477549
+  type: 'test'
+  ...
+# Subtest: authenticated combat overview returns owned character, five enemies and class ability
+ok 23 - authenticated combat overview returns owned character, five enemies and class ability
+  ---
+  duration_ms: 41.738481
+  type: 'test'
+  ...
+# Subtest: combat overview and actions reject anonymous, foreign and unknown characters
+ok 24 - combat overview and actions reject anonymous, foreign and unknown characters
+  ---
+  duration_ms: 20.353229
+  type: 'test'
+  ...
+# Subtest: starting an encounter is server-defined, persistent and limited to one active fight
+ok 25 - starting an encounter is server-defined, persistent and limited to one active fight
+  ---
+  duration_ms: 21.132722
+  type: 'test'
+  ...
+# Subtest: start request idempotency returns the same encounter and rejects changed payload
+ok 26 - start request idempotency returns the same encounter and rejects changed payload
+  ---
+  duration_ms: 18.048321
+  type: 'test'
+  ...
+# Subtest: expired start receipt cannot be replayed as a new encounter
+ok 27 - expired start receipt cannot be replayed as a new encounter
+  ---
+  duration_ms: 17.564072
+  type: 'test'
+  ...
+# Subtest: basic attack damages enemy, enemy retaliates and turn is persisted
+ok 28 - basic attack damages enemy, enemy retaliates and turn is persisted
+  ---
+  duration_ms: 20.496895
+  type: 'test'
+  ...
+# Subtest: action request idempotency prevents duplicate damage, turns and rewards
+ok 29 - action request idempotency prevents duplicate damage, turns and rewards
+  ---
+  duration_ms: 18.553821
+  type: 'test'
+  ...
+# Subtest: all six classes receive their own server-defined combat ability
+ok 30 - all six classes receive their own server-defined combat ability
+  ---
+  duration_ms: 25.4506
+  type: 'test'
+  ...
+# Subtest: class ability spends mana and returns class-specific combat feedback
+ok 31 - class ability spends mana and returns class-specific combat feedback
+  ---
+  duration_ms: 21.999266
+  type: 'test'
+  ...
+# Subtest: invalid abilities and insufficient mana do not consume a turn or mana
+ok 32 - invalid abilities and insufficient mana do not consume a turn or mana
+  ---
+  duration_ms: 23.726566
+  type: 'test'
+  ...
+# Subtest: successful flee ends encounter without enemy retaliation
+ok 33 - successful flee ends encounter without enemy retaliation
+  ---
+  duration_ms: 20.296333
+  type: 'test'
+  ...
+# Subtest: victory grants server-side XP and gold and levels up with derived stat growth
+ok 34 - victory grants server-side XP and gold and levels up with derived stat growth
+  ---
+  duration_ms: 15.46967
+  type: 'test'
+  ...
+# Subtest: defeat persists zero health and recovery restores a safe partial reserve
+ok 35 - defeat persists zero health and recovery restores a safe partial reserve
+  ---
+  duration_ms: 18.505878
+  type: 'test'
+  ...
+# Subtest: paid Ashen Camp recovery restores only a partial resource amount and charges server-calculated gold once
+ok 36 - paid Ashen Camp recovery restores only a partial resource amount and charges server-calculated gold once
+  ---
+  duration_ms: 25.507806
+  type: 'test'
+  ...
+# Subtest: paid camp recovery rejects insufficient gold without changing resources or currency
+ok 37 - paid camp recovery rejects insufficient gold without changing resources or currency
+  ---
+  duration_ms: 16.704638
+  type: 'test'
+  ...
+# Subtest: paid camp recovery is blocked during an active encounter and when selected resource is already full
+ok 38 - paid camp recovery is blocked during an active encounter and when selected resource is already full
+  ---
+  duration_ms: 17.769531
+  type: 'test'
+  ...
+# Subtest: foreign origin, methods, forged inputs and body limits are rejected
+ok 39 - foreign origin, methods, forged inputs and body limits are rejected
+  ---
+  duration_ms: 15.008976
+  type: 'test'
+  ...
+# Subtest: account cannot act on another account character or encounter
+ok 40 - account cannot act on another account character or encounter
+  ---
+  duration_ms: 16.721583
+  type: 'test'
+  ...
+# Subtest: stale turn and reused request id with altered payload are rejected
+ok 41 - stale turn and reused request id with altered payload are rejected
+  ---
+  duration_ms: 18.927153
+  type: 'test'
+  ...
+# Subtest: Stage 07 route unlocks only through owned story victories; full route and replay
+ok 42 - Stage 07 route unlocks only through owned story victories; full route and replay
+  ---
+  duration_ms: 52.43641
+  type: 'test'
+  ...
+# Subtest: Stage 07 fleeing and defeat leave story progress locked; duplicate starts are idempotent
+ok 43 - Stage 07 fleeing and defeat leave story progress locked; duplicate starts are idempotent
+  ---
+  duration_ms: 19.411201
+  type: 'test'
+  ...
+# Subtest: Stage 07 schema 4 upgrade preserves character, old victories, credentials and active fights
+ok 44 - Stage 07 schema 4 upgrade preserves character, old victories, credentials and active fights
+  ---
+  duration_ms: 52.706076
+  type: 'test'
+  ...
+# Subtest: Stage 07.2 catalog has 25 unique stronger enemies and one guardian per area
+ok 45 - Stage 07.2 catalog has 25 unique stronger enemies and one guardian per area
+  ---
+  duration_ms: 0.340252
+  type: 'test'
+  ...
+# Subtest: Stage 07.2 combat factory remains opt-in by default; local server enables the approved placeholder build
+ok 46 - Stage 07.2 combat factory remains opt-in by default; local server enables the approved placeholder build
+  ---
+  duration_ms: 26.944268
+  type: 'test'
+  ...
+# Subtest: Stage 07.2 all 25 victories, guardian gates, replay, ownership, tower side branch and prologue isolation
+ok 47 - Stage 07.2 all 25 victories, guardian gates, replay, ownership, tower side branch and prologue isolation
+  ---
+  duration_ms: 111.594906
+  type: 'test'
+  ...
+# Subtest: Stage 07.2 real schema 5 migration preserves all old rows, receipts and active battles; enforces area provenance
+ok 48 - Stage 07.2 real schema 5 migration preserves all old rows, receipts and active battles; enforces area provenance
+  ---
+  duration_ms: 54.545664
+  type: 'test'
+  ...
+# Subtest: Potions: buy once, consume a turn, persist stock, cap recovery and two uses; reject forged/stale requests
+ok 49 - Potions: buy once, consume a turn, persist stock, cap recovery and two uses; reject forged/stale requests
+  ---
+  duration_ms: 22.07481
+  type: 'test'
+  ...
+# Subtest: Potions: full resource and empty stock do not consume a turn; restoration is capped at maximum
+ok 50 - Potions: full resource and empty stock do not consume a turn; restoration is capped at maximum
+  ---
+  duration_ms: 16.335703
+  type: 'test'
+  ...
+# (node:16887) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Stage 08 migration 007 preserves schema-6 character, combat, route and receipt data
+ok 51 - Stage 08 migration 007 preserves schema-6 character, combat, route and receipt data
+  ---
+  duration_ms: 73.517594
+  type: 'test'
+  ...
+# Subtest: Ashen Camp offers six common equipment slots including Ring and Necklace, without wings or aura
+ok 52 - Ashen Camp offers six common equipment slots including Ring and Necklace, without wings or aura
+  ---
+  duration_ms: 39.058658
+  type: 'test'
+  ...
+# Subtest: shop purchase charges server-owned price once, stores common item and is idempotent
+ok 53 - shop purchase charges server-owned price once, stores common item and is idempotent
+  ---
+  duration_ms: 19.552344
+  type: 'test'
+  ...
+# Subtest: store prevents duplicate ownership and insufficient gold without changing currency
+ok 54 - store prevents duplicate ownership and insufficient gold without changing currency
+  ---
+  duration_ms: 20.56711
+  type: 'test'
+  ...
+# Subtest: equipping weapon, helmet, armor and boots applies server-owned stats and updates character roster
+ok 55 - equipping weapon, helmet, armor and boots applies server-owned stats and updates character roster
+  ---
+  duration_ms: 37.955028
+  type: 'test'
+  ...
+# Subtest: weapon improves damage and armor reduces incoming damage in server combat
+ok 56 - weapon improves damage and armor reduces incoming damage in server combat
+  ---
+  duration_ms: 22.599059
+  type: 'test'
+  ...
+# Subtest: buy and equip are blocked during an active encounter
+ok 57 - buy and equip are blocked during an active encounter
+  ---
+  duration_ms: 16.534563
+  type: 'test'
+  ...
+# Subtest: equipment endpoints enforce authentication, ownership, origin, method and exact payloads
+ok 58 - equipment endpoints enforce authentication, ownership, origin, method and exact payloads
+  ---
+  duration_ms: 16.514442
+  type: 'test'
+  ...
+# Subtest: Ring and Necklace bonuses are server-applied to character stats and maximum Mana
+ok 59 - Ring and Necklace bonuses are server-applied to character stats and maximum Mana
+  ---
+  duration_ms: 20.906552
+  type: 'test'
+  ...
+# Subtest: equipped gear cannot be sold; explicit unequip then sale credits Gold once and stores expensive camp buyback
+ok 60 - equipped gear cannot be sold; explicit unequip then sale credits Gold once and stores expensive camp buyback
+  ---
+  duration_ms: 30.267629
+  type: 'test'
+  ...
+# Subtest: selling and repurchasing enforce ownership, active combat, payload shape and buyback idempotency
+ok 61 - selling and repurchasing enforce ownership, active combat, payload shape and buyback idempotency
+  ---
+  duration_ms: 25.376749
+  type: 'test'
+  ...
+# Subtest: Blacksmith enhancement upgrades stats, renames the item, and persists through sell and repurchase
+ok 62 - Blacksmith enhancement upgrades stats, renames the item, and persists through sell and repurchase
+  ---
+  duration_ms: 28.509313
+  type: 'test'
+  ...
+# Subtest: Blacksmith failure spends gold but never destroys the item or lowers its enhancement level
+ok 63 - Blacksmith failure spends gold but never destroys the item or lowers its enhancement level
+  ---
+  duration_ms: 25.040142
+  type: 'test'
+  ...
+# (node:16898) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: health is minimal and read-only
+ok 64 - health is minimal and read-only
+  ---
+  duration_ms: 20.424586
+  type: 'test'
+  ...
+# Subtest: database unavailable fails closed
+ok 65 - database unavailable fails closed
+  ---
+  duration_ms: 0.446081
+  type: 'test'
+  ...
+# Subtest: database errors do not expose internals
+ok 66 - database errors do not expose internals
+  ---
+  duration_ms: 0.479682
+  type: 'test'
+  ...
+# Subtest: all mutation methods refused
+ok 67 - all mutation methods refused
+  ---
+  duration_ms: 1.512766
+  type: 'test'
+  ...
+# Subtest: unimplemented economy and player routes not exposed
+ok 68 - unimplemented economy and player routes not exposed
+  ---
+  duration_ms: 1.067597
+  type: 'test'
+  ...
+# Subtest: foreign browser origin denied
+ok 69 - foreign browser origin denied
+  ---
+  duration_ms: 0.295394
+  type: 'test'
+  ...
+# Subtest: unexpected request origin denied
+ok 70 - unexpected request origin denied
+  ---
+  duration_ms: 0.187151
+  type: 'test'
+  ...
+# Subtest: no permissive CORS or caching; security headers
+ok 71 - no permissive CORS or caching; security headers
+  ---
+  duration_ms: 0.344398
+  type: 'test'
+  ...
+# Subtest: private files and traversal do not resolve
+ok 72 - private files and traversal do not resolve
+  ---
+  duration_ms: 0.894896
+  type: 'test'
+  ...
+# Subtest: database foreign keys reject orphan characters
+ok 73 - database foreign keys reject orphan characters
+  ---
+  duration_ms: 15.511192
+  type: 'test'
+  ...
+# Subtest: database rejects negative economy values and invalid levels
+ok 74 - database rejects negative economy values and invalid levels
+  ---
+  duration_ms: 16.151526
+  type: 'test'
+  ...
+# Subtest: database rejects duplicate IDs and case-insensitive names
+ok 75 - database rejects duplicate IDs and case-insensitive names
+  ---
+  duration_ms: 12.083274
+  type: 'test'
+  ...
+# Subtest: parameterized SQL treats hostile text as data
+ok 76 - parameterized SQL treats hostile text as data
+  ---
+  duration_ms: 12.016463
+  type: 'test'
+  ...
+# Subtest: local database persists and migrations are idempotent
+ok 77 - local database persists and migrations are idempotent
+  ---
+  duration_ms: 16.642795
+  type: 'test'
+  ...
+# Subtest: same-origin visual artwork is served as SVG without opening private paths
+ok 78 - same-origin visual artwork is served as SVG without opening private paths
+  ---
+  duration_ms: 0.661866
+  type: 'test'
+  ...
+# Subtest: same-origin WebP environment artwork is served without exposing private paths
+ok 79 - same-origin WebP environment artwork is served without exposing private paths
+  ---
+  duration_ms: 0.708896
+  type: 'test'
+  ...
+# Subtest: Stage 06.10 recovery documentation remains present as historical release coverage
+ok 80 - Stage 06.10 recovery documentation remains present as historical release coverage
+  ---
+  duration_ms: 0.876078
+  type: 'test'
+  ...
+# Subtest: Stage 06.10 retains schema 4 without introducing a migration
+ok 81 - Stage 06.10 retains schema 4 without introducing a migration
+  ---
+  duration_ms: 0.20604
+  type: 'test'
+  ...
+# Subtest: Ashen Camp HP and Mana restore actions share a two-column row
+ok 82 - Ashen Camp HP and Mana restore actions share a two-column row
+  ---
+  duration_ms: 1.005443
+  type: 'test'
+  ...
+# Subtest: Ashen Camp layout-only update preserves partial recovery and current release
+ok 83 - Ashen Camp layout-only update preserves partial recovery and current release
+  ---
+  duration_ms: 1.019804
+  type: 'test'
+  ...
+# Subtest: Stage 06.11 integrates the full-body transparent Hollow Bandit asset
+ok 84 - Stage 06.11 integrates the full-body transparent Hollow Bandit asset
+  ---
+  duration_ms: 2.772482
+  type: 'test'
+  ...
+# Subtest: Stage 06.11 integrates the full-body transparent Thorn Stalker battlefield asset
+ok 85 - Stage 06.11 integrates the full-body transparent Thorn Stalker battlefield asset
+  ---
+  duration_ms: 0.748206
+  type: 'test'
+  ...
+# Subtest: Stage 06.11 is presentation-only and preserves schema 4
+ok 86 - Stage 06.11 is presentation-only and preserves schema 4
+  ---
+  duration_ms: 0.721025
+  type: 'test'
+  ...
+# Subtest: Stage 06.12 creature selection cards use the same full-body art as the battlefield
+ok 87 - Stage 06.12 creature selection cards use the same full-body art as the battlefield
+  ---
+  duration_ms: 1.296792
+  type: 'test'
+  ...
+# Subtest: Stage 06.12 keeps all five selection cards mapped and preserves schema 4
+ok 88 - Stage 06.12 keeps all five selection cards mapped and preserves schema 4
+  ---
+  duration_ms: 2.542586
+  type: 'test'
+  ...
+# Subtest: Stage 06.6 articulated-rig history remains documented, but its joints are no longer active
+ok 89 - Stage 06.6 articulated-rig history remains documented, but its joints are no longer active
+  ---
+  duration_ms: 1.340357
+  type: 'test'
+  ...
+# Subtest: Stage 06.8 keeps the assassin actor and nameplate fixed while full-body poses animate
+ok 90 - Stage 06.8 keeps the assassin actor and nameplate fixed while full-body poses animate
+  ---
+  duration_ms: 0.489046
+  type: 'test'
+  ...
+# Subtest: Stage 06.8 remains presentation-only and preserves schema version 4
+ok 91 - Stage 06.8 remains presentation-only and preserves schema version 4
+  ---
+  duration_ms: 1.755652
+  type: 'test'
+  ...
+# Subtest: Stage 06.7 final articulated attempt is explicitly retired after browser review
+ok 92 - Stage 06.7 final articulated attempt is explicitly retired after browser review
+  ---
+  duration_ms: 1.626908
+  type: 'test'
+  ...
+# Subtest: Stage 06.8 maps every assassin combat state to a dedicated full-body pose asset
+ok 93 - Stage 06.8 maps every assassin combat state to a dedicated full-body pose asset
+  ---
+  duration_ms: 0.27244
+  type: 'test'
+  ...
+# Subtest: Stage 06.8 is a visual-only patch with no schema or gameplay change
+ok 94 - Stage 06.8 is a visual-only patch with no schema or gameplay change
+  ---
+  duration_ms: 1.463712
+  type: 'test'
+  ...
+# Subtest: Stage 06.9 returns the Assassin to her breathing idle loop after active actions
+ok 95 - Stage 06.9 returns the Assassin to her breathing idle loop after active actions
+  ---
+  duration_ms: 1.239896
+  type: 'test'
+  ...
+# Subtest: Grave Warden uses the new realistic full-body battlefield asset
+ok 96 - Grave Warden uses the new realistic full-body battlefield asset
+  ---
+  duration_ms: 1.574199
+  type: 'test'
+  ...
+# Subtest: every enemy has an individual attack animation and impact effect
+ok 97 - every enemy has an individual attack animation and impact effect
+  ---
+  duration_ms: 0.30604
+  type: 'test'
+  ...
+# Subtest: Ashen Camp recovery is partial, expensive, server-authoritative and blocked during combat
+ok 98 - Ashen Camp recovery is partial, expensive, server-authoritative and blocked during combat
+  ---
+  duration_ms: 0.587054
+  type: 'test'
+  ...
+# Subtest: Stage 07.1 local cartographic asset and five interactive markers match the existing route
+ok 99 - Stage 07.1 local cartographic asset and five interactive markers match the existing route
+  ---
+  duration_ms: 2.138118
+  type: 'test'
+  ...
+# Subtest: Stage 07.2 area board and Trial Tower are separate destinations inside the map viewport
+ok 100 - Stage 07.2 area board and Trial Tower are separate destinations inside the map viewport
+  ---
+  duration_ms: 0.895248
+  type: 'test'
+  ...
+# Subtest: expanded creatures use premium WebP where delivered and retain unique local placeholders for the rest
+ok 101 - expanded creatures use premium WebP where delivered and retain unique local placeholders for the rest
+  ---
+  duration_ms: 16.970969
+  type: 'test'
+  ...
+# Subtest: Stage 07.2 supplies five distinct local environment placeholders
+ok 102 - Stage 07.2 supplies five distinct local environment placeholders
+  ---
+  duration_ms: 0.768176
+  type: 'test'
+  ...
+# Subtest: expanded encounters are enabled by the local server and placeholder status is exposed to the UI
+ok 103 - expanded encounters are enabled by the local server and placeholder status is exposed to the UI
+  ---
+  duration_ms: 0.247182
+  type: 'test'
+  ...
+# Subtest: new enemy cards and battlefield actors share each creature placeholder asset
+ok 104 - new enemy cards and battlefield actors share each creature placeholder asset
+  ---
+  duration_ms: 0.240382
+  type: 'test'
+  ...
+# Subtest: Stage 08.5 preserves the original four gear slots and adds Ring and Necklace without wings or aura
+ok 105 - Stage 08.5 preserves the original four gear slots and adds Ring and Necklace without wings or aura
+  ---
+  duration_ms: 1.439587
+  type: 'test'
+  ...
+# Subtest: Stage 08 camp shop sells only common generic gear; Trial Tower gear is explicitly reserved
+ok 106 - Stage 08 camp shop sells only common generic gear; Trial Tower gear is explicitly reserved
+  ---
+  duration_ms: 0.302225
+  type: 'test'
+  ...
+# Subtest: Stage 08 equipment effects feed server-authoritative combat and cannot be client supplied
+ok 107 - Stage 08 equipment effects feed server-authoritative combat and cannot be client supplied
+  ---
+  duration_ms: 0.217427
+  type: 'test'
+  ...
+# Subtest: Stage 08 migration is additive, version 007 and preserves the prior six migrations
+ok 108 - Stage 08 migration is additive, version 007 and preserves the prior six migrations
+  ---
+  duration_ms: 0.390698
+  type: 'test'
+  ...
+# Subtest: Introduction uses the same premium primary image as combat for all five starter creatures, not the fallback
+ok 109 - Introduction uses the same premium primary image as combat for all five starter creatures, not the fallback
+  ---
+  duration_ms: 6.865261
+  type: 'test'
+  ...
+# Subtest: compact stat rows retain live server totals, explicit gear bonuses and detailed keyboard accessible explanations
+ok 110 - compact stat rows retain live server totals, explicit gear bonuses and detailed keyboard accessible explanations
+  ---
+  duration_ms: 1.030581
+  type: 'test'
+  ...
+# Subtest: duplicate right-side stat guide removed while six rarity levels remain
+ok 111 - duplicate right-side stat guide removed while six rarity levels remain
+  ---
+  duration_ms: 0.65729
+  type: 'test'
+  ...
+# Subtest: Forgotten Barrow local artwork is available for the area board, encounter and hunt
+ok 112 - Forgotten Barrow local artwork is available for the area board, encounter and hunt
+  ---
+  duration_ms: 2.69098
+  type: 'test'
+  ...
+# Subtest: Tower victory banner reports actual gear grant events rather than hardcoded milestone claims
+ok 113 - Tower victory banner reports actual gear grant events rather than hardcoded milestone claims
+  ---
+  duration_ms: 0.554274
+  type: 'test'
+  ...
+# Subtest: navigation stays above a single adventure viewport that swaps map/boards and battlefield
+ok 114 - navigation stays above a single adventure viewport that swaps map/boards and battlefield
+  ---
+  duration_ms: 2.143495
+  type: 'test'
+  ...
+# Subtest: introductory Forsaken Path is isolated in its own tab and gates the expanded World Map
+ok 115 - introductory Forsaken Path is isolated in its own tab and gates the expanded World Map
+  ---
+  duration_ms: 0.442717
+  type: 'test'
+  ...
+# Subtest: repeatable hunts and Ashen Camp remain separate accessible tabs
+ok 116 - repeatable hunts and Ashen Camp remain separate accessible tabs
+  ---
+  duration_ms: 0.486281
+  type: 'test'
+  ...
+# Subtest: active encounter preserves the selected tab and blocks new fights/equipment changes
+ok 117 - active encounter preserves the selected tab and blocks new fights/equipment changes
+  ---
+  duration_ms: 0.395205
+  type: 'test'
+  ...
+# Subtest: six-slot loadout is visible below the character stats in the left profile
+ok 118 - six-slot loadout is visible below the character stats in the left profile
+  ---
+  duration_ms: 0.718652
+  type: 'test'
+  ...
+# Subtest: defeat screen offers free emergency recovery without requiring the player to open Camp
+ok 119 - defeat screen offers free emergency recovery without requiring the player to open Camp
+  ---
+  duration_ms: 0.333122
+  type: 'test'
+  ...
+# Subtest: recovered characters no longer display a fallen pose or dead-state message
+ok 120 - recovered characters no longer display a fallen pose or dead-state message
+  ---
+  duration_ms: 0.979354
+  type: 'test'
+  ...
+# Subtest: free emergency recovery remains available in Camp and uses the existing server endpoint
+ok 121 - free emergency recovery remains available in Camp and uses the existing server endpoint
+  ---
+  duration_ms: 0.161022
+  type: 'test'
+  ...
+# Subtest: Stage 08.5 schema 9 to 10 migration remains present in the current build
+ok 122 - Stage 08.5 schema 9 to 10 migration remains present in the current build
+  ---
+  duration_ms: 1.147346
+  type: 'test'
+  ...
+# (node:17063) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Balance warrior floor 11 level 16: 9 turns, 138/490 HP
+# Balance warrior floor 11 level 21: 7 turns, 332/590 HP
+# Balance warrior floor 25 level 35: 11 turns, 270/930 HP
+# Balance mage floor 11 level 16: 7 turns, 180/450 HP
+# Balance mage floor 11 level 21: 6 turns, 335/550 HP
+# Balance mage floor 25 level 35: 9 turns, 362/890 HP
+# Balance ranger floor 11 level 16: 8 turns, 162/470 HP
+# Balance ranger floor 11 level 21: 7 turns, 312/570 HP
+# Balance ranger floor 25 level 35: 10 turns, 316/910 HP
+# Balance assassin floor 11 level 16: 7 turns, 190/460 HP
+# Balance assassin floor 11 level 21: 6 turns, 345/560 HP
+# Balance assassin floor 25 level 35: 9 turns, 372/900 HP
+# Balance necromancer floor 11 level 16: 9 turns, 262/470 HP
+# Balance necromancer floor 11 level 21: 8 turns, 430/570 HP
+# Balance necromancer floor 25 level 35: 12 turns, 569/910 HP
+# Balance paladin floor 11 level 16: 8 turns, 350/490 HP
+# Balance paladin floor 11 level 21: 7 turns, 506/590 HP
+# Balance paladin floor 25 level 35: 10 turns, 750/930 HP
+# Subtest: expanded-area monsters unlock strictly one at a time; guardian remains fifth
+ok 123 - expanded-area monsters unlock strictly one at a time; guardian remains fifth
+  ---
+  duration_ms: 100.872074
+  type: 'test'
+  ...
+# Subtest: Trial Tower unlocks after three regions, has 25 sequential unique floors and grants tower-only gear once
+ok 124 - Trial Tower unlocks after three regions, has 25 sequential unique floors and grants tower-only gear once
+  ---
+  duration_ms: 172.518172
+  type: 'test'
+  ...
+# Subtest: selling a first-clear Tower reward cannot regenerate it by replaying the floor
+ok 125 - selling a first-clear Tower reward cannot regenerate it by replaying the floor
+  ---
+  duration_ms: 55.979021
+  type: 'test'
+  ...
+# Subtest: Trial Tower catalog contains 25 distinct floors, elite floor five and boss floor ten
+ok 126 - Trial Tower catalog contains 25 distinct floors, elite floor five and boss floor ten
+  ---
+  duration_ms: 0.365821
+  type: 'test'
+  ...
+# Subtest: equipment stat breakdown exposes base plus gear totals; unequip removes effects but keeps the item
+ok 127 - equipment stat breakdown exposes base plus gear totals; unequip removes effects but keeps the item
+  ---
+  duration_ms: 22.443935
+  type: 'test'
+  ...
+# Subtest: unequip rejects active encounters, invalid slots and foreign character access
+ok 128 - unequip rejects active encounters, invalid slots and foreign character access
+  ---
+  duration_ms: 15.962712
+  type: 'test'
+  ...
+# Subtest: schema 7 to 9 migrations preserve existing characters, gear, equipped slots, encounters and receipts
+ok 129 - schema 7 to 9 migrations preserve existing characters, gear, equipped slots, encounters and receipts
+  ---
+  duration_ms: 62.340334
+  type: 'test'
+  ...
+# Subtest: Stage 08.3 UI swaps map and fight views, enforces visible stat math and exposes unequip
+ok 130 - Stage 08.3 UI swaps map and fight views, enforces visible stat math and exposes unequip
+  ---
+  duration_ms: 1.579107
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum warrior: real combat at floors 11 and 25 with prior earned gear
+ok 131 - Hollow Sanctum warrior: real combat at floors 11 and 25 with prior earned gear
+  ---
+  duration_ms: 86.516296
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum mage: real combat at floors 11 and 25 with prior earned gear
+ok 132 - Hollow Sanctum mage: real combat at floors 11 and 25 with prior earned gear
+  ---
+  duration_ms: 102.817091
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum ranger: real combat at floors 11 and 25 with prior earned gear
+ok 133 - Hollow Sanctum ranger: real combat at floors 11 and 25 with prior earned gear
+  ---
+  duration_ms: 104.968173
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum assassin: real combat at floors 11 and 25 with prior earned gear
+ok 134 - Hollow Sanctum assassin: real combat at floors 11 and 25 with prior earned gear
+  ---
+  duration_ms: 105.607085
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum necromancer: real combat at floors 11 and 25 with prior earned gear
+ok 135 - Hollow Sanctum necromancer: real combat at floors 11 and 25 with prior earned gear
+  ---
+  duration_ms: 100.99677
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum paladin: real combat at floors 11 and 25 with prior earned gear
+ok 136 - Hollow Sanctum paladin: real combat at floors 11 and 25 with prior earned gear
+  ---
+  duration_ms: 93.901486
+  type: 'test'
+  ...
+# Subtest: Tower XP is first-victory only per character and floor, including legacy in-progress replays
+ok 137 - Tower XP is first-victory only per character and floor, including legacy in-progress replays
+  ---
+  duration_ms: 122.580032
+  type: 'test'
+  ...
+# Subtest: Frontier enforces completion, level gates, sequence, ownership and permanent first-clear gear
+ok 138 - Frontier enforces completion, level gates, sequence, ownership and permanent first-clear gear
+  ---
+  duration_ms: 93.867309
+  type: 'test'
+  ...
+# (node:17064) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Hunt Contracts are a separate optional roster, unlock by reached region, and never advance map progression
+ok 139 - Hunt Contracts are a separate optional roster, unlock by reached region, and never advance map progression
+  ---
+  duration_ms: 56.183159
+  type: 'test'
+  ...
+# Subtest: combat actions preserve the existing view, scroll position and cached battle art
+ok 140 - combat actions preserve the existing view, scroll position and cached battle art
+  ---
+  duration_ms: 1.060666
+  type: 'test'
+  ...
+# Subtest: all eight character stats have expandable explanations matching the combat formulas
+ok 141 - all eight character stats have expandable explanations matching the combat formulas
+  ---
+  duration_ms: 0.467354
+  type: 'test'
+  ...
+# Subtest: Tower marker is moved clear of the printed map title and the premium area scenes are used
+ok 142 - Tower marker is moved clear of the printed map title and the premium area scenes are used
+  ---
+  duration_ms: 0.73129
+  type: 'test'
+  ...
+# Subtest: Introduction remains the five-node story route while Repeatable Hunts render the separate contract board
+ok 143 - Introduction remains the five-node story route while Repeatable Hunts render the separate contract board
+  ---
+  duration_ms: 0.508244
+  type: 'test'
+  ...
+# Subtest: schema 8 to 9 migration preserves characters, gear, active encounters and receipts and adds hunt provenance
+ok 144 - schema 8 to 9 migration preserves characters, gear, active encounters and receipts and adds hunt provenance
+  ---
+  duration_ms: 83.031431
+  type: 'test'
+  ...
+# (node:17085) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: schema 9 to 10 migration preserves existing character, gear, equipment, encounter history and receipts
+ok 145 - schema 9 to 10 migration preserves existing character, gear, equipment, encounter history and receipts
+  ---
+  duration_ms: 92.343284
+  type: 'test'
+  ...
+# Subtest: six equipment slots and rarity palette are explicit and no extra cosmetic slots are introduced
+ok 146 - six equipment slots and rarity palette are explicit and no extra cosmetic slots are introduced
+  ---
+  duration_ms: 0.984912
+  type: 'test'
+  ...
+# Subtest: equipment sell quote is server-calculated and repurchase is deliberately more expensive
+ok 147 - equipment sell quote is server-calculated and repurchase is deliberately more expensive
+  ---
+  duration_ms: 0.254243
+  type: 'test'
+  ...
+# Subtest: Introduction uses original starter creature artwork and Tower marker coordinates match the illustrated tower
+ok 148 - Introduction uses original starter creature artwork and Tower marker coordinates match the illustrated tower
+  ---
+  duration_ms: 0.835828
+  type: 'test'
+  ...
+# Subtest: local-only build records online World Boss, weekly leaderboard, Diamonds and pet companions as future hosted features
+ok 149 - local-only build records online World Boss, weekly leaderboard, Diamonds and pet companions as future hosted features
+  ---
+  duration_ms: 0.354764
+  type: 'test'
+  ...
+# Subtest: Stage 08.6 maps all eight remaining expanded creatures to local premium art in cards and battles
+ok 150 - Stage 08.6 maps all eight remaining expanded creatures to local premium art in cards and battles
+  ---
+  duration_ms: 1.799859
+  type: 'test'
+  ...
+# Subtest: Stage 08.6 art remains present after Stage 09.0 migration
+ok 151 - Stage 08.6 art remains present after Stage 09.0 migration
+  ---
+  duration_ms: 0.330156
+  type: 'test'
+  ...
+# Subtest: Stage 08.7 provides one shared premium equipment image for each universal gear slot
+ok 152 - Stage 08.7 provides one shared premium equipment image for each universal gear slot
+  ---
+  duration_ms: 2.327052
+  type: 'test'
+  ...
+# Subtest: all six classes share slot artwork while rarity controls the premium frame treatment
+ok 153 - all six classes share slot artwork while rarity controls the premium frame treatment
+  ---
+  duration_ms: 2.096344
+  type: 'test'
+  ...
+# Subtest: Stage 08.7 equipment art remains present in the schema 11 build
+ok 154 - Stage 08.7 equipment art remains present in the schema 11 build
+  ---
+  duration_ms: 0.349146
+  type: 'test'
+  ...
+# Subtest: all ten Tower enemies have unique local WebP cutouts and fallbacks in cards and battles
+ok 155 - all ten Tower enemies have unique local WebP cutouts and fallbacks in cards and battles
+  ---
+  duration_ms: 2.532741
+  type: 'test'
+  ...
+# Subtest: premium map keeps dynamic progress, fallback coordinates and real navigation
+ok 156 - premium map keeps dynamic progress, fallback coordinates and real navigation
+  ---
+  duration_ms: 1.16299
+  type: 'test'
+  ...
+# Subtest: Briars and Bone art is a local WebP used by area board and battle, with SVG fallback retained
+ok 157 - Briars and Bone art is a local WebP used by area board and battle, with SVG fallback retained
+  ---
+  duration_ms: 2.154081
+  type: 'test'
+  ...
+# Subtest: primary realm navigation is real, locks during combat and clearly disables unreleased features
+ok 158 - primary realm navigation is real, locks during combat and clearly disables unreleased features
+  ---
+  duration_ms: 1.628251
+  type: 'test'
+  ...
+# Subtest: sidebar equipment has full-width readable labels, responsive cards and retained unequip action
+ok 159 - sidebar equipment has full-width readable labels, responsive cards and retained unequip action
+  ---
+  duration_ms: 0.943089
+  type: 'test'
+  ...
+# (node:17140) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: schema 10 → 11 preserves all saved rows including old victories, active battle, hunt, receipts, equipped gear and buyback
+ok 160 - schema 10 → 11 preserves all saved rows including old victories, active battle, hunt, receipts, equipped gear and buyback
+  ---
+  duration_ms: 147.943741
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum chapter, reward slots and local temporary artwork are complete
+ok 161 - Hollow Sanctum chapter, reward slots and local temporary artwork are complete
+  ---
+  duration_ms: 1.367859
+  type: 'test'
+  ...
+# Subtest: Tower pages follow first uncleared floor, preserve manual paging, advance at boundaries, and scale beyond 25
+ok 162 - Tower pages follow first uncleared floor, preserve manual paging, advance at boundaries, and scale beyond 25
+  ---
+  duration_ms: 1.615692
+  type: 'test'
+  ...
+# Subtest: Equipment compares same slot: gains, losses, equal, mixed, empty and equipped; no rarity score
+ok 163 - Equipment compares same slot: gains, losses, equal, mixed, empty and equipped; no rarity score
+  ---
+  duration_ms: 0.390468
+  type: 'test'
+  ...
+# Subtest: Start combat jumps to active battlefield after redraw; camp art and markers locally served
+ok 164 - Start combat jumps to active battlefield after redraw; camp art and markers locally served
+  ---
+  duration_ms: 0.897711
+  type: 'test'
+  ...
+# Subtest: Blacksmith UI and Tower reward thumbnails are wired into the camp and victory flows
+ok 165 - Blacksmith UI and Tower reward thumbnails are wired into the camp and victory flows
+  ---
+  duration_ms: 0.231178
+  type: 'test'
+  ...
+# Subtest: Camp art is capped by viewport height with full artwork and mobile fallback; all destinations remain
+ok 166 - Camp art is capped by viewport height with full artwork and mobile fallback; all destinations remain
+  ---
+  duration_ms: 0.322095
+  type: 'test'
+  ...
+# Subtest: Camp home only displays map and destinations; every destination replaces it and returns home
+ok 167 - Camp home only displays map and destinations; every destination replaces it and returns home
+  ---
+  duration_ms: 18.543035
+  type: 'test'
+  ...
+# Subtest: Forge has twelve items per page, a single selected detail, correct action target and retains selection when upgraded
+ok 168 - Forge has twelve items per page, a single selected detail, correct action target and retains selection when upgraded
+  ---
+  duration_ms: 3.95359
+  type: 'test'
+  ...
+# Subtest: Inventory filtering, hiding equipped gear and sell protection work without duplicating store/forge
+ok 169 - Inventory filtering, hiding equipped gear and sell protection work without duplicating store/forge
+  ---
+  duration_ms: 2.144237
+  type: 'test'
+  ...
+# Subtest: Potion shop is a dedicated camp screen and purchase targets correct stock
+ok 170 - Potion shop is a dedicated camp screen and purchase targets correct stock
+  ---
+  duration_ms: 1.237702
+  type: 'test'
+  ...
+# Subtest: Combat potion controls show stock and exact usable recovery, submit current turn and disable invalid uses
+ok 171 - Combat potion controls show stock and exact usable recovery, submit current turn and disable invalid uses
+  ---
+  duration_ms: 1.723584
+  type: 'test'
+  ...
+# Subtest: Potion shop shortcut appears before camp map, shows stock and is reachable from recovery; battle buttons expose disabled reasons
+ok 172 - Potion shop shortcut appears before camp map, shows stock and is reachable from recovery; battle buttons expose disabled reasons
+  ---
+  duration_ms: 1.018933
+  type: 'test'
+  ...
+# (node:17173) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real HTTP server accepts enhancement, persists Gold/stats, rejects replay and protects equipped gear
+ok 173 - real HTTP server accepts enhancement, persists Gold/stats, rejects replay and protects equipped gear
+  ---
+  duration_ms: 1107.039645
+  type: 'test'
+  ...
+# (node:17195) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Only +1 guaranteed; every subsequent enhancement chance is strictly lower
+ok 174 - Only +1 guaranteed; every subsequent enhancement chance is strictly lower
+  ---
+  duration_ms: 1.045814
+  type: 'test'
+  ...
+# Subtest: Schema 12 to 13 adds empty potion tables without modifying prior rows
+ok 175 - Schema 12 to 13 adds empty potion tables without modifying prior rows
+  ---
+  duration_ms: 138.119271
+  type: 'test'
+  ...
+# (node:17206) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Schema 13 to 14 preserves active encounters, consumed potions, potion stock, gear, and receipts
+ok 176 - Schema 13 to 14 preserves active encounters, consumed potions, potion stock, gear, and receipts
+  ---
+  duration_ms: 146.501059
+  type: 'test'
+  ...
+# Subtest: Frontier assets, separate screen and five increasing gates are connected
+ok 177 - Frontier assets, separate screen and five increasing gates are connected
+  ---
+  duration_ms: 1.115959
+  type: 'test'
+  ...
+# Subtest: Level-gated next challenge reports exact remaining XP and multiple levels
+ok 178 - Level-gated next challenge reports exact remaining XP and multiple levels
+  ---
+  duration_ms: 0.710879
+  type: 'test'
+  ...
+# Subtest: Level gate is prominent, distinguishes enemy and player level, and preserves prior encounter requirements
+ok 179 - Level gate is prominent, distinguishes enemy and player level, and preserves prior encounter requirements
+  ---
+  duration_ms: 14.460901
+  type: 'test'
+  ...
+# Subtest: All six classes have distinct local WebP portraits, original Assassin is unchanged, SVGs retained
+ok 180 - All six classes have distinct local WebP portraits, original Assassin is unchanged, SVGs retained
+  ---
+  duration_ms: 3.084121
+  type: 'test'
+  ...
+# Subtest: Class gallery selects real native select value; dropdown selection updates preview and pressed state for all six paths
+ok 181 - Class gallery selects real native select value; dropdown selection updates preview and pressed state for all six paths
+  ---
+  duration_ms: 2.084227
+  type: 'test'
+  ...
+# Subtest: Actual HTTP server serves exact bytes of all six portraits with WebP content type
+ok 182 - Actual HTTP server serves exact bytes of all six portraits with WebP content type
+  ---
+  duration_ms: 435.113608
+  type: 'test'
+  ...
+# Subtest: Five distinct local transparent WebP sprites are explicitly allowlisted; old cutouts retained
+ok 183 - Five distinct local transparent WebP sprites are explicitly allowlisted; old cutouts retained
+  ---
+  duration_ms: 3.62148
+  type: 'test'
+  ...
+# Subtest: All five classes select new battle art with premium portrait fallback and return to idle after motion; Assassin remains on its separate pose path
+ok 184 - All five classes select new battle art with premium portrait fallback and return to idle after motion; Assassin remains on its separate pose path
+  ---
+  duration_ms: 2.647444
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all five new battle sprites with exact bytes and WebP content type
+ok 185 - Live HTTP serves all five new battle sprites with exact bytes and WebP content type
+  ---
+  duration_ms: 416.839081
+  type: 'test'
+  ...
+# Subtest: Roster mounts only one adventure; new hero preference, manual switch, refresh and stale stored selection are safe
+ok 186 - Roster mounts only one adventure; new hero preference, manual switch, refresh and stale stored selection are safe
+  ---
+  duration_ms: 3.259004
+  type: 'test'
+  ...
+# Subtest: Real server creates all six classes, starts independent encounters, and serves the exact hotfix and matching battle images
+ok 187 - Real server creates all six classes, starts independent encounters, and serves the exact hotfix and matching battle images
+  ---
+  duration_ms: 1488.324398
+  type: 'test'
+  ...
+# (node:17294) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Delete confirmation requires exact case-sensitive name, checkbox, and no pending deletion
+ok 188 - Delete confirmation requires exact case-sensitive name, checkbox, and no pending deletion
+  ---
+  duration_ms: 1.610413
+  type: 'test'
+  ...
+# Subtest: Live deletion is scoped to owned hero, clears dependencies, rejects stale mutations and frees slot/name; new Tower art served
+ok 189 - Live deletion is scoped to owned hero, clears dependencies, rejects stale mutations and frees slot/name; new Tower art served
+  ---
+  duration_ms: 1466.846617
+  type: 'test'
+  ...
+# Subtest: Stage 06 artwork exists and every new asset is explicitly allowlisted
+ok 190 - Stage 06 artwork exists and every new asset is explicitly allowlisted
+  ---
+  duration_ms: 7.446957
+  type: 'test'
+  ...
+# Subtest: Assassin uses full-body pose sequences instead of articulated body-part rigging
+ok 191 - Assassin uses full-body pose sequences instead of articulated body-part rigging
+  ---
+  duration_ms: 7.154356
+  type: 'test'
+  ...
+# Subtest: combat renderer connects server events to class, enemy and outcome animation states
+ok 192 - combat renderer connects server events to class, enemy and outcome animation states
+  ---
+  duration_ms: 0.262916
+  type: 'test'
+  ...
+# Subtest: Stage 06.4 remains presentation-only with no new database migration
+ok 193 - Stage 06.4 remains presentation-only with no new database migration
+  ---
+  duration_ms: 0.349596
+  type: 'test'
+  ...
+# Subtest: Stage 06.2 uses premium Ash Wolf artwork and event-specific CSS motion without gameplay changes
+ok 194 - Stage 06.2 uses premium Ash Wolf artwork and event-specific CSS motion without gameplay changes
+  ---
+  duration_ms: 0.406431
+  type: 'test'
+  ...
+# Subtest: Stage 06.3 provides a longer, visible assassin attack sequence and class-specific combat choreography
+ok 195 - Stage 06.3 provides a longer, visible assassin attack sequence and class-specific combat choreography
+  ---
+  duration_ms: 0.969729
+  type: 'test'
+  ...
+# Subtest: Stage 06.4 replaces every starter mob placeholder with premium encounter artwork
+ok 196 - Stage 06.4 replaces every starter mob placeholder with premium encounter artwork
+  ---
+  duration_ms: 0.702898
+  type: 'test'
+  ...
+# Subtest: Stage 06.4 hides authenticated login UI and moves character creation into a modal
+ok 197 - Stage 06.4 hides authenticated login UI and moves character creation into a modal
+  ---
+  duration_ms: 0.214653
+  type: 'test'
+  ...
+# Subtest: XP and gold resources use separate accessible SVG icons in profiles and victory rewards
+ok 198 - XP and gold resources use separate accessible SVG icons in profiles and victory rewards
+  ---
+  duration_ms: 1.074708
+  type: 'test'
+  ...
+# Subtest: Stage 06.8 retires the articulated rig while preserving its source assets for rollback
+ok 199 - Stage 06.8 retires the articulated rig while preserving its source assets for rollback
+  ---
+  duration_ms: 0.63766
+  type: 'test'
+  ...
+# Subtest: Stage 06.5 preserves the old APNG as a resilient fallback and does not add a migration
+ok 200 - Stage 06.5 preserves the old APNG as a resilient fallback and does not add a migration
+  ---
+  duration_ms: 0.284348
+  type: 'test'
+  ...
+1..200
+# tests 200
+# suites 0
+# pass 200
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8836.035362

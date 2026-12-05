@@ -1,0 +1,26 @@
+ASHEN REALMS v0.8.6 — STAGE 08.6 TEST RESULTS
+Date: 2026-12-04
+Base: v0.8.5 / schema 10
+
+AUTOMATED TESTS
+- npm test: 143 passed, 0 failed.
+- Includes all existing 141 tests plus two Stage 08.6 checks for the eight new local premium creature assets, shared encounter/battle mapping, server allowlisting, and no new database migration.
+- Node syntax checks: public/app.js and src/server.mjs passed.
+- No gameplay formulas, progression rules, account logic or schema changes.
+- Health endpoint identifies the local build as Stage 08.6.
+
+ART INTEGRATION
+- Eight remaining expanded-area creature PNGs converted to 1024x1024 lossless transparent WebP.
+- All eight are mapped through the shared expandedEnemyArt map used by both cards and battle scenes.
+- Existing SVG placeholders remain as image fallbacks.
+- The other 17 expanded-world premium creatures and five original Introduction creatures are unchanged.
+
+REMAINING VISUAL WORK
+- Premium environment art: Briars and Bone; Forgotten Barrow.
+- Premium Trial Tower creatures: all ten floors.
+
+SAFETY
+- No database migration; schema remains 10.
+- Patch excludes game/data, SQLite databases, credentials, .env, secrets and node_modules.
+- Isolated local HTTP smoke: /api/health reports Stage 8.6; all eight new creature URLs return HTTP 200 image/webp.
+- Windows Chrome visual acceptance remains required after installation.

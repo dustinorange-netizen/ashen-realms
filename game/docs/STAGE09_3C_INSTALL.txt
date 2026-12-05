@@ -1,0 +1,7 @@
+ASHEN REALMS v0.9.3-art.1 — PREMIUM CLASS PORTRAITS
+Requires v0.9.3-ui.2.
+Stop server (Ctrl+C), back up game/data, extract the game folder into the repository root and merge/overwrite.
+From game: npm.cmd test (193 expected), npm.cmd start, Ctrl+F5 in Chrome.
+No new migration. Never run db:init.
+Verify New adventurer shows six portraits, gallery and dropdown remain in sync, existing Assassin is unchanged.
+Five non-Assassin battle sprites are unchanged and still need premium artwork.

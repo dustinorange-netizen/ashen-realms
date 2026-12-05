@@ -1,0 +1,2 @@
+Ashen Realms Stage09.5d.4 | Necromancer animation | 0.9.5-art.4
+Requires v0.9.5-art.3 (Ranger patch). Stop server, back up game/data, extract over repository root (game/ paths). In game directory run npm.cmd test then npm.cmd start; Ctrl+F5. Verify footer 0.9.5-art.4. Never run db:init. No migration or player data.

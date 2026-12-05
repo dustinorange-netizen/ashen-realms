@@ -1,0 +1,2 @@
+Stage 09.3e | 0.9.3-ui.3
+Install over 0.9.3-art.2-hf.1. Stop server, back up game/data, extract at repository root. Run npm.cmd test (200 pass), then npm.cmd start, hard refresh Ctrl+F5. No migration. Never run db:init. Test deletion on a disposable hero only.

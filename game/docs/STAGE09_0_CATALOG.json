@@ -1,0 +1,283 @@
+{
+  "floors": [
+    {
+      "floor": 11,
+      "id": "tower_hollow_sentry",
+      "name": "Hollow Sentry",
+      "description": "A silent guardian of the sanctum entrance.",
+      "level": 21,
+      "health": 560,
+      "attack": 51,
+      "defense": 13,
+      "evasion": 0.06,
+      "xp": 400,
+      "gold": 170,
+      "role": "standard"
+    },
+    {
+      "floor": 12,
+      "id": "tower_veil_weaver",
+      "name": "Veil Weaver",
+      "description": "A shadow priest spinning threads of forgotten magic.",
+      "level": 22,
+      "health": 590,
+      "attack": 53,
+      "defense": 13,
+      "evasion": 0.1,
+      "xp": 430,
+      "gold": 180,
+      "role": "standard"
+    },
+    {
+      "floor": 13,
+      "id": "tower_ossuary_hound",
+      "name": "Ossuary Hound",
+      "description": "A skeletal beast that prowls the vaulted corridors.",
+      "level": 23,
+      "health": 610,
+      "attack": 55,
+      "defense": 14,
+      "evasion": 0.12,
+      "xp": 460,
+      "gold": 190,
+      "role": "standard"
+    },
+    {
+      "floor": 14,
+      "id": "tower_rune_carver",
+      "name": "Rune Carver",
+      "description": "A corrupted artisan wielding a chisel of living stone.",
+      "level": 24,
+      "health": 650,
+      "attack": 57,
+      "defense": 15,
+      "evasion": 0.07,
+      "xp": 490,
+      "gold": 200,
+      "role": "standard"
+    },
+    {
+      "floor": 15,
+      "id": "tower_hollow_inquisitor",
+      "name": "The Hollow Inquisitor",
+      "description": "A masked judge who guards the first sanctum cache.",
+      "level": 25,
+      "health": 800,
+      "attack": 63,
+      "defense": 18,
+      "evasion": 0.06,
+      "xp": 650,
+      "gold": 280,
+      "role": "elite"
+    },
+    {
+      "floor": 16,
+      "id": "tower_cinder_seraph",
+      "name": "Cinder Seraph",
+      "description": "An ash-winged watcher descended from the upper vault.",
+      "level": 26,
+      "health": 710,
+      "attack": 60,
+      "defense": 16,
+      "evasion": 0.1,
+      "xp": 530,
+      "gold": 220,
+      "role": "standard"
+    },
+    {
+      "floor": 17,
+      "id": "tower_mirror_wraith",
+      "name": "Mirror Wraith",
+      "description": "A fractured spirit reflected in the sanctum mirrors.",
+      "level": 27,
+      "health": 740,
+      "attack": 62,
+      "defense": 16,
+      "evasion": 0.13,
+      "xp": 560,
+      "gold": 235,
+      "role": "standard"
+    },
+    {
+      "floor": 18,
+      "id": "tower_obsidian_guard",
+      "name": "Obsidian Guard",
+      "description": "A massive blackstone defender with a shattered shield.",
+      "level": 28,
+      "health": 790,
+      "attack": 64,
+      "defense": 18,
+      "evasion": 0.04,
+      "xp": 590,
+      "gold": 250,
+      "role": "standard"
+    },
+    {
+      "floor": 19,
+      "id": "tower_rift_oracle",
+      "name": "Rift Oracle",
+      "description": "A blind seer that calls power from the unseen rift.",
+      "level": 29,
+      "health": 820,
+      "attack": 66,
+      "defense": 18,
+      "evasion": 0.09,
+      "xp": 620,
+      "gold": 265,
+      "role": "standard"
+    },
+    {
+      "floor": 20,
+      "id": "tower_sanctum_reaver",
+      "name": "The Sanctum Reaver",
+      "description": "An elite executioner sworn to the hollow throne.",
+      "level": 30,
+      "health": 1000,
+      "attack": 73,
+      "defense": 21,
+      "evasion": 0.07,
+      "xp": 810,
+      "gold": 350,
+      "role": "elite"
+    },
+    {
+      "floor": 21,
+      "id": "tower_ashen_manticore",
+      "name": "Ashen Manticore",
+      "description": "A winged predator bound to the sanctum by ancient chains.",
+      "level": 31,
+      "health": 880,
+      "attack": 69,
+      "defense": 19,
+      "evasion": 0.12,
+      "xp": 680,
+      "gold": 290,
+      "role": "standard"
+    },
+    {
+      "floor": 22,
+      "id": "tower_dusk_paladin",
+      "name": "Dusk Paladin",
+      "description": "A fallen champion clad in twilight steel.",
+      "level": 32,
+      "health": 930,
+      "attack": 71,
+      "defense": 20,
+      "evasion": 0.06,
+      "xp": 710,
+      "gold": 305,
+      "role": "standard"
+    },
+    {
+      "floor": 23,
+      "id": "tower_void_archon",
+      "name": "Void Archon",
+      "description": "An unstable celestial figure formed from rift energy.",
+      "level": 33,
+      "health": 970,
+      "attack": 73,
+      "defense": 21,
+      "evasion": 0.1,
+      "xp": 740,
+      "gold": 320,
+      "role": "standard"
+    },
+    {
+      "floor": 24,
+      "id": "tower_thronekeeper",
+      "name": "Thronekeeper",
+      "description": "The last guardian before the hollow sovereign.",
+      "level": 34,
+      "health": 1040,
+      "attack": 76,
+      "defense": 23,
+      "evasion": 0.05,
+      "xp": 780,
+      "gold": 340,
+      "role": "elite"
+    },
+    {
+      "floor": 25,
+      "id": "tower_hollow_sovereign",
+      "name": "The Hollow Sovereign",
+      "description": "The ancient ruler of the Hollow Sanctum, awaiting a worthy challenger.",
+      "level": 35,
+      "health": 1320,
+      "attack": 82,
+      "defense": 25,
+      "evasion": 0.06,
+      "xp": 1100,
+      "gold": 480,
+      "role": "boss"
+    }
+  ],
+  "rewards": [
+    [
+      12,
+      "veilbound_ring",
+      "Veilbound Ring",
+      "ring",
+      "rare",
+      {
+        "dexterity": 3,
+        "vitality": 1
+      }
+    ],
+    [
+      15,
+      "inquisitor_pendant",
+      "Inquisitor Pendant",
+      "necklace",
+      "epic",
+      {
+        "intelligence": 4,
+        "vitality": 2
+      }
+    ],
+    [
+      17,
+      "hollowforged_edge",
+      "Hollowforged Edge",
+      "weapon",
+      "epic",
+      {
+        "weaponPower": 7,
+        "strength": 2
+      }
+    ],
+    [
+      20,
+      "sanctum_plate",
+      "Sanctum Plate",
+      "armor",
+      "legendary",
+      {
+        "defense": 8,
+        "vitality": 3
+      }
+    ],
+    [
+      22,
+      "dusk_striders",
+      "Dusk Striders",
+      "boots",
+      "epic",
+      {
+        "dexterity": 5,
+        "vitality": 3
+      }
+    ],
+    [
+      25,
+      "sovereign_crown",
+      "Sovereign Crown",
+      "helmet",
+      "legendary",
+      {
+        "vitality": 5,
+        "intelligence": 3,
+        "defense": 2
+      }
+    ]
+  ]
+}

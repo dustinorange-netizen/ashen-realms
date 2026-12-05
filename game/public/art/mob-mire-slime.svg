@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" role="img" aria-label="MIRE SLIME">
+<defs><radialGradient id="bg"><stop stop-color="#75977c" stop-opacity=".35"/><stop offset="1" stop-color="#12171b"/></radialGradient><linearGradient id="frame" x2="0" y2="1"><stop stop-color="#75977c" stop-opacity=".8"/><stop offset="1" stop-color="#342b25"/></linearGradient></defs>
+<rect width="256" height="320" rx="14" fill="url(#bg)"/>
+<path d="M15 15H241V305H15Z" fill="none" stroke="url(#frame)" stroke-width="2"/>
+<circle cx="128" cy="145" r="99" fill="#75977c" opacity=".07"/>
+<g><path d="M53 228Q34 156 83 108L103 62 130 90 164 56 183 111Q222 157 199 228L174 262H78Z" fill="#25272b" stroke="#75977c" stroke-width="6"/>
+        <path d="M76 153 107 129 128 145 150 127 181 153 167 196 128 220 88 194Z" fill="#75977c" opacity=".68"/>
+        <path d="M92 162 115 169M141 169 164 162" stroke="#f0d6a3" stroke-width="7" stroke-linecap="round"/>
+        <path d="M105 194Q128 209 151 194" fill="none" stroke="#17191d" stroke-width="6"/>
+        <path d="M68 113 39 85 80 94M184 112 218 77 178 94" fill="#25272b" stroke="#75977c" stroke-width="5"/>
+        <path d="M78 225 56 275M177 225 199 275" stroke="#25272b" stroke-width="18" stroke-linecap="round"/></g>
+<path d="M26 280H230" stroke="#75977c" stroke-opacity=".5"/>
+<text x="128" y="295" text-anchor="middle" fill="#e7d3b1" font-family="Georgia,serif" font-size="13" letter-spacing="2">MIRE SLIME</text>
+<text x="128" y="311" text-anchor="middle" fill="#b8a58b" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.5">THE DROWNED OOZE</text>
+</svg>

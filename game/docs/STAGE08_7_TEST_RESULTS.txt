@@ -1,0 +1,27 @@
+ASHEN REALMS v0.8.7 — STAGE 08.7 TEST RESULTS
+Date: 2026-12-04
+Base: v0.8.6 / schema 10
+
+AUTOMATED TESTS
+- npm test: 146 passed, 0 failed.
+- Includes all 143 Stage 08.6 tests plus three Stage 08.7 checks for six universal equipment assets, class-neutral slot mapping, rarity-frame treatment and presentation-only schema safety.
+- JavaScript syntax: public/app.js, src/app.mjs, src/server.mjs and src/equipment.mjs passed node --check.
+
+ART INTEGRATION
+- Six 512×512 transparent WebP equipment illustrations added: weapon, helmet, armor, boots, ring and necklace.
+- Shared slot mapping is class-neutral; no class-specific equipment image variants are defined.
+- Images are used in the left equipped profile, Ashen Camp loadout, General Store, inventory and Buyback.
+- Existing rarity frame colors are retained and extended to matching icon-frame glow.
+- All six assets are explicitly allowlisted by the local server.
+
+ISOLATED LOCAL HTTP SMOKE
+- /api/health: HTTP 200, stage 8.7, database ready (schema 10).
+- All six equipment image URLs: HTTP 200, image/webp.
+- Smoke checks used the working-copy local database only; the user's Windows database was not opened or modified.
+
+SAFETY / LIMITATIONS
+- No database migration; schema remains 10.
+- No gameplay formulas, prices, bonuses, rarity values, class stats or equipment rules changed.
+- Patch excludes game/data, SQLite databases, credentials, .env, secrets and node_modules.
+- Windows Chrome visual acceptance remains pending.
+- Remaining premium art: Briars and Bone environment, Forgotten Barrow environment and ten Trial Tower creatures.

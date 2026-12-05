@@ -1,0 +1,2 @@
+ASHEN REALMS v0.9.0-ui.2 (Stage 09.0b)
+Stop server. Back up game/data outside game folder. Overlay included game folder on v0.9.0-ui.1. Run npm.cmd test; expect 170/170 on reconstructed source. Run npm.cmd start, Ctrl+F5. Never run db:init. Schema 11 unchanged. Test a cleared Tower floor: 0 XP, normal Gold; first clear: normal XP.

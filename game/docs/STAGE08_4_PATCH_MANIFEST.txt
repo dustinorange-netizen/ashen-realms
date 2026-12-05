@@ -1,0 +1,77 @@
+Ashen Realms v0.8.4 — Stage 08.4 overlay patch manifest
+Target: v0.8.3 / schema 8
+Result: v0.8.4 / schema 9
+Changed/new files: 51
+
+Included:
+- 17 premium expanded-world creature WebP assets and 3 premium regional environment WebP assets.
+- Local premium image routing and SVG fallbacks.
+- Stable combat action refresh, preserved scroll, cached pose images, sticky HP/MP and tabs.
+- Eight expandable character stat explanations.
+- Tower marker reposition.
+- Separate repeatable Hunt Contract board and server-side hunt provenance.
+- Migration 009, which preserves all existing saved data and adds hunt_id provenance.
+- Updated app, server, tests, README, Stage 08.4 documentation, development log and chat handoff.
+
+Exact overlay paths:
+- game/package.json
+- game/README.md
+- game/migrations/009_hunt_contracts.sql
+- game/src/expanded-areas.mjs
+- game/src/hunts.mjs
+- game/src/combat.mjs
+- game/src/db.mjs
+- game/src/app.mjs
+- game/src/server.mjs
+- game/public/app.js
+- game/public/index.html
+- game/public/style.css
+- game/test/combat.test.mjs
+- game/test/equipment.test.mjs
+- game/test/stage081_navigation.test.mjs
+- game/test/characters.test.mjs
+- game/test/stage071.test.mjs
+- game/test/stage082_accessibility.test.mjs
+- game/test/stage072-placeholder.test.mjs
+- game/test/stage084.test.mjs
+- game/test/foundation.test.mjs
+- game/test/stage083.test.mjs
+- game/test/auth.test.mjs
+- game/test/stage080.test.mjs
+- game/docs/STAGE08_4_INSTALL.md
+- game/docs/DEVELOPMENT_LOG.md
+- game/docs/STAGE08_4_TEST_RESULTS.txt
+- game/docs/STAGE08_4.md
+- game/docs/STAGE08_4_PATCH_MANIFEST.txt
+- game/docs/GAME_VISION.md
+- game/docs/CHAT_HANDOFF.md
+- game/public/art/area-blackened_treeline-premium.webp
+- game/public/art/mob-bramble_gnasher-premium.webp
+- game/public/art/mob-blackbark_husk-premium.webp
+- game/public/art/mob-hexbound_sentry-premium.webp
+- game/public/art/mob-emberwing_harrier-premium.webp
+- game/public/art/mob-fen_leech-premium.webp
+- game/public/art/mob-bogscale_basilisk-premium.webp
+- game/public/art/mob-drowned_revenant-premium.webp
+- game/public/art/mob-rotspore_crawler-premium.webp
+- game/public/art/area-drowned_hollow-premium.webp
+- game/public/art/mob-briarhorn_stag-premium.webp
+- game/public/art/mob-dreadmaw_bear-premium.webp
+- game/public/art/mob-cinderback_boar-premium.webp
+- game/public/art/mob-needlewing_moth-premium.webp
+- game/public/art/mob-ruinblade_captain-premium.webp
+- game/public/art/mob-mirehide_behemoth-premium.webp
+- game/public/art/mob-ashen_crossbowman-premium.webp
+- game/public/art/mob-ironbound_marauder-premium.webp
+- game/public/art/mob-ruin_skulker-premium.webp
+- game/public/art/area-fallen_ruins-premium.webp
+
+Not included:
+- game/data/
+- SQLite databases or user saves
+- node_modules/
+- .env, credentials or secrets
+- external dependencies
+
+Installation: extract at repository root; merge game/; back up game/data first; run npm.cmd test; then npm.cmd start.
+Never run db:init on an existing save.

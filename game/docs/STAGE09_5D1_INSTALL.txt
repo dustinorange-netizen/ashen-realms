@@ -1,0 +1,6 @@
+Stage 09.5d.1 Warrior animation — v0.9.5-art.1
+Prerequisite: v0.9.5-ui.4 Victory Rewards.
+Stop server; back up game/data; overlay ZIP over repo root.
+From game directory: npm.cmd test then npm.cmd start. Ctrl+F5 in Chrome.
+Expect footer v0.9.5-art.1 and 224 tests. Never run db:init.
+No migration or save data. Test Warrior normal, Shieldbreaker, repeat, final strike and reduced motion; verify Assassin unchanged. Browser visuals pending.

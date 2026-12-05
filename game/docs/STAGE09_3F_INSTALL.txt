@@ -1,0 +1,2 @@
+Stage 09.3f | v0.9.3-ui.4
+Stop server. Back up game/data. Extract ZIP at repository root over Stage 09.3e. Run npm.cmd test (203 passed), npm.cmd start, Ctrl+F5. Schema 15 migrates automatically. Do NOT run db:init. Verify footer. Activity checks appear only after extended repeated farming. No actual Windows visual verification yet.

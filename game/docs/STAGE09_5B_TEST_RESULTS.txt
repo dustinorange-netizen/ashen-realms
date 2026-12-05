@@ -1,0 +1,12 @@
+Node 22.16.0 — full npm test 214/214 PASS; node --check public/app.js PASS.
+  ...
+1..214
+# tests 214
+# suites 0
+# pass 214
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13295.362391
+Actual loopback HTTP test included; simulated modal; not actual Windows browser/audio validation.

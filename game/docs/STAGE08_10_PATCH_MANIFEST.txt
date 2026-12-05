@@ -1,0 +1,17 @@
+game/docs/CHAT_HANDOFF.md
+game/docs/DEVELOPMENT_LOG.md
+game/docs/GAME_VISION.md
+game/docs/STAGE08_10.md
+game/docs/STAGE08_10_INSTALL.md
+game/docs/STAGE08_10_PATCH_MANIFEST.txt
+game/docs/STAGE08_10_TEST_RESULTS.txt
+game/package.json
+game/public/app.js
+game/public/index.html
+game/public/style.css
+game/test/stage0810.test.mjs
+game/test/stage082_accessibility.test.mjs
+game/test/stage085.test.mjs
+game/test/stage086_art.test.mjs
+game/test/stage087_equipment_art.test.mjs
+game/test/stage088.test.mjs

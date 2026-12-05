@@ -1,0 +1,2 @@
+Stage 09.5d.14 / v0.9.5-art.14
+Requires Stage 09.5d.13. Stop server; back up game/data. Extract at repository root. From game run npm.cmd test and npm.cmd start. Ctrl+F5. Never db:init. No schema/data changes. Check Blackened Treeline cards and previously approved artwork.

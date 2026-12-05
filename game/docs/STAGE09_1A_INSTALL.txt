@@ -1,0 +1,9 @@
+ASHEN REALMS — v0.9.1-ui.1
+Requires installed Stage 09.1 v0.9.1 (Compact Camp patch).
+1. Stop the running server (Ctrl+C).
+2. Back up game/data with server stopped.
+3. Extract this ZIP at repository root (parent of game), overwrite/merge.
+4. From game, run npm.cmd test (expected 178 passing).
+5. Run npm.cmd start; hard refresh Chrome Ctrl+F5.
+No database migration. Never run db:init. No database files included.
+Verify Ashen Camp -> Blacksmith -> choose item -> Enhance to +1.

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" role="img" aria-label="WARRIOR">
+<defs><radialGradient id="bg"><stop stop-color="#a75d43" stop-opacity=".35"/><stop offset="1" stop-color="#12171b"/></radialGradient><linearGradient id="frame" x2="0" y2="1"><stop stop-color="#a75d43" stop-opacity=".8"/><stop offset="1" stop-color="#342b25"/></linearGradient></defs>
+<rect width="256" height="320" rx="14" fill="url(#bg)"/>
+<path d="M15 15H241V305H15Z" fill="none" stroke="url(#frame)" stroke-width="2"/>
+<circle cx="128" cy="145" r="99" fill="#a75d43" opacity=".07"/>
+<g><path d="M128 110 95 150 76 225 91 260 165 260 180 225 161 150Z" fill="#24262a" stroke="#a75d43" stroke-width="5"/>
+        <path d="M103 147 128 166 153 147 164 230H92Z" fill="#a75d43" opacity=".5"/>
+        <path d="M104 103Q128 65 152 103L147 143 128 160 109 143Z" fill="#b88f70" stroke="#302a27" stroke-width="5"/>
+        <path d="M99 106Q100 62 128 60Q160 64 158 108L145 96 128 88 110 100Z" fill="#25262b" stroke="#a75d43" stroke-width="5"/>
+        <path d="M92 168 54 215 68 228 110 190M164 168 203 215 190 229 148 190" fill="none" stroke="#b88f70" stroke-width="13" stroke-linecap="round"/>
+        <path d="M88 252 75 298M168 252 181 298" stroke="#171a1e" stroke-width="19" stroke-linecap="round"/>
+        <path d="M66 212 43 150M190 212 215 150" stroke="#a75d43" stroke-width="6" stroke-linecap="round"/></g>
+<path d="M26 280H230" stroke="#a75d43" stroke-opacity=".5"/>
+<text x="128" y="295" text-anchor="middle" fill="#e7d3b1" font-family="Georgia,serif" font-size="13" letter-spacing="2">WARRIOR</text>
+<text x="128" y="311" text-anchor="middle" fill="#b8a58b" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.5">IRON VANGUARD</text>
+</svg>

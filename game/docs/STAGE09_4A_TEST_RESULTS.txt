@@ -1,0 +1,23 @@
+Node 22.16.0; npm test
+
+# Subtest: Stage 06.8 retires the articulated rig while preserving its source assets for rollback
+ok 206 - Stage 06.8 retires the articulated rig while preserving its source assets for rollback
+  ---
+  duration_ms: 0.793884
+  type: 'test'
+  ...
+# Subtest: Stage 06.5 preserves the old APNG as a resilient fallback and does not add a migration
+ok 207 - Stage 06.5 preserves the old APNG as a resilient fallback and does not add a migration
+  ---
+  duration_ms: 0.254903
+  type: 'test'
+  ...
+1..207
+# tests 207
+# suites 0
+# pass 207
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11179.976

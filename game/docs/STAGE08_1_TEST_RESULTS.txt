@@ -1,0 +1,40 @@
+ASHEN REALMS v0.8.1 — STAGE 08.1 TEST RESULTS
+Date: 2026-12-03
+
+AUTOMATED TEST SUITE
+- Command: npm test
+- Result: 115 tests passed, 0 failed.
+- Includes Stage 08 equipment migration, ownership, idempotency, price authority, combat stat application, active-fight purchase/equip lock, and Stage 08.1 navigation tests.
+
+SYNTAX CHECKS
+- public/app.js: passed
+- src/app.mjs: passed
+- src/server.mjs: passed
+- src/combat.mjs: passed
+- src/equipment.mjs: passed
+- src/db.mjs: passed
+
+CHROMIUM OFFLINE UI FIXTURE
+- Four navigation tabs render: World Map, Introduction, Repeatable Hunts, Ashen Camp.
+- Introduction is selected and World Map is disabled while the introduction is incomplete.
+- After all five introduction nodes are marked cleared, World Map becomes enabled and is the default tab.
+- The original five Forsaken Path nodes appear only in the Introduction tab.
+- The World Map tab displays the expanded area's five-enemy roster.
+- Starting an expanded encounter places the active battle panel before the tabs.
+- The page scrolls to the active battle panel after starting an encounter; measured battle panel top was 18 CSS pixels below the viewport top.
+- Camp tab displays exactly four equipment slots and four Common store items.
+- Buy/equip controls are disabled while an encounter is active.
+- Narrow/mobile viewport displays tabs in a two-column grid.
+- No JavaScript page errors were recorded in the fixture.
+
+LIMITATIONS
+- Browser verification used Chromium with mocked API responses and local project artwork because direct navigation to localhost was blocked in the test environment.
+- This does not replace the user's Windows Chrome acceptance test against their existing local SQLite save.
+- Equipment prices/bonuses remain first-pass tuning values.
+- No live user's database was opened or modified during development.
+
+DATABASE
+- Current schema: 7.
+- Stage 08.1 adds no migration beyond Stage 08.0 migration 007.
+- Back up all of game/data before installation.
+- Never run db:init against an existing save.

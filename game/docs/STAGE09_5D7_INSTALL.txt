@@ -1,0 +1,4 @@
+Ashen Realms v0.9.5-art.7 — Install over v0.9.5-art.6
+Stop server; back up game/data; extract ZIP at repository root (overlay game/).
+From game/: npm.cmd test; npm.cmd start. Ctrl+F5. Footer must show 0.9.5-art.7.
+Never db:init. No DB or migration files included. Check Tower cards and battles on floors 16–25.

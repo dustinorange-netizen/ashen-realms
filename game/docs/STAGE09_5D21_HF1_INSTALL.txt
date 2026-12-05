@@ -1,0 +1,1 @@
+Test-only hotfix for art.21. Extract at repository root (game/ directory in archive). Run npm.cmd test from game, then npm.cmd start if server stopped. No live runtime changes, no database access or migration. Never db:init. Footer unchanged.

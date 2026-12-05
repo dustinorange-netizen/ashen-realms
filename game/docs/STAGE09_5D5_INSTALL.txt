@@ -1,0 +1,2 @@
+Ashen Realms Stage09.5d.5 / 0.9.5-art.5
+Requires 0.9.5-art.4. Stop server; backup game/data. Extract at repository root (game/ overlay). In game: npm.cmd test; npm.cmd start; Ctrl+F5. No migration; schema17. NEVER db:init. Verify footer 0.9.5-art.5. Test Paladin, Camp, Journal, red dots. No actual player data included.

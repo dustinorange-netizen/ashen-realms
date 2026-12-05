@@ -1,0 +1,1 @@
+CUMULATIVE PARTIAL PATCH. Supports v0.9.5-art.15 or art.16. Stop server, back up game/data, extract at repo root, npm.cmd test, npm.cmd start, Ctrl+F5. Footer 0.9.5-art.17. No migration. Never run db:init. Forgotten Barrow and final bounty art pending.

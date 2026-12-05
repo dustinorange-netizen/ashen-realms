@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 360" role="img" aria-label="Mire Slime, the Rotfen Devourer">
+<defs>
+ <linearGradient id="slimeShell" x1=".08" y1=".05" x2=".88" y2=".95"><stop stop-color="#d8ef9a"/><stop offset=".18" stop-color="#80ad49"/><stop offset=".48" stop-color="#365b2b"/><stop offset=".78" stop-color="#182c20"/><stop offset="1" stop-color="#0c1714"/></linearGradient>
+ <linearGradient id="slimeGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6ff9a" stop-opacity=".72"/><stop offset=".42" stop-color="#91c94a" stop-opacity=".22"/><stop offset="1" stop-color="#102b1c" stop-opacity=".05"/></linearGradient>
+ <radialGradient id="slimeCore"><stop stop-color="#f4ff8b"/><stop offset=".35" stop-color="#a9e64b"/><stop offset=".72" stop-color="#5d9e29" stop-opacity=".5"/><stop offset="1" stop-color="#1a391e" stop-opacity="0"/></radialGradient>
+ <radialGradient id="slimeEye"><stop stop-color="#fff6a6"/><stop offset=".35" stop-color="#d7ff59"/><stop offset="1" stop-color="#7bbd2e"/></radialGradient>
+ <linearGradient id="slimeAcid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d5f46b"/><stop offset="1" stop-color="#4b8b2d"/></linearGradient>
+ <filter id="slimeGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="slimeShadow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<style>
+@keyframes slimeBreath{0%,100%{transform:translateY(0) scaleX(1) scaleY(1)}50%{transform:translateY(-4px) scaleX(1.015) scaleY(1.025)}}
+@keyframes slimeRipple{0%,100%{transform:scaleX(1);opacity:.45}50%{transform:scaleX(1.08);opacity:.85}}
+@keyframes slimeBubbles{0%{transform:translateY(8px);opacity:0}35%{opacity:.8}100%{transform:translateY(-24px);opacity:0}}
+@keyframes slimeDrip{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.16)}}
+.slime-body{transform-box:fill-box;transform-origin:center bottom;animation:slimeBreath 2.9s ease-in-out infinite}
+.slime-core{animation:slimeRipple 2.4s ease-in-out infinite;transform-origin:center}
+.slime-bubble{transform-box:fill-box;transform-origin:center;animation:slimeBubbles 2.8s ease-out infinite}
+.slime-bubble:nth-child(2){animation-delay:-.9s}.slime-bubble:nth-child(3){animation-delay:-1.7s}
+.slime-drips{transform-box:fill-box;transform-origin:top;animation:slimeDrip 2.2s ease-in-out infinite}
+</style>
+<ellipse cx="257" cy="324" rx="205" ry="19" fill="#020706" opacity=".72" filter="url(#slimeShadow)"/>
+<g class="slime-body">
+ <path d="M34 278Q18 255 43 226L66 202Q48 157 90 126Q117 94 160 103Q181 61 229 75Q266 43 303 85Q357 67 381 116Q435 121 446 170Q482 207 454 251Q437 293 383 304L112 311Q55 309 34 278Z" fill="url(#slimeShell)" stroke="#182b1d" stroke-width="9"/>
+ <path d="M58 244Q52 201 91 164Q124 130 164 143Q184 105 226 117Q267 84 300 122Q351 104 383 147Q430 165 423 218Q408 269 365 280L121 284Q78 280 58 244Z" fill="url(#slimeGlass)" stroke="#a9d86a" stroke-opacity=".42" stroke-width="4"/>
+ <ellipse class="slime-core" cx="279" cy="171" rx="89" ry="87" fill="url(#slimeCore)" filter="url(#slimeGlow)"/>
+ <path d="M105 178Q128 146 164 155Q189 129 219 155Q248 136 277 159Q304 144 337 169L322 205Q276 220 233 213Q174 229 119 209Z" fill="#122219" stroke="#243c22" stroke-width="7"/>
+ <path d="M115 190Q159 208 203 189Q245 215 289 190Q316 186 334 196L322 233Q273 260 227 239Q167 258 127 224Z" fill="#091511" stroke="#1b2c1b" stroke-width="7"/>
+ <path d="M139 205l12 27 11 -24 14 33 12 -31 17 28 12 -31 17 27 12 -28 16 20 12 -24" fill="#e2e9bb" stroke="#8ca46a" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M151 232Q224 263 307 226" fill="none" stroke="#557b32" stroke-width="8" opacity=".8"/>
+ <ellipse cx="147" cy="155" rx="12" ry="9" fill="url(#slimeEye)" filter="url(#slimeGlow)"/><ellipse cx="303" cy="153" rx="13" ry="9" fill="url(#slimeEye)" filter="url(#slimeGlow)"/>
+ <path d="M133 142l25 -12M286 139l27 -10" stroke="#c5ee71" stroke-width="6" stroke-linecap="round" opacity=".65"/>
+ <path d="M79 225Q48 242 39 274Q72 280 104 257M390 231Q443 239 465 270Q430 290 389 270" fill="none" stroke="url(#slimeAcid)" stroke-width="18" stroke-linecap="round"/>
+ <path class="slime-drips" d="M93 245Q82 278 66 296Q57 308 72 313Q90 313 98 289L111 263M352 250Q365 280 384 296Q396 306 384 315Q366 318 354 292L339 265" fill="url(#slimeAcid)" stroke="#254c25" stroke-width="4"/>
+ <path d="M178 105Q168 83 184 69Q198 91 198 109M319 110Q331 84 352 78Q351 104 334 126" fill="#294b28" stroke="#8ab85b" stroke-width="5"/>
+ <path d="M213 107Q228 82 245 78M250 112Q270 95 287 101" fill="none" stroke="#d6ee8b" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+ <path d="M94 188Q108 170 126 173M345 181Q363 166 380 180" fill="none" stroke="#d6f58b" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+ <g fill="#d9f77b" filter="url(#slimeGlow)"><circle cx="235" cy="154" r="4"/><circle cx="266" cy="196" r="3"/><circle cx="190" cy="250" r="3"/><circle cx="352" cy="225" r="3"/></g>
+</g>
+<g class="slime-bubble" fill="#d8ff8c" fill-opacity=".65" stroke="#eaffb2" stroke-width="2"><circle cx="113" cy="123" r="7"/><circle cx="365" cy="135" r="5"/></g>
+<g class="slime-bubble" fill="none" stroke="#c6ee79" stroke-width="3"><circle cx="274" cy="95" r="6"/><circle cx="409" cy="201" r="4"/></g>
+<path d="M59 299Q83 318 122 314M373 315Q411 310 437 289" fill="none" stroke="#b9e85b" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+</svg>

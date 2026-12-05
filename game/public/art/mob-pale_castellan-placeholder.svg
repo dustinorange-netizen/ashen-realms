@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 410" role="img" aria-labelledby="title desc">
+<title id="title">The Pale Castellan — temporary placeholder art</title><desc id="desc">Stylized dark-fantasy silhouette placeholder for The Pale Castellan. Premium creature artwork will replace this temporary asset.</desc>
+<defs>
+ <linearGradient id="hide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#68727d"/><stop offset=".48" stop-color="#242a32"/><stop offset="1" stop-color="#101514"/></linearGradient>
+ <linearGradient id="hideLight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9becb"/><stop offset="1" stop-color="#242a32"/></linearGradient>
+ <radialGradient id="eye"><stop stop-color="#fff4c5"/><stop offset=".35" stop-color="#c4e7f2"/><stop offset="1" stop-color="#a52e20"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<circle cx="260" cy="205" r="190" fill="#68727d" opacity=".10"/><circle cx="260" cy="222" r="174" fill="none" stroke="#a9becb" stroke-width="3" opacity=".18" stroke-dasharray="9 15"/><circle cx="260" cy="222" r="145" fill="none" stroke="#c4e7f2" stroke-width="2" opacity=".14"/><path d="M260 22l16 32 36 5 -26 25 6 36 -32 -17 -32 17 6 -36 -26 -25 36 -5Z" fill="none" stroke="#c4e7f2" stroke-width="5" opacity=".75"/>
+<ellipse cx="260" cy="376" rx="174" ry="17" fill="#000" opacity=".7" filter="url(#shadow)"/>
+<g>
+        <g fill="url(#hide)" stroke="#171b19" stroke-width="9" stroke-linejoin="round">
+          <path d="M219 130Q261 98 304 132L330 236 289 274 221 270 185 230Z"/>
+          <path d="M211 250L194 332 170 370 220 375 249 294Z"/><path d="M289 250L315 330 342 369 294 375 260 293Z"/>
+          <path d="M197 145Q154 150 137 214L159 235 214 202Z"/><path d="M316 146Q363 150 383 211L360 237 305 202Z"/>
+          <path d="M218 124Q214 67 263 52Q313 65 306 126L284 153 233 151Z"/>
+        </g>
+        <path d="M226 104Q263 75 297 104L287 132 236 132Z" fill="#111719"/>
+        <path d="M239 115l16 4M275 119l16 -5" stroke="#a9becb" stroke-width="7" filter="url(#glow)"/>
+        <path d="M209 177l54 31 54 -31M228 237l36 17 38 -17" fill="none" stroke="#a9becb" stroke-width="7" opacity=".8"/>
+        <path d="M378 205L420 57 438 61 404 222" fill="none" stroke="#d7c9ac" stroke-width="10" stroke-linecap="round"/>
+        <path d="M409 60l22 -35 8 44Z" fill="#a9becb" stroke="#171b19" stroke-width="5"/>
+        <path d="M220 62l42 -39 44 39 -12 38 -61 0Z" fill="#a9becb" stroke="#171b19" stroke-width="7"/><path d="M175 177l-48 33 42 42M337 177l48 33 -42 42" fill="none" stroke="#d5c6a9" stroke-width="12"/></g>
+<path d="M90 356Q260 328 430 356" fill="none" stroke="#a9becb" stroke-width="2" opacity=".26"/>
+<g fill="#c4e7f2" opacity=".8"><circle cx="110" cy="290" r="2"/><circle cx="400" cy="310" r="2.5"/><circle cx="142" cy="105" r="2"/><circle cx="380" cy="88" r="2"/></g>
+<g transform="translate(18 18)"><rect width="132" height="25" rx="4" fill="#0b1113" stroke="#a9becb" stroke-opacity=".65"/><text x="66" y="17" text-anchor="middle" font-family="Georgia,serif" font-size="10" letter-spacing="1.5" fill="#e8d6b6">FIELD PLACEHOLDER</text></g>
+<text x="502" y="397" text-anchor="end" font-family="Georgia,serif" font-size="10" letter-spacing="1.3" fill="#d9c7a4" opacity=".7">ASHEN REALMS · TEMP ART</text>
+</svg>

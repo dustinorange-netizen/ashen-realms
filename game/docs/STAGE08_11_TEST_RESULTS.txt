@@ -1,0 +1,7 @@
+ASHEN REALMS v0.8.11 — TEST RESULTS
+Date: 2026-12-04
+Base v0.8.10, schema 10. Baseline npm test: 154/154 PASS. Final npm test: 157/157 PASS.
+Node syntax checks: app.js, tower.mjs and server.mjs passed.
+Authenticated regression: initial floor milestone gear awarded; selling unequipped item creates buyback; replay earns normal Gold but no duplicate milestone; repurchase restores exactly one item at quoted price.
+All five local premium environment asset paths checked; new WebP served with correct MIME and byte equality. HTTP smoke: health, index, app, CSS, Barrow WebP and fallback SVG all HTTP 200.
+Schema remains 10. Health stage intentionally remains 8.9. Isolated QA database removed. No user's save accessed. Windows visual acceptance pending. Tower art generation failed to supply usable landscape; no UI mockup installed.

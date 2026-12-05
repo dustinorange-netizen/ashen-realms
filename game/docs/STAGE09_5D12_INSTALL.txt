@@ -1,0 +1,2 @@
+Stage 09.5d.12 / v0.9.5-art.12
+Requires Stage 09.5d.11. Stop server; back up game/data. Extract at repository root. From game run npm.cmd test and npm.cmd start. Ctrl+F5. Never db:init. No schema/data changes. Check uniform cards on every Tower page.

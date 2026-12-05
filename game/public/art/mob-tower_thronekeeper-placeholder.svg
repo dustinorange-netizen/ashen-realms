@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" role="img" aria-label="THRONEKEEPER, temporary Trial Tower placeholder art">
+<title>THRONEKEEPER — temporary Trial Tower placeholder art</title>
+<defs>
+ <radialGradient id="bg"><stop stop-color="#3a3024"/><stop offset="1" stop-color="#0b1114"/></radialGradient>
+ <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#d47737"/><stop offset=".55" stop-color="#37302a"/><stop offset="1" stop-color="#111719"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="320" height="360" fill="url(#bg)"/>
+<circle cx="160" cy="165" r="116" fill="none" stroke="#d47737" stroke-opacity=".28" stroke-width="2"/>
+<circle cx="160" cy="165" r="92" fill="none" stroke="#c7a66a" stroke-opacity=".12" stroke-dasharray="4 8"/>
+<path d="M18 320 Q160 280 302 320" fill="none" stroke="#b89964" stroke-opacity=".25" stroke-width="2"/>
+<g fill="url(#metal)" stroke="#d0b27b" stroke-width="4" stroke-linejoin="round">
+ <path d="M125 115 L195 115 L215 280 L105 280 Z"/>
+ <path d="M120 160 L65 220 L85 245 L145 205 M200 160 L255 220 L235 245 L175 205" fill="none" stroke-width="17" stroke-linecap="round"/>
+ <path d="M130 110 Q160 35 195 110 L185 155 L140 155 Z"/>
+</g>
+<g fill="#ffb75b" filter="url(#glow)">
+ <ellipse cx="145" cy="120" rx="7" ry="5"/><ellipse cx="175" cy="120" rx="7" ry="5"/>
+</g>
+<path d="M145 148 Q160 158 175 148" fill="none" stroke="#d98d4a" stroke-width="3"/>
+<g fill="none" stroke="#d47737" stroke-width="3" opacity=".75">
+ <path d="M40 65 L55 80 L40 95 M280 65 L265 80 L280 95"/>
+ <path d="M40 260 L55 275 L40 290 M280 260 L265 275 L280 290"/>
+</g>
+<rect x="12" y="304" width="296" height="44" rx="4" fill="#080e11" stroke="#ad8c5b"/>
+<text x="160" y="322" text-anchor="middle" fill="#e7d1aa" font-family="Georgia,serif" font-size="12" letter-spacing="1">THRONEKEEPER</text>
+<text x="160" y="338" text-anchor="middle" fill="#c4a36d" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.4">FLOOR 24 · TEMPORARY ART</text>
+</svg>

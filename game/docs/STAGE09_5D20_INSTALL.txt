@@ -1,0 +1,1 @@
+CUMULATIVE PATCH for 0.9.5-art.15 through art.19. Stop server, back up game/data, extract ZIP at repo root, npm.cmd test, npm.cmd start, Ctrl+F5. Footer 0.9.5-art.20. No migration. Never db:init.

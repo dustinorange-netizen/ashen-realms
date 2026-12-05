@@ -1,0 +1,32 @@
+Ashen Realms v0.8.3 — Stage 08.3 test results
+=============================================
+
+Reconstructed baseline:
+- Original Ashen_Realms_SOURCE_0610(2).zip
+- Stage 06.11, 06.12, 07.0, 07.1, 07.2, 08.1 and 08.2 overlays
+- Baseline test suite: 120 passed, 0 failed
+
+v0.8.3:
+- Full Node test suite: 127 passed, 0 failed
+- Sequential expanded-area unlocks: PASS
+- Guardian remains fifth encounter: PASS
+- Trial Tower locked until three expanded regions cleared: PASS
+- Ten unique tower floors with Floor 5 elite and Floor 10 boss: PASS
+- Floor progression is sequential; cleared floors replay: PASS
+- Guaranteed floor 3/5/7/10 equipment drops: PASS
+- Tower reward cannot be duplicated by replay: PASS
+- Main campaign remains independent: PASS
+- Base + gear stat breakdown: PASS
+- Unequip removes stat effects, preserves inventory item and clamps resource maxima: PASS
+- Active encounter blocks equipment changes: PASS
+- Schema 7 -> 8 migration preserves character, gear, equipped slot, old victory and active encounters, and request receipts: PASS
+- Database enforces Tower floor/enemy ID provenance: PASS
+- Map/area/battle share a single viewport in the UI: PASS
+- Desktop Chromium offline fixture: PASS
+- 390px mobile Chromium offline fixture: PASS; no horizontal overflow
+- Isolated local HTTP server smoke test: `/api/health` reported stage 8.3/database ready after schema 7 -> 8; all 10 Tower SVG assets returned HTTP 200; authenticated `/api/combat/start` for Tower Floor 1 returned HTTP 201 with `Ashbound Acolyte` and `towerFloor: 1`.
+- Actual Windows Chrome and the user's local SQLite save: PENDING user acceptance
+
+Notes:
+- Chromium checks used the actual app JavaScript and CSS with mocked API data in an isolated offline fixture. They are not live Windows acceptance.
+- All Trial Tower SVG art is explicitly temporary pending premium illustrations.

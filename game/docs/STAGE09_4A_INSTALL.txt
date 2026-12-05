@@ -1,0 +1,6 @@
+Stage 09.4a / v0.9.4-ui.1
+Stop server; back up game/data; extract at repository root over Stage09.3f.
+From game directory: npm.cmd test; npm.cmd start. Ctrl+F5.
+Schema16 automatically. Never run db:init.
+Test Journal, title equip/remove, quest progress and claim.
+207/207 automated tests passed. Windows appearance pending.

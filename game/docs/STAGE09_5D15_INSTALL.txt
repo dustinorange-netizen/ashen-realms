@@ -1,0 +1,1 @@
+Install over 0.9.5-art.14. Stop server; back up game/data; overlay ZIP at repository root. In game folder run npm.cmd test, then npm.cmd start. Ctrl+F5; verify footer 0.9.5-art.15. Never run db:init. No schema or player data changes.

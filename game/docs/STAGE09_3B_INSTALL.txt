@@ -1,0 +1,1 @@
+Stop server. Back up game/data. Merge game folder into existing v0.9.3 or v0.9.3-ui.1 install. Run npm.cmd test (190 expected), npm.cmd start, Ctrl+F5. No new migration. Never run db:init.

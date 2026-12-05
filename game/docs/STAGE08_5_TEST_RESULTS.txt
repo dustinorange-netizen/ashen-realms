@@ -1,0 +1,35 @@
+Ashen Realms v0.8.5 / Stage 08.5 verification
+Date: 2026-12-04
+Runtime: Node.js v22.16.0
+Database target: schema 10
+
+Baseline
+- Reconstructed v0.8.4 source by applying the original source archive and every overlay through Stage 08.4.
+- Baseline test suite before Stage 08.5 edits: 133/133 passed.
+
+Final automated verification
+- `npm test`: 141 tests passed, 0 failed.
+- `node --check public/app.js`: passed.
+- `node --check src/equipment.mjs`: passed.
+- `node --check src/server.mjs`: passed.
+- PostCSS parsed `public/style.css`: passed (678 top-level nodes).
+- Schema 9→10 migration fixture: preserved character identity, level, XP, Gold, HP/MP, item IDs, equipped item links, encounter history and receipts; foreign-key check empty; SQLite integrity check `ok`.
+- Accessory tests: Ring and Necklace equip correctly; server-derived Dexterity, Intelligence and maximum Mana update.
+- Sale/buyback tests: equipped gear is unequipped and bonuses removed; Gold credited once; repurchase is substantially more expensive; item returns unequipped; idempotency, ownership and active-encounter guards pass.
+- UI source tests: six slots, rarity palette, Introduction creature art, Tower marker coordinate and sell/repurchase controls present.
+
+Isolated local HTTP smoke
+- `/api/health`: HTTP 200, stage 8.5, database ready (schema 10).
+- `/`, `/app.js`, `/style.css`: HTTP 200.
+- Existing premium starter creature asset: HTTP 200 as `image/webp`.
+- Test account successfully purchased Ring and Necklace, equipped both, sold the equipped Ring, and repurchased it through the real local HTTP endpoints; all actions returned HTTP 200 and state reconciled as expected.
+- Test database and test account were isolated to the development worktree and removed after smoke testing. No user database was accessed.
+
+Visual acceptance limitation
+- Headless Chromium navigation to `127.0.0.1` was blocked by the environment's organization policy (`127.0.0.1 is blocked`). No claim of visual Chrome acceptance is made. Dustin must verify the layout and marker in his Windows Chrome installation after applying the overlay.
+
+Release safety
+- Overlay package excludes `game/data`, SQLite databases, credentials, `.env`, secrets and `node_modules`.
+- Do not run `db:init` or replace the existing database.
+- Release overlay verification: applied the 28-file v0.8.5 patch to a clean reconstructed v0.8.4 baseline; `npm test` again passed 141/141.
+- ZIP integrity test: PASS. SHA-256 checksum: PASS. Archive contains 28 entries and no SQLite/database files or `node_modules`.

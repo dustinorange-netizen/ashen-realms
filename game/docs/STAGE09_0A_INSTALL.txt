@@ -1,0 +1,2 @@
+ASHEN REALMS v0.9.0-ui.1 (Stage 09.0a)
+Install over v0.9.0 only. Stop server, back up game/data outside the game folder, overlay the included game folder (no nested game/game), run npm.cmd test, then npm.cmd start and Ctrl+F5. Never run db:init. Schema remains 11. Expected reconstructed test results: 169 pass, 0 fail. Verify Tower pages, battle scroll, camp navigation, gear arrows and Bonebound Archer faces left. Browser test blocked in build environment; Windows visual acceptance pending.

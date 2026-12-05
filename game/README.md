@@ -1,36 +1,50 @@
-# Ashen Realms — Stage 04: Combat Engine
+# Ashen Realms — v0.8.7 (Stage 08.7 universal premium equipment artwork)
 
-Ashen Realms is a private, local-development browser RPG prototype. Stage 04 adds a server-authoritative, turn-based combat loop to the Stage 01–03 account and character foundation. Requires Node.js 22.13+ (the target Windows PC uses Node 26). No third-party runtime dependencies are required.
+Ashen Realms is an original browser RPG in local development, designed for desktop and mobile. The current build remains a **single-player local prototype** with server-authoritative combat, progression and equipment; it is not yet a public MMO.
+
+## v0.8.7 changes
+
+- Adds six premium transparent WebP equipment illustrations: weapon, helmet, armor, boots, ring and necklace.
+- Uses the same slot artwork for every class; class differences remain in base stats, stat growth and combat abilities.
+- Displays the artwork in the left equipped-gear profile, Ashen Camp loadout, General Store, inventory and Camp Buyback.
+- Extends the existing Common, Uncommon, Rare, Epic, Legendary and Mythic rarity colors to matching image frames and glow.
+- Presentation-only; no gameplay, economy or database changes.
+
+## v0.8.6 changes
+
+- Adds premium transparent WebP artwork for the eight remaining expanded-world creatures: Vinebound Horror, Thornback Mantis, Briarheart Colossus, Barrow Wraith, Crypt Scarab, Bonebound Archer, Sepulcher Knight and the Pale Castellan.
+- The same creature art is used in both encounter cards and battle scenes through the shared art map.
+
+## Existing game foundation
+
+The Ashen Wilds contain five expanded regions with 25 unique encounters. The original five-fight Forsaken Path remains the Introduction. Repeatable Hunts is a separate five-contract board. The optional ten-floor Trial Tower Chapter I is playable after the first three expanded areas; it is bonus content, not the end of the campaign. The main world continues beyond the Ashen Wilds.
+
+The game has six classes and six equipment slots. The General Store sells modest generic starter gear; stronger equipment is earned through adventure and Trial Tower rewards. Selling equipped gear removes its bonuses, credits Gold and stores the item in Camp Buyback at a substantial repurchase markup.
+
+## Remaining premium artwork
+
+The Briars and Bone and Forgotten Barrow environments and all ten Trial Tower creatures still use their labelled local placeholders. Players Online, the shared weekly World Boss, rankings, Diamonds and Sidekick/Pet rewards remain future hosted-multiplayer work; they are not live local features.
 
 ## Run locally on Windows PowerShell
 
-From the `game` directory:
+From the repository's `game` directory:
 
 ```powershell
 npm.cmd test
-npm.cmd run db:init
 npm.cmd start
 ```
 
-Open http://127.0.0.1:8787/. Stop the local server with Ctrl+C. Local data is stored under `data/` and is excluded from Git. Back up the SQLite database while the server is stopped before applying future migrations. Never upload local database files, credentials, or environment secrets.
+Open http://127.0.0.1:8787/. Stop the local server with Ctrl+C. Local data is stored under `data/` and is excluded from packages.
 
-## Stage 04 gameplay
+## Database and preservation
 
-- Five starter enemies: Ash Wolf, Mire Slime, Hollow Bandit, Thorn Stalker and Grave Warden.
-- Turn-based server-calculated basic attacks, enemy retaliation, critical hits and evasion.
-- One server-defined ability for each of the six existing classes.
-- Persistent character health and mana.
-- Server-awarded XP and gold, level progression and derived stat growth.
-- Flee, defeat and recovery at the Ashen Camp (50% health and mana).
-- One active encounter per character, account ownership checks, expected-turn validation and idempotent request receipts to prevent duplicate turns/rewards.
+- Current database schema: **10**.
+- Normal startup automatically applies migration 010 from schema 9 to schema 10.
+- Back up the entire `game/data/` folder with the server stopped before installing v0.8.7.
+- **Never run `npm.cmd run db:init` on an existing save. Do not delete or replace `game/data/ashen-local.sqlite`.**
+- Never include local database files, credentials, `.env` files, secrets or `node_modules` in release packages.
 
-This is a local single-player gameplay prototype, not yet an MMO. There is no public access, real-time multiplayer, chat, inventory/equipment, item drops, final character/monster artwork or production deployment yet. The browser is untrusted; combat results and rewards are calculated and persisted on the server.
+See `docs/STAGE08_7.md`, `docs/STAGE08_7_INSTALL.md` and `docs/GAME_VISION.md` for implementation and roadmap details.
 
-## Stage history
 
-- Stage 01: local Node HTTP foundation and SQLite schema.
-- Stage 02: local prototype account registration, login and sessions.
-- Stage 03: account-owned character roster, six classes and three character slots.
-- Stage 04: turn-based combat, persistent health/mana, XP/gold and leveling.
-
-See `docs/CHAT_HANDOFF.md`, `docs/DEVELOPMENT_LOG.md`, `docs/SECURITY.md` and `docs/STAGE04.md`. Local authentication remains a prototype; do not deploy it or use real passwords.
+See docs/STAGE08_8.md for the latest v0.8.8 update.

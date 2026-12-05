@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 42 256 264" role="img" aria-label="Thorn Stalker animated battlefield artwork">
+<style>
+@keyframes creatureBreath {0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.012)}}
+@keyframes creatureHead {0%,100%{transform:rotate(0deg)}50%{transform:rotate(-2deg)}}
+@keyframes creatureEyes {0%,75%,100%{opacity:.72}82%{opacity:1}}
+@keyframes creatureLimbs {0%,100%{transform:translateY(0)}50%{transform:translateY(1.5px)}}
+.creature-body,.creature-face {transform-box:fill-box;transform-origin:center;animation:creatureBreath 2.8s ease-in-out infinite}
+.creature-face {animation-name:creatureHead;animation-duration:3.6s}
+.creature-eyes {animation:creatureEyes 2.4s ease-in-out infinite}
+.creature-limbs {transform-box:fill-box;transform-origin:center;animation:creatureLimbs 2.2s ease-in-out infinite}
+</style><g><path d="M53 228Q34 156 83 108L103 62 130 90 164 56 183 111Q222 157 199 228L174 262H78Z" fill="#25272b" stroke="#72865a" stroke-width="6" class="creature-body" />
+        <path d="M76 153 107 129 128 145 150 127 181 153 167 196 128 220 88 194Z" fill="#72865a" opacity=".68" class="creature-face" />
+        <path d="M92 162 115 169M141 169 164 162" stroke="#f0d6a3" stroke-width="7" stroke-linecap="round" class="creature-eyes" />
+        <path d="M105 194Q128 209 151 194" fill="none" stroke="#17191d" stroke-width="6" class="creature-mouth" />
+        <path d="M68 113 39 85 80 94M184 112 218 77 178 94" fill="#25272b" stroke="#72865a" stroke-width="5" class="creature-ears" />
+        <path d="M78 225 56 275M177 225 199 275" stroke="#25272b" stroke-width="18" stroke-linecap="round" class="creature-limbs" /></g>
+</svg>

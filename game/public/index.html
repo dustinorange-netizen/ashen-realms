@@ -3,52 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ashen Realms | Development</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="/app.js" defer></script>
+  <meta name="theme-color" content="#101619">
+  <title>Ashen Realms | The Ashen Wilds</title>
+  <link rel="stylesheet" href="/style.css?v=095d27">
+  <script src="/app.js?v=095d27" defer></script>
 </head>
 <body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <main>
-    <p class="kicker">ORANGEHOBBIES · PRIVATE DEVELOPMENT</p>
-    <h1>Ashen Realms</h1>
-    <p class="subtitle">The Ashen Wilds are waiting.</p>
-    <section>
-      <p class="kicker">STAGE 04 / COMBAT ENGINE</p>
-      <h2>Adventurer access</h2>
+    <header class="world-hero">
+      <img class="world-art" src="/art/ashen-wilds-environment.webp" alt="">
+      <div class="world-shade"></div>
+      <div class="brand-lockup">
+        <p class="kicker">ORANGEHOBBIES PRESENTS</p>
+        <h1>Ashen <em>Realms</em></h1>
+        <p class="subtitle">Beyond the veil, legends are forged in ash.</p>
+        <span class="world-mark">✦ &nbsp; THE ASHEN WILDS &nbsp; ✦</span>
+      </div>
+    </header>
+    <section class="game-shell">
+      <div class="section-heading" id="gate-heading">
+        <div><p class="kicker">ADVENTURER GATE · PRIVATE DEVELOPMENT</p><h2>Enter the Realms</h2></div>
+        <span class="build-mark">STAGE 09.5d.7 · TRIAL TOWER ARENA</span>
+      </div>
       <p id="status" role="status">Checking local database…</p>
-      <form id="auth-form">
-        <label for="username">Username</label>
+      <form id="auth-form" class="auth-form">
+        <label for="username">Adventurer name</label>
         <input id="username" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]+">
         <label for="password">Password (at least 12 characters)</label>
         <input id="password" type="password" autocomplete="current-password" required minlength="12" maxlength="256">
         <div class="actions">
-          <button id="login" type="submit">Sign in</button>
-          <button id="register" type="button">Create account</button>
+          <button id="login" type="submit">Enter the realm</button>
+          <button id="register" type="button" class="secondary-button">Create account</button>
         </div>
       </form>
       <div id="signed-in" hidden>
-        <p id="account"></p>
-        <button id="logout" type="button">Sign out</button>
+        <div class="account-strip"><p id="account"></p><div class="account-actions"><label id="character-switcher" class="character-switcher" hidden><span>Active adventurer</span><select id="character-switch" aria-label="Switch adventurer"></select></label><button id="new-character" type="button" class="secondary-button" hidden>New adventurer</button><button id="manage-hero" type="button" class="secondary-button" hidden>Manage hero</button><button id="logout" type="button" class="secondary-button">Sign out</button></div></div>
         <div id="characters-panel">
-          <h2>Your adventurers</h2>
-          <p id="slots" class="muted"></p>
-          <div id="roster"></div>
-          <form id="character-form">
-            <h3>Create a character</h3>
-            <label for="character-name">Character name (3–24 letters, numbers or underscores; starts with a letter)</label>
-            <input id="character-name" required minlength="3" maxlength="24" pattern="[A-Za-z][A-Za-z0-9_]{2,23}">
-            <label for="class-id">Choose a class</label>
-            <select id="class-id" required></select>
-            <div id="class-preview" class="class-preview"></div>
-            <button type="submit">Create adventurer</button>
-          </form>
-          <p id="character-message" role="status"></p>
+          <div class="section-heading roster-heading"><div><p class="kicker">YOUR LEGACY BEGINS</p><h2>Your adventurers</h2></div><p id="slots" class="muted"></p></div>
+          <div id="roster" class="roster-grid"></div>
         </div>
       </div>
+      <dialog id="character-dialog" class="character-dialog" aria-labelledby="character-dialog-title">
+        <form id="character-form" class="character-create">
+          <div class="dialog-heading"><div><p class="kicker">YOUR LEGACY BEGINS</p><h2 id="character-dialog-title">Call a new hero</h2></div><button id="close-character-dialog" type="button" class="secondary-button">Close</button></div>
+          <label for="character-name">Character name (3–24 letters, numbers or underscores; starts with a letter)</label>
+          <input id="character-name" required minlength="3" maxlength="24" pattern="[A-Za-z][A-Za-z0-9_]{2,23}">
+          <label for="class-id">Choose a path</label>
+          <select id="class-id" required></select>
+          <div id="class-gallery" class="class-gallery" role="group" aria-label="Choose a class by portrait"></div>
+          <div id="class-preview" class="class-preview"></div>
+          <p id="character-message" role="status"></p>
+          <div class="dialog-actions"><button type="submit">Forge adventurer</button></div>
+        </form>
+      </dialog>
+      <dialog id="delete-hero-dialog" class="character-dialog" aria-labelledby="delete-hero-title">
+        <form id="delete-hero-form" class="character-create">
+          <div class="dialog-heading"><div><p class="kicker">HERO MANAGEMENT</p><h2 id="delete-hero-title">Delete adventurer</h2></div><button id="cancel-hero-delete" type="button" class="secondary-button">Cancel</button></div>
+          <p id="delete-hero-summary"></p>
+          <p class="delete-hero-warning">This permanently removes this hero, equipment, gold, potions and all battle progress from the active game database. Other heroes are unaffected. This cannot be undone in the game.</p>
+          <label for="delete-hero-name">Type the hero's exact name to confirm.</label><input id="delete-hero-name" required autocomplete="off" spellcheck="false">
+          <label class="delete-hero-check"><input id="delete-hero-ack" type="checkbox" required> I understand this hero and their progress will be lost.</label>
+          <p id="delete-hero-message" role="status"></p>
+          <div class="dialog-actions"><button id="delete-hero-submit" class="danger-button" type="submit" disabled>Delete hero permanently</button></div>
+        </form>
+      </dialog>
+      <dialog id="milestone-dialog" class="milestone-dialog" aria-labelledby="milestone-heading"><div id="milestone-content"></div><div class="milestone-actions"><button id="milestone-continue" type="button" autofocus>Continue adventure</button></div></dialog>
       <p id="message" role="status"></p>
-      <p class="muted">Local development only. Combat, XP, gold and character health are saved in the local database. No public access or multiplayer yet.</p>
+      <p class="local-note">Local development realm · Character progress is stored on this computer.</p>
     </section>
-    <footer>Version 0.4.0 · Local build · Stage 04 Combat Engine</footer>
+    <footer><span>ASHEN REALMS</span><span>AN ORIGINAL FANTASY WORLD · LOCAL BUILD 0.9.5-art.27 · COMPLETE UNIQUE EQUIPMENT ARTWORK</span></footer>
   </main>
 </body>
 </html>

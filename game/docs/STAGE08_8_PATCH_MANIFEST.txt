@@ -1,0 +1,34 @@
+Ashen Realms v0.8.8 overlay from v0.8.7 / schema 10
+game/README.md
+game/docs/CHAT_HANDOFF.md
+game/docs/DEVELOPMENT_LOG.md
+game/docs/GAME_VISION.md
+game/docs/STAGE08_8.md
+game/docs/STAGE08_8_INSTALL.md
+game/docs/STAGE08_8_TEST_RESULTS.txt
+game/package.json
+game/public/app.js
+game/public/art/ashen-wilds-travel-map-premium.webp
+game/public/art/mob-tower_ascendant_warden-premium.webp
+game/public/art/mob-tower_ashbound_acolyte-premium.webp
+game/public/art/mob-tower_ashen_warlock-premium.webp
+game/public/art/mob-tower_ember_hexer-premium.webp
+game/public/art/mob-tower_gilded_executioner-premium.webp
+game/public/art/mob-tower_graveglass_juggernaut-premium.webp
+game/public/art/mob-tower_ironroot_sentinel-premium.webp
+game/public/art/mob-tower_rift_hound-premium.webp
+game/public/art/mob-tower_soulbound_duelist-premium.webp
+game/public/art/mob-tower_voidfang_stalker-premium.webp
+game/public/index.html
+game/public/style.css
+game/src/app.mjs
+game/src/equipment.mjs
+game/src/server.mjs
+game/test/equipment.test.mjs
+game/test/foundation.test.mjs
+game/test/stage072-placeholder.test.mjs
+game/test/stage082_accessibility.test.mjs
+game/test/stage086_art.test.mjs
+game/test/stage087_equipment_art.test.mjs
+game/test/stage088.test.mjs
+No database or migration changes.

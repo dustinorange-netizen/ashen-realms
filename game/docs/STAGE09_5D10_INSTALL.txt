@@ -1,0 +1,2 @@
+ASHEN REALMS — Stage 09.5d.10
+Requires v0.9.5-art.9. Stop the local server. Back up game/data. Extract ZIP over repository root. In game, run npm.cmd test then npm.cmd start. Hard-refresh Ctrl+F5. Footer 0.9.5-art.10. No schema change. Never run db:init.

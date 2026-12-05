@@ -1,0 +1,14 @@
+ASHEN REALMS v0.9.0 — CUMULATIVE PATCH
+Install over v0.8.10 or v0.8.11 (schema 10).
+
+1. Stop the existing server with Ctrl+C.
+2. BACK UP the complete existing game/data folder to a separate safe location. Do not extract any database.
+3. Extract the archive alongside your existing game folder and merge/replace the included files. Do not create game/game.
+4. Open PowerShell in the existing game folder. Run npm.cmd test. Expected reconstructed baseline: 166 tests passed, zero failed. Stop if failures occur.
+5. If tests pass, run npm.cmd start. Normal startup applies schema 11. Never run db:init.
+6. Open/refresh Chrome at http://127.0.0.1:8787 using Ctrl+F5. Sign in and verify your existing character, level, gear, gold and inventory. If prior tower cleared 10/10, expect 10/25, floor 11 available, floors 12–25 locked.
+7. Check floor 11 combat, chapter grouping, and first-clear gear awards.
+
+If startup/migration fails, stop immediately and preserve both the backup and original save; send the error. Rollback requires matching prior code AND pre-upgrade database backup; do not point older code at migrated schema 11.
+
+Artwork: prior Barrow premium scene included. New floors use temporary portraits; dedicated tower battlefield remains outstanding. Balance is provisional.

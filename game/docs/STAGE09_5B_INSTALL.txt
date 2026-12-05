@@ -1,0 +1,8 @@
+ASHEN REALMS STAGE 09.5b — v0.9.5-ui.2
+Required baseline v0.9.5-ui.1.
+1. Stop local server. Back up game/data separately.
+2. Extract ZIP over repository root (contains game/ paths).
+3. From game directory run npm.cmd test, then npm.cmd start.
+4. Ctrl+F5 in Chrome. Footer 0.9.5-ui.2.
+5. At natural next level-up check actual attribute deltas, roman rank and mastery if threshold crossed. Journal → Milestone history and sound toggle. No reset needed.
+Schema 17 automatic additive migration. DO NOT RUN db:init. No data or artwork included. Existing combat timing unchanged. Browser appearance/audio pending actual user verification.

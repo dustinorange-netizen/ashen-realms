@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" role="img" aria-label="Hollow Bandit, the Ashen Highwayman">
+<defs>
+ <linearGradient id="banditLeather" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#75614f"/><stop offset=".36" stop-color="#3a302c"/><stop offset="1" stop-color="#17191b"/></linearGradient>
+ <linearGradient id="banditCloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4d4546"/><stop offset=".48" stop-color="#211f24"/><stop offset="1" stop-color="#0c1114"/></linearGradient>
+ <linearGradient id="banditSteel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b4a99b"/><stop offset=".35" stop-color="#62636a"/><stop offset="1" stop-color="#292b31"/></linearGradient>
+ <linearGradient id="banditRust" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d08a58"/><stop offset=".45" stop-color="#78452f"/><stop offset="1" stop-color="#321f1c"/></linearGradient>
+ <radialGradient id="banditEye"><stop stop-color="#fff2b3"/><stop offset=".4" stop-color="#e6a35b"/><stop offset="1" stop-color="#8d402c"/></radialGradient>
+ <filter id="banditGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="banditShadow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<style>
+@keyframes banditBreath{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(1.012)}}
+@keyframes banditCloak{0%,100%{transform:rotate(1deg)}50%{transform:rotate(-2deg)}}
+@keyframes banditWeapon{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes banditEyes{0%,70%,100%{opacity:.72}82%{opacity:1}}
+.bandit-body{transform-box:fill-box;transform-origin:center bottom;animation:banditBreath 3.1s ease-in-out infinite}
+.bandit-cloak{transform-box:fill-box;transform-origin:top center;animation:banditCloak 4s ease-in-out infinite}
+.bandit-weapon{transform-box:fill-box;transform-origin:10% 80%;animation:banditWeapon 3.5s ease-in-out infinite}
+.bandit-eyes{animation:banditEyes 2.8s ease-in-out infinite;filter:url(#banditGlow)}
+</style>
+<ellipse cx="210" cy="495" rx="112" ry="14" fill="#020405" opacity=".7" filter="url(#banditShadow)"/>
+<g class="bandit-cloak"><path d="M126 165Q76 198 65 270L36 448Q92 486 143 448L170 331 210 470 273 472 255 314Q331 405 354 455L392 433Q361 273 310 191L265 149Z" fill="url(#banditCloth)" stroke="#111519" stroke-width="9"/><path d="M91 260L64 438 103 458 139 319M286 238L346 438 378 425 326 251" fill="none" stroke="#8b6b55" stroke-width="7" opacity=".48"/><path d="M73 447l-22 31 40 -9M354 446l29 24 7 -35" fill="#2a2021" stroke="#171719" stroke-width="5"/></g>
+<g fill="url(#banditLeather)" stroke="#151719" stroke-width="8" stroke-linejoin="round">
+ <path d="M139 333L119 415 136 467 181 467 190 399 201 345Z"/>
+ <path d="M220 344L241 405 238 468 286 472 302 447 278 335Z"/>
+ <path d="M130 454L119 484Q120 497 141 499L193 498 197 478 177 461Z"/>
+ <path d="M240 456L232 482Q234 498 256 499L305 498 311 480 282 461Z"/>
+</g>
+<path d="M122 485l67 1 -3 15 -62 2M235 484l69 0 5 15 -67 2" fill="#171a1d" stroke="#080d10" stroke-width="5"/>
+<g class="bandit-body">
+ <path d="M126 164Q150 137 210 140Q276 137 296 172L285 300Q251 346 206 352Q160 338 124 301Z" fill="url(#banditLeather)" stroke="#151719" stroke-width="9"/>
+ <path d="M139 179L91 192 75 255 125 273 158 224ZM276 176L323 194 340 256 289 276 257 222Z" fill="url(#banditSteel)" stroke="#171a1d" stroke-width="8"/>
+ <path d="M142 184Q207 151 279 187L263 257 208 285 150 250Z" fill="#28262a" stroke="#171719" stroke-width="8"/>
+ <path d="M158 196L207 177 257 197 247 234 207 256 165 232Z" fill="url(#banditSteel)" stroke="#111619" stroke-width="6"/>
+ <path d="M179 199l27 20 28 -20M207 219v34" fill="none" stroke="#d1b28b" stroke-width="5" opacity=".72"/>
+ <path d="M129 264Q207 296 286 261L291 299Q207 344 121 298Z" fill="#171a1c" stroke="#090d10" stroke-width="6"/>
+ <path d="M119 282L292 282 300 306 112 306Z" fill="url(#banditRust)" stroke="#151719" stroke-width="6"/>
+ <rect x="190" y="279" width="36" height="31" rx="5" fill="url(#banditSteel)" stroke="#171719" stroke-width="5"/><rect x="200" y="287" width="16" height="15" fill="#292a2d"/>
+ <path d="M137 306l-20 47 28 15 25 -46M278 306l22 48 -30 16 -25 -45" fill="#30282a" stroke="#151719" stroke-width="7"/>
+ <path d="M123 350l-23 42 39 18 24 -46M286 351l27 42 -40 17 -23 -46" fill="url(#banditLeather)" stroke="#171719" stroke-width="7"/>
+ <path d="M146 318l-27 49M272 318l29 51" stroke="#b58b63" stroke-width="5" opacity=".55"/>
+ <path d="M119 226Q95 245 102 278L132 289 154 253M287 226Q313 244 307 279L282 292 261 252" fill="none" stroke="#171719" stroke-width="9"/>
+</g>
+<g class="bandit-weapon"><path d="M324 214L357 196 378 208 362 236 348 376 329 380Z" fill="#25282c" stroke="#111519" stroke-width="8"/><path d="M345 202L382 75 397 76 376 218Z" fill="url(#banditSteel)" stroke="#25272b" stroke-width="5"/><path d="M350 196L387 68 393 68 364 204Z" fill="#e3d6c1" opacity=".65"/><path d="M325 216l47 -14M337 237l30 -6" stroke="url(#banditRust)" stroke-width="9" stroke-linecap="round"/><path d="M341 376l-4 27 23 -5 4 -24" fill="#4b3229" stroke="#171719" stroke-width="6"/></g>
+<g>
+ <path d="M118 184Q99 154 116 95Q133 35 208 28Q278 38 296 103L276 183Q244 214 206 220Q154 214 118 184Z" fill="url(#banditCloth)" stroke="#111519" stroke-width="10"/>
+ <path d="M120 112Q146 50 207 49Q260 52 285 111L266 154 146 154Z" fill="url(#banditLeather)" stroke="#17191c" stroke-width="7"/>
+ <path d="M143 130Q207 102 270 130L259 183Q210 218 155 183Z" fill="#16191d" stroke="#0c1114" stroke-width="6"/>
+ <path d="M157 142l34 3M223 145l34 -4" stroke="url(#banditEye)" stroke-width="7" stroke-linecap="round" class="bandit-eyes"/>
+ <path d="M170 165Q208 177 245 164L235 196 207 209 178 195Z" fill="#343034" stroke="#14171a" stroke-width="5"/>
+ <path d="M176 172l10 14 9 -11 10 17 10 -17 9 12 9 -15" fill="none" stroke="#9b8d7c" stroke-width="4"/>
+ <path d="M111 105Q87 151 118 193L141 181 132 125M291 105Q322 151 282 193L261 181 272 125" fill="#242126" stroke="#121619" stroke-width="7"/>
+ <path d="M133 88Q209 8 282 92" fill="none" stroke="#9e8062" stroke-width="5" opacity=".55"/>
+</g>
+<path d="M90 257l-18 19 34 6M318 257l19 20 -33 6" fill="none" stroke="#bd8d5f" stroke-width="5" opacity=".65"/>
+</svg>

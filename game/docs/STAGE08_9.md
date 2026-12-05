@@ -1,0 +1,11 @@
+# Ashen Realms v0.8.9
+
+## Stage 08.9 — World and navigation polish (2026-12-04)
+- Base v0.8.8 / schema 10. User visually approved the new illustrated world map and three-column layout in Windows Chrome on 2026-12-04 (Dusahri Level 16). Prior map artwork, live markers and layout remain intact except wider left gear column.
+- New original Briars and Bone landscape WebP, served locally and used on the area board and actual battlefield (including area-based hunt encounters); existing SVG retained as card fallback. Forgotten Barrow and dedicated Tower background are still pending: two image-generation attempts returned UI mockups, which were rejected and not integrated.
+- Sidebar equipment: larger art, full-width names and bonuses, clearer Unequip buttons; six shared class-neutral slots and rarity visuals preserved. Existing item sale rejection and buyback logic unchanged.
+- Primary realm navigation above combat heading: working Adventure and Trial Tower shortcuts; intro and active-encounter gates retained. World Boss and Rankings are visibly disabled with Coming later. No invented player counts, rankings, Diamond balance or live shared boss.
+- Corrected eight stale expanded creature artStatus flags from placeholder to premium; all 25 premium assets already existed from v0.8.6. The 25 SVG fallbacks remain. No combat stats or progression changed.
+- Verification: Node syntax check passed; 151/151 automated tests passed; isolated HTTP server health reported stage 8.9, newly generated landscape returned HTTP 200, isolated QA account completed prologue. Chromium navigation blocked by administrator policy; no visual browser acceptance claim. Isolated QA database deleted; no user's save accessed.
+- Next: Windows visual acceptance, Forgotten Barrow and Tower environment assets, distinctive individual gear icons, optional Tower expansion floors 11–25, continued campaign beyond the Wilds. Shared hosted server/presence, rotating weekly world boss, top-three damage rank Diamond prizes and Diamond pets remain planned. Tower remains optional and does not gate campaign.
+- Installation: overlay only on v0.8.8; no schema migration; back up game/data with server stopped; never run db:init. Update handoff/development/vision logs in every release.

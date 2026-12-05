@@ -1,0 +1,2 @@
+Stage 09.3a v0.9.3-ui.1
+Install over v0.9.3. Stop server, back up game/data, merge game folder at repository root. Run npm.cmd test (189 expected), npm.cmd start, Ctrl+F5. No migration. Never run db:init.

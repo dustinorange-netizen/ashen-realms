@@ -1,0 +1,2 @@
+Stage 09.5d.22 — Unique weapon art
+Requires art.21. HF1 test correction included. Stop server, back up game/data, extract at repository root, run npm.cmd test and npm.cmd start inside game, Ctrl+F5. Footer 0.9.5-art.22. Never db:init. No migration.

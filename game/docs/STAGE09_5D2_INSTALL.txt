@@ -1,0 +1,6 @@
+Stage 09.5d.2 Mage animation — v0.9.5-art.2
+Prerequisite: v0.9.5-art.1 Warrior animation.
+Stop server; back up game/data; overlay ZIP at repo root.
+From game directory: npm.cmd test then npm.cmd start. Ctrl+F5.
+Expect footer 0.9.5-art.2, 227 tests. Never run db:init.
+No migrations or save data. Test Mage normal, Arcane Bolt, repeat, final strike and reduced motion.

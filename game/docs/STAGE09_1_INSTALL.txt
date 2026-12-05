@@ -1,0 +1,6 @@
+ASHEN REALMS v0.9.1 — BLACKSMITH + COMPACT CAMP
+Stop server (Ctrl+C). Back up your existing game/data folder outside the repository.
+Extract at repository root and merge the included game folder into the existing game folder.
+Run npm.cmd test from game; then npm.cmd start; refresh Chrome Ctrl+F5.
+Normal startup applies schema 12. NEVER run db:init. No database files included.
+Do not downgrade to schema 11 code against migrated data; restore a matching backup if rolling back.

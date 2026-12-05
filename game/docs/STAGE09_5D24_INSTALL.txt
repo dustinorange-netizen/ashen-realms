@@ -1,0 +1,1 @@
+Cumulative equipment patch for art.21 through art.23, includes art.21 HF1 test correction and all weapon, helmet and armor icons. Stop server, back up game/data, extract at repository root, run npm.cmd test and npm.cmd start inside game, Ctrl+F5. Footer 0.9.5-art.24. Never db:init. No migration.

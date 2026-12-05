@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 42 256 264" role="img" aria-label="Paladin animated battlefield artwork">
+<style>
+@keyframes idleBreath {0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.008)}}
+@keyframes idleHead {0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.8deg)}}
+@keyframes idleArms {0%,100%{transform:rotate(0deg)}50%{transform:rotate(-1.5deg)}}
+@keyframes idleGlint {0%,78%,100%{opacity:.35}86%{opacity:1}}
+.hero-body,.hero-armor {transform-box:fill-box;transform-origin:center;animation:idleBreath 3.1s ease-in-out infinite}
+.hero-face,.hero-hood {transform-box:fill-box;transform-origin:center;animation:idleHead 4.6s ease-in-out infinite}
+.hero-arms {transform-box:fill-box;transform-origin:center;animation:idleArms 3.7s ease-in-out infinite}
+.hero-weapon {transform-box:fill-box;transform-origin:center;animation:idleGlint 3.2s ease-in-out infinite}
+</style><g><path d="M128 110 95 150 76 225 91 260 165 260 180 225 161 150Z" fill="#24262a" stroke="#c5a45d" stroke-width="5" class="hero-body" />
+        <path d="M103 147 128 166 153 147 164 230H92Z" fill="#c5a45d" opacity=".5" class="hero-armor" />
+        <path d="M104 103Q128 65 152 103L147 143 128 160 109 143Z" fill="#b88f70" stroke="#302a27" stroke-width="5" class="hero-face" />
+        <path d="M99 106Q100 62 128 60Q160 64 158 108L145 96 128 88 110 100Z" fill="#25262b" stroke="#c5a45d" stroke-width="5" class="hero-hood" />
+        <path d="M92 168 54 215 68 228 110 190M164 168 203 215 190 229 148 190" fill="none" stroke="#b88f70" stroke-width="13" stroke-linecap="round" class="hero-arms" />
+        <path d="M88 252 75 298M168 252 181 298" stroke="#171a1e" stroke-width="19" stroke-linecap="round" class="hero-legs" />
+        <path d="M66 212 43 150M190 212 215 150" stroke="#c5a45d" stroke-width="6" stroke-linecap="round" class="hero-weapon" /></g>
+</svg>

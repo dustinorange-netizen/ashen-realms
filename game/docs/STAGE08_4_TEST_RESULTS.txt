@@ -1,0 +1,28 @@
+ASHEN REALMS v0.8.4 — STAGE 08.4 TEST RESULTS
+Date: 2026-12-03
+Base: v0.8.3 / schema 8
+Candidate: v0.8.4 / schema 9
+
+AUTOMATED TESTS
+- npm test: 133 passed, 0 failed.
+- Includes auth/session, character ownership, server-authoritative combat, progression, equipment, Trial Tower, expanded-area sequence, premium art allowlist, combat viewport behavior, stat help, Hunt Contracts and migrations.
+- Real schema 8 → 9 migration fixture: passed. Existing character, XP/Gold, HP/MP, equipped item, inventory, active encounter and request receipt remained intact. Historical encounters received hunt_id=NULL.
+- Hunt Contract integration: passed. The first contract unlocks after reaching its region, starts with explicit hunt provenance, can be fled/repeated, and does not increment the corresponding map encounter count.
+- Asset routing tests: passed. 17 creature WebPs and 3 regional environment WebPs are present and explicitly allowlisted; the remaining 8 expanded creatures keep unique local SVG placeholders.
+
+LOCAL HTTP SMOKE CHECKS
+- /api/health: HTTP 200, stage 8.4, database ready (schema 9).
+- Premium image samples: HTTP 200, image/webp.
+- Hunt Contract API: start HTTP 201; encounter returns huntId and null areaId/routeNode/towerFloor; flee HTTP 200; map progress remains unchanged; contract becomes available again.
+- User's database was not opened or modified. All smoke checks used an isolated QA database under the working copy.
+
+BROWSER REVIEW
+- A headless Chromium launch was attempted against the isolated local server.
+- Chromium navigation to 127.0.0.1, localhost and a mapped local test hostname was blocked by the environment's administrator URL policy (ERR_BLOCKED_BY_ADMINISTRATOR).
+- Therefore no claim is made that the browser visual review passed. Dustin's Windows Chrome verification is required after installing the overlay.
+
+RESULT
+- Automated and local HTTP checks: PASS.
+- Windows Chrome visual acceptance: PENDING.
+- Do not install if the full Windows npm.cmd test suite fails.
+- Back up game/data before install; normal server startup applies migration 009. Never run db:init or replace the existing database.

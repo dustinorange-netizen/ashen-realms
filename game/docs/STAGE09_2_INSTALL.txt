@@ -1,0 +1,7 @@
+Ashen Realms v0.9.2 — install over v0.9.1-ui.1
+Stop the server (Ctrl+C); back up game/data.
+Extract at repository root, merging game/.
+From game/ run npm.cmd test (184 tests expected), then npm.cmd start.
+Startup automatically applies additive schema 013. Do not run db:init.
+Hard-refresh Chrome (Ctrl+F5).
+Camp > Potion Shop; buy health/mana, begin a fight with a missing resource, use potion; check stock, turn and remaining uses. Test +1 and subsequent chance displays at Blacksmith.

@@ -1,0 +1,23 @@
+Base v0.8.10 / schema 10; result v0.8.11 / schema 10.
+No save/database, credentials, node_modules, or migration.
+game/docs/CHAT_HANDOFF.md
+game/docs/DEVELOPMENT_LOG.md
+game/docs/GAME_VISION.md
+game/docs/STAGE08_11.md
+game/docs/STAGE08_11_INSTALL.md
+game/docs/STAGE08_11_TEST_RESULTS.txt
+game/docs/STAGE09_ROADMAP.md
+game/package.json
+game/public/app.js
+game/public/art/area-forgotten_barrow-premium.webp
+game/public/index.html
+game/public/style.css
+game/src/server.mjs
+game/src/tower.mjs
+game/test/stage072-placeholder.test.mjs
+game/test/stage0811.test.mjs
+game/test/stage082_accessibility.test.mjs
+game/test/stage083.test.mjs
+game/test/stage086_art.test.mjs
+game/test/stage087_equipment_art.test.mjs
+game/docs/STAGE08_11_PATCH_MANIFEST.txt

@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import {routeNodes} from '../src/route.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const app=read('public/app.js'),css=read('public/style.css'),server=read('src/server.mjs');
+test('Stage 07.1 local cartographic asset and five interactive markers match the existing route',()=>{
+  const art=read('public/art/ashen-wilds-travel-map.svg');
+  assert.match(art,/viewBox="0 0 1000 560"/);
+  assert.ok(server.includes("'/art/ashen-wilds-travel-map.svg': asset('art/ashen-wilds-travel-map.svg','image/svg+xml; charset=utf-8')"));
+  assert.match(app,/for\(const a of x\.areas\)/);
+  for(const n of routeNodes)assert.match(css,new RegExp(`\\.map-marker-${n.id}\\s*\\{`));
+  assert.match(app,/function renderAdventureTabs\(panel,data\)/);
+  assert.doesNotMatch(app.slice(app.indexOf('function renderCombatPanel'),app.indexOf('\\n\\n(async()=>{')),/renderWorldMap\(panel,data\),renderRoute\(panel,data\)/);
+});
+test('Stage 07.2 area board and Trial Tower are separate destinations inside the map viewport',()=>{
+ const map=app.slice(app.indexOf('function renderWorldMap'),app.indexOf('function renderRoute'));
+ const area=app.slice(app.indexOf('function renderExpandedAreaBoard'),app.indexOf('function renderTowerBoard'));
+ const tower=app.slice(app.indexOf('function renderTowerBoard'),app.indexOf('function renderWorldMap'));
+ assert.match(map,/worldMapModes\.set\(c\.id,'area'\)/);
+ assert.match(map,/worldMapModes\.set\(c\.id,'tower'\)/);
+ assert.match(area,/for\(const \[index,m\] of area\.enemies\.entries\(\)\)/);
+ assert.match(area,/areaId:area\.id,enemyId:m\.id/);
+ assert.match(area,/Defeat the previous creature to unlock this one/);
+ assert.match(tower,/towerFloor:floor\.floor/);
+ assert.match(tower,/The Tower of the Forsaken/);
+ assert.match(tower,/main campaign continues independently/);
+ assert.match(app,/const showBattle=e\?\.status==='active'\|\|\(e\?\.status==='defeat'&&c\.stats\.health<=0\)/);
+ assert.match(app,/if\(showBattle\)renderBattleEncounter/);
+ assert.match(app,/else adventureShell\.append\(adventure\.content\)/);
+ assert.deepEqual(readdirSync(new URL('../migrations/',import.meta.url)).filter(x=>x.endsWith('.sql')).sort(),['001_foundation.sql','002_auth.sql','003_characters.sql','004_combat.sql','005_route.sql','006_expanded_areas.sql','007_equipment.sql','008_trial_tower.sql','009_hunt_contracts.sql','010_accessories_buyback.sql','011_hollow_sanctum.sql','012_blacksmith.sql','013_consumables.sql','014_frostveil_pass.sql','015_fair_play.sql','016_journal.sql','017_milestones.sql']);
+});
