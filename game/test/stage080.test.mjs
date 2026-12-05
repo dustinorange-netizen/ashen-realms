@@ -16,13 +16,13 @@ test('Stage 08 camp shop sells only common generic gear; Trial Tower gear is exp
  assert.match(read('migrations/007_equipment.sql'),/trial_tower/);
 });
 test('Stage 08 equipment effects feed server-authoritative combat and cannot be client supplied',()=>{
- assert.match(combat,/savedCharacterView\(db,row\)/);assert.match(read('src/characters.mjs'),/characterView\(row,equipmentBonusesForCharacter\(db,row.id\),equippedTitleForCharacter\(db,row\)\)/);assert.match(combat,/stats\.weaponPower/);assert.match(combat,/stats\.defense/);
+ assert.match(combat,/savedCharacterView\(db,row\)/);assert.match(read('src/characters.mjs'),/characterView\(row,equipmentBonusesForCharacter\(db,row.id\),equippedTitleForCharacter\(db,row\),skillSnapshot\(db,row\)\.bonuses\)/);assert.match(combat,/stats\.weaponPower/);assert.match(combat,/stats\.defense/);
  assert.match(server,/createEquipment\(db\)/);assert.match(server,/\/api\/equipment\/buy/);assert.match(server,/\/api\/equipment\/equip/);
  assert.match(app,/postEquipment\('\/api\/equipment\/buy'/);assert.match(app,/postEquipment\('\/api\/equipment\/equip'/);
 });
 test('Stage 08 migration is additive, version 007 and preserves the prior six migrations',()=>{
  const migrations=readdirSync(new URL('../migrations/',import.meta.url)).filter(x=>x.endsWith('.sql')).sort();
- assert.deepEqual(migrations,['001_foundation.sql','002_auth.sql','003_characters.sql','004_combat.sql','005_route.sql','006_expanded_areas.sql','007_equipment.sql','008_trial_tower.sql','009_hunt_contracts.sql','010_accessories_buyback.sql','011_hollow_sanctum.sql','012_blacksmith.sql','013_consumables.sql','014_frostveil_pass.sql','015_fair_play.sql','016_journal.sql','017_milestones.sql']);
+ assert.deepEqual(migrations,['001_foundation.sql','002_auth.sql','003_characters.sql','004_combat.sql','005_route.sql','006_expanded_areas.sql','007_equipment.sql','008_trial_tower.sql','009_hunt_contracts.sql','010_accessories_buyback.sql','011_hollow_sanctum.sql','012_blacksmith.sql','013_consumables.sql','014_frostveil_pass.sql','015_fair_play.sql','016_journal.sql','017_milestones.sql','018_skills.sql','019_ability_cooldowns.sql']);
  const sql=read('migrations/007_equipment.sql');assert.match(sql,/INSERT INTO schema_migrations\(version\) VALUES \(7\)/);
  assert.match(sql,/character_items/);assert.match(sql,/character_equipment/);assert.match(sql,/equipment_request_receipts/);
  assert.match(sql,/character_equipment_owner_insert/);assert.match(sql,/character_equipment_owner_update/);

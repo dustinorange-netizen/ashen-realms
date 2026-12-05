@@ -1,0 +1,9 @@
+ASHEN REALMS — Stage 09.5e.3, v0.9.5-skills.3
+Requires installed skills.2. Stop server; back up game/data privately. No new migration.
+PowerShell (ZIP in Downloads):
+cd "$HOME\Development\ashen-realms"
+Expand-Archive -Path "$HOME\Downloads\Ashen_Realms_STAGE09_5E3_CLASS_PASSIVES_PATCH.zip" -DestinationPath "$HOME\Development\ashen-realms" -Force
+cd game
+node -p "require('./package.json').version"
+Expected 0.9.5-skills.3. Run npm.cmd test (290 tests expected), npm.cmd start, Ctrl+F5.
+Open Skills and select any Tier II node. Trained effects automatically apply to existing ranks. Free confirmed respec retained. Never db:init. Keep private saves separate from GitHub.

@@ -1,4 +1,4 @@
-# Ashen Realms — v0.8.7 (Stage 08.7 universal premium equipment artwork)
+# Ashen Realms — v0.9.5-skills.1 (Stage 09.5e.1 passive skill-tree foundation)
 
 Ashen Realms is an original browser RPG in local development, designed for desktop and mobile. The current build remains a **single-player local prototype** with server-authoritative combat, progression and equipment; it is not yet a public MMO.
 
@@ -38,9 +38,9 @@ Open http://127.0.0.1:8787/. Stop the local server with Ctrl+C. Local data is st
 
 ## Database and preservation
 
-- Current database schema: **10**.
-- Normal startup automatically applies migration 010 from schema 9 to schema 10.
-- Back up the entire `game/data/` folder with the server stopped before installing v0.8.7.
+- Current database schema: **18**.
+- Normal startup automatically applies additive migration 018 from schema 17 to schema 18.
+- Back up the entire `game/data/` folder with the server stopped before installing this update.
 - **Never run `npm.cmd run db:init` on an existing save. Do not delete or replace `game/data/ashen-local.sqlite`.**
 - Never include local database files, credentials, `.env` files, secrets or `node_modules` in release packages.
 
@@ -48,3 +48,7 @@ See `docs/STAGE08_7.md`, `docs/STAGE08_7_INSTALL.md` and `docs/GAME_VISION.md` f
 
 
 See docs/STAGE08_8.md for the latest v0.8.8 update.
+
+## Current release — v0.9.5-skills.1
+
+See `docs/STAGE09_5E1_INSTALL.txt` and `docs/CHAT_HANDOFF.md` for current features, progression rules, QA and transfer notes. Earlier sections describe historical releases.

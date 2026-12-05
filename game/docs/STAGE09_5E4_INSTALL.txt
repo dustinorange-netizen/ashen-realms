@@ -1,0 +1,8 @@
+ASHEN REALMS — Stage 09.5e.4 — v0.9.5-skills.4
+Cumulative overlay from skills.2 or skills.3; no new migration. Stop server and back up game/data privately.
+cd "$HOME\Development\ashen-realms"
+Expand-Archive -Path "$HOME\Downloads\Ashen_Realms_STAGE09_5E4_TACTICAL_ABILITIES_PATCH.zip" -DestinationPath "$HOME\Development\ashen-realms" -Force
+cd game
+node -p "require('./package.json').version"
+Expected 0.9.5-skills.4. Run npm.cmd test (296 expected), then npm.cmd start and Ctrl+F5.
+Skills: Level 20 and rank III of first defensive passive unlocks tactical ability. No auto-reset. Existing global cooldown remains. Never db:init.

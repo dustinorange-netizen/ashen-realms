@@ -159,7 +159,7 @@ test('schema 8 to 9 migration preserves characters, gear, active encounters and 
   legacy.close();
 
   let db=openDatabase(path);
-  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,17);
+  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);
   const character=db.prepare('SELECT name,level,xp,gold,health,mana FROM characters WHERE id=?').get('migration-character');
   assert.deepEqual({...character},{name:'Saved Hero',level:14,xp:242,gold:1784,health:68,mana:96});
   assert.equal(db.prepare('SELECT item_id FROM character_items WHERE id=?').get('saved-weapon').item_id,'saved_weapon');
@@ -182,7 +182,7 @@ test('schema 8 to 9 migration preserves characters, gear, active encounters and 
   assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');
   db.close();
   db=openDatabase(path);
-  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,17);
+  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);
   assert.equal(db.prepare('SELECT count(*) AS n FROM combat_encounters').get().n,2);
   db.close();
  }finally{rmSync(dir,{recursive:true,force:true});}

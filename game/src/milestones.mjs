@@ -1,8 +1,10 @@
 import {classAbility} from './progression.mjs';
+import {skillSnapshot} from './skills.mjs';
 import {journalSnapshot} from './journal.mjs';
 const attributes=['maxHealth','maxMana','strength','dexterity','intelligence','vitality','weaponPower','defense'];
 export function recordVictoryMilestone(db,{before,after,previousAchievements,encounterId,towerReward,frontierReward,now}){
- const oldAbility=classAbility(before.classId,before.level),newAbility=classAbility(after.classId,after.level);
+ const effects=skillSnapshot(db,{id:after.id,class_id:after.classId,level:after.level}).effects;
+ const oldAbility=classAbility(before.classId,before.level,effects),newAbility=classAbility(after.classId,after.level,effects);
  const level=after.level>before.level?{from:before.level,to:after.level,stats:attributes.map(key=>({key,from:before.stats[key]??0,to:after.stats[key]??0})).filter(s=>s.from!==s.to)}:null;
  const mastery=newAbility.rank>oldAbility.rank?{name:newAbility.name,from:oldAbility.rank,to:newAbility.rank,oldPower:oldAbility.powerBonusPercent,newPower:newAbility.powerBonusPercent,oldCost:oldAbility.manaCost,newCost:newAbility.manaCost,nextRankLevel:newAbility.nextRankLevel}:null;
  const earned=new Set(previousAchievements.filter(a=>a.unlocked).map(a=>a.id));

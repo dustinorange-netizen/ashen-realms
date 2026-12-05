@@ -336,7 +336,7 @@ const server = createServer({requestTimeout: 10000, headersTimeout: 5000, maxHea
     }
     const length = req.headers['content-length'] ?? '0';
     const path = new URL(origin + req.url).pathname;
-    const acceptsBody = req.method === 'POST' && ['/api/auth/register','/api/auth/login','/api/auth/logout','/api/characters','/api/characters/delete','/api/combat/start','/api/combat/action','/api/combat/recover','/api/combat/restore','/api/combat/potion-buy','/api/combat/activity-check','/api/combat/quest-claim','/api/combat/title-select','/api/equipment/buy','/api/equipment/equip','/api/equipment/unequip','/api/equipment/sell','/api/equipment/repurchase','/api/equipment/enhance'].includes(path);
+    const acceptsBody = req.method === 'POST' && ['/api/auth/register','/api/auth/login','/api/auth/logout','/api/characters','/api/characters/delete','/api/combat/start','/api/combat/action','/api/combat/recover','/api/combat/restore','/api/combat/potion-buy','/api/combat/activity-check','/api/combat/quest-claim','/api/combat/title-select','/api/combat/skill-rank','/api/combat/skill-reset','/api/equipment/buy','/api/equipment/equip','/api/equipment/unequip','/api/equipment/sell','/api/equipment/repurchase','/api/equipment/enhance'].includes(path);
     if (req.headers['transfer-encoding'] || !/^\d+$/.test(length) || Number(length)>2048 || (!acceptsBody && Number(length)!==0)) {
       res.writeHead(Number(length)>2048?413:400, {'Connection':'close','Cache-Control':'no-store','Content-Type':'text/plain','X-Content-Type-Options':'nosniff'}); res.end('Request body not accepted'); return;
     }

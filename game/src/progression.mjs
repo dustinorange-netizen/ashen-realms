@@ -16,9 +16,27 @@ const abilities=Object.freeze({
  necromancer:['soul_drain','Soul Drain','Dark magic that damages the foe and restores health.',12],
  paladin:['radiant_smite','Radiant Smite','A holy blow that also restores a little health.',10]
 });
-export function classAbility(classId,level){
+export function classAbility(classId,level,effects={}){
  const [id,name,description,baseCost]=abilities[classId];
  const rank=rankLevels.filter(n=>level>=n).length;
- return {id,name,description,rank,maxRank:rankLevels.length,nextRankLevel:rankLevels[rank]??null,
-   manaCost:baseCost+Math.floor(Math.max(0,level-1)/2)+2*(rank-1),powerBonusPercent:4*(rank-1)};
+ const baseManaCost=baseCost+Math.floor(Math.max(0,level-1)/2)+2*(rank-1);
+ const manaCost=Math.max(1,baseManaCost-(effects.manaDiscount??0));
+ return {id,name,description,cooldownTurns:1,rank,maxRank:rankLevels.length,nextRankLevel:rankLevels[rank]??null,
+   manaCost,powerBonusPercent:4*(rank-1),...(manaCost<baseManaCost?{baseManaCost,manaDiscount:baseManaCost-manaCost}:{})};
+}
+
+// Tactical alternatives use the existing skill budget, not another point pool.
+const secondaryCatalog=Object.freeze({
+ warrior:['guarded_slash','Guarded Slash',8,0.75,{guard:50},'On hit, halve damage from the immediate counterattack.'],
+ mage:['frost_lance','Frost Lance',13,0.75,{enemyMiss:35},'On hit, reduce the immediate counterattack hit chance by 35 percentage points.'],
+ ranger:['pinning_shot','Pinning Shot',9,0.75,{enemyMiss:30},'On hit, reduce the immediate counterattack hit chance by 30 percentage points.'],
+ assassin:['veil_cut','Veil Cut',11,0.75,{enemyMiss:40},'On hit, reduce the immediate counterattack hit chance by 40 percentage points.'],
+ necromancer:['bone_spear','Bone Spear',12,0.85,{penetration:6},'Ignore six additional enemy Defense. Does not heal.'],
+ paladin:['aegis_strike','Aegis Strike',10,0.75,{guard:50},'On hit, halve damage from the immediate counterattack. Does not heal.']
+});
+export function secondaryAbility(classId,level,skills){
+ const [id,name,baseCost,powerMultiplier,tactical,description]=secondaryCatalog[classId];
+ const prerequisite=skills.branches[1].nodes[0];
+ const reason=level<20?'ability_level_locked':prerequisite.rank<3?'ability_prerequisite':null;
+ return {id,name,description,cooldownTurns:2,manaCost:Math.max(1,baseCost+Math.floor(Math.max(0,level-1)/2)-(skills.effects.manaDiscount??0)),powerMultiplier,tactical,minLevel:20,prerequisiteName:prerequisite.name,prerequisiteRank:3,unlocked:!reason,reason};
 }

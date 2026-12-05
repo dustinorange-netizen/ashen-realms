@@ -21,6 +21,8 @@ const frontierMigration = readFileSync(new URL('../migrations/014_frostveil_pass
 const fairPlayMigration = readFileSync(new URL('../migrations/015_fair_play.sql', import.meta.url), 'utf8');
 const journalMigration=readFileSync(new URL('../migrations/016_journal.sql',import.meta.url),'utf8');
 const milestoneMigration=readFileSync(new URL('../migrations/017_milestones.sql',import.meta.url),'utf8');
+const cooldownMigration=readFileSync(new URL('../migrations/019_ability_cooldowns.sql',import.meta.url),'utf8');
+const skillMigration=readFileSync(new URL('../migrations/018_skills.sql',import.meta.url),'utf8');
 export function openDatabase(path = defaultDbPath) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
@@ -94,7 +96,15 @@ export function openDatabase(path = defaultDbPath) {
       db.exec(milestoneMigration);
       versions = db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
     }
-    if (versions.length !== 17 || !versions.every((row,i)=>row.version===i+1)) throw new Error('Unsupported database schema');
+    if (versions.length === 17 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(skillMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 18 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(cooldownMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length !== 19 || !versions.every((row,i)=>row.version===i+1)) throw new Error('Unsupported database schema');
     db.exec('COMMIT');
     return db;
   } catch (error) {

@@ -1,0 +1,8 @@
+ASHEN REALMS v0.9.5-skills.5 — cumulative from skills.2
+Stop server; privately back up game/data.
+cd "$HOME\Development\ashen-realms"
+Expand-Archive -Path "$HOME\Downloads\Ashen_Realms_STAGE09_5E5_CUMULATIVE_COOLDOWNS_PATCH.zip" -DestinationPath "$HOME\Development\ashen-realms" -Force
+cd game
+node -p "require('./package.json').version"
+npm.cmd test
+Expected 0.9.5-skills.5 and 300 passing tests. npm.cmd start then Ctrl+F5. Schema19 additive automatic on startup. Never db:init. After playtest stop server and create fresh private full ZIP for home transfer.

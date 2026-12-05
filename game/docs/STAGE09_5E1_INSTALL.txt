@@ -1,0 +1,9 @@
+ASHEN REALMS — Stage 09.5e.1, v0.9.5-skills.1
+Requires the complete v0.9.5-art.27 build.
+1. Stop the server with Ctrl+C. Keep your art.27 source checkpoint and copy all of game/data to a separate private backup.
+2. Extract the patch at the ashen-realms repository root (the ZIP contains game/). Overwrite listed source files only.
+3. From game/, run npm.cmd test (282 tests expected), then npm.cmd start.
+4. Hard-refresh with Ctrl+F5. Check footer 0.9.5-skills.1 and open Skills. Schema18 applies automatically at startup; NEVER run db:init or delete your save.
+5. Level 32 heroes receive six available points; new heroes unlock the first point at level 5. No respec yet; confirm spending carefully.
+6. If rollback is required, stop the server and restore both matching art.27 code and your pre-upgrade private database backup. Do not attempt to run older source on schema18 data.
+7. For work-to-home transfer, stop the server and create a fresh private full game ZIP including game/data, excluding node_modules. Keep data out of GitHub.

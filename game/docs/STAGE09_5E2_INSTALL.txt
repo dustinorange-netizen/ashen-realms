@@ -1,0 +1,9 @@
+ASHEN REALMS — Stage 09.5e.2, v0.9.5-skills.2
+Requires installed skills.1 (schema18). Stop server; copy game/data to a separate private backup.
+PowerShell, ZIP in Downloads:
+cd "$HOME\Development\ashen-realms"
+Expand-Archive -Path "$HOME\Downloads\Ashen_Realms_STAGE09_5E2_CONNECTED_TREE_RESPEC_PATCH.zip" -DestinationPath "$HOME\Development\ashen-realms" -Force
+cd game
+node -p "require('./package.json').version"
+Expected 0.9.5-skills.2. Run npm.cmd test (284 tests expected), npm.cmd start, Ctrl+F5.
+Open Skills; click circular nodes to inspect. Reset skills requires two confirmations; returns invested points free during initial testing. No automatic reset. Never db:init. No new migration. Keep player data private and out of GitHub.

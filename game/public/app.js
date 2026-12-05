@@ -147,16 +147,16 @@ function renderCharacter(c){
   info.append(resources);
   profile.append(info);
   const stats=node('dl',undefined,'stats');stats.setAttribute('aria-label','Core stats');
-  const base=c.baseStats??{},gear=c.equipmentBonuses??{},title=c.titleBonuses??{};
+  const base=c.baseStats??{},gear=c.equipmentBonuses??{},title=c.titleBonuses??{},skills=c.skillBonuses??{};
   const statRows=[
     ['Health',`${c.stats.health} / ${c.stats.maxHealth}`,`Max HP: ${base.maxHealth??c.stats.maxHealth} base + ${c.stats.maxHealth-(base.maxHealth??c.stats.maxHealth)} gear`,'Your remaining hit points. If Health reaches 0, you are defeated and must recover before fighting again.'],
     ['Mana',`${c.stats.mana} / ${c.stats.maxMana}`,`Max MP: ${base.maxMana??c.stats.maxMana} base + ${c.stats.maxMana-(base.maxMana??c.stats.maxMana)} gear`,'Your ability energy. Casters have larger Mana pools; special abilities cost more as you level. Basic attacks cost no Mana.'],
-    ['Strength',c.stats.strength,`${base.strength??c.stats.strength} base + ${gear.strength??0} gear + ${title.strength??0} title = ${c.stats.strength}`,'Increases basic attack damage. It also powers Warrior and Paladin abilities, and contributes to Assassin ability damage.'],
-    ['Dexterity',c.stats.dexterity,`${base.dexterity??c.stats.dexterity} base + ${gear.dexterity??0} gear + ${title.dexterity??0} title = ${c.stats.dexterity}`,'Improves your chance to hit, critical-hit chance, chance to avoid enemy hits and chance to escape. It also powers Ranger and Assassin abilities.'],
+    ['Strength',c.stats.strength,`${base.strength??c.stats.strength} base + ${gear.strength??0} gear + ${title.strength??0} title + ${skills.strength??0} skill = ${c.stats.strength}`,'Increases basic attack damage. It also powers Warrior and Paladin abilities, and contributes to Assassin ability damage.'],
+    ['Dexterity',c.stats.dexterity,`${base.dexterity??c.stats.dexterity} base + ${gear.dexterity??0} gear + ${title.dexterity??0} title + ${skills.dexterity??0} skill = ${c.stats.dexterity}`,'Improves your chance to hit, critical-hit chance, chance to avoid enemy hits and chance to escape. It also powers Ranger and Assassin abilities.'],
     ['Intelligence',c.stats.intelligence,`${base.intelligence??c.stats.intelligence} base + ${gear.intelligence??0} gear + ${title.intelligence??0} title = ${c.stats.intelligence}`,'Gear Intelligence increases maximum Mana by a class-specific amount. It strengthens Mage and Necromancer abilities and contributes to Paladin ability damage.'],
     ['Vitality',c.stats.vitality,`${base.vitality??c.stats.vitality} base + ${gear.vitality??0} gear + ${title.vitality??0} title = ${c.stats.vitality}`,'Increases maximum Health and reduces the damage you take from enemy attacks.'],
-    ['Weapon Power',`+${c.stats.weaponPower??0}`,`Base 0 + Gear ${gear.weaponPower??0} + Title ${title.weaponPower??0}`,'Adds flat damage to both basic attacks and class abilities.'],
-    ['Defense',`+${c.stats.defense??0}`,`Base 0 + Gear ${gear.defense??0} + Title ${title.defense??0}`,'Reduces incoming enemy damage. Higher Defense means less Health lost when an enemy hits you.']
+    ['Weapon Power',`+${c.stats.weaponPower??0}`,`Base 0 + Gear ${gear.weaponPower??0} + Title ${title.weaponPower??0} + Skill ${skills.weaponPower??0}`,'Adds flat damage to both basic attacks and class abilities.'],
+    ['Defense',`+${c.stats.defense??0}`,`Base 0 + Gear ${gear.defense??0} + Title ${title.defense??0} + Skill ${skills.defense??0}`,'Reduces incoming enemy damage. Higher Defense means less Health lost when an enemy hits you.']
   ];
   const statKeys=['health','mana','strength','dexterity','intelligence','vitality','weaponPower','defense'];
   const statGear=[c.stats.maxHealth-(base.maxHealth??c.stats.maxHealth),c.stats.maxMana-(base.maxMana??c.stats.maxMana),gear.strength??0,gear.dexterity??0,gear.intelligence??0,gear.vitality??0,gear.weaponPower??0,gear.defense??0];
@@ -171,6 +171,7 @@ function renderCharacter(c){
     const total=node('dd',String(value));
     if(statGear[i]!==0 && i<6){const bonus=node('small',`${statGear[i]>0?'+':''}${statGear[i]}`,'stat-gear-delta');bonus.title='Equipment bonus included in total';bonus.setAttribute('aria-label',`Equipment bonus ${statGear[i]}`);total.append(bonus);}
     if(title[statKeys[i]]){const bonus=node('small',`+${title[statKeys[i]]}`,'stat-title-delta');bonus.title='Equipped title bonus included in total';bonus.setAttribute('aria-label',`Title bonus ${title[statKeys[i]]}`);total.append(bonus);}
+    if(skills[statKeys[i]]){const bonus=node('small',`+${skills[statKeys[i]]}`,'stat-skill-delta');bonus.title='Skill bonus included in total';bonus.setAttribute('aria-label',`Skill bonus ${skills[statKeys[i]]}`);total.append(bonus);}
     pair.append(term,total);stats.append(pair);
   }
   profile.append(stats);card.append(profile);
@@ -361,7 +362,8 @@ const enemyCardArtPath=id=>`/art/${battleEnemyFiles[id]}`;
 const enemyAttackFx=Object.freeze({ash_wolf:'claw',mire_slime:'acid',hollow_bandit:'steel',thorn_stalker:'thorn',grave_warden:'rune'});
 const abilityFx = Object.freeze({
   shieldbreaker:'breaker', arcane_bolt:'arcane', piercing_shot:'piercing',
-  shadow_strike:'shadow', soul_drain:'soul', radiant_smite:'radiant'
+  shadow_strike:'shadow', soul_drain:'soul', radiant_smite:'radiant',
+  guarded_slash:'breaker', frost_lance:'arcane', pinning_shot:'piercing', veil_cut:'shadow', bone_spear:'soul', aegis_strike:'radiant'
 });
 
 const assassinPoseFiles = Object.freeze({
@@ -563,7 +565,7 @@ function damageFrom(line){
 function deriveBattleBeat(encounter,ability,animate){
   if(!encounter)return {type:'idle',heroMotion:'idle',enemyMotion:'idle',retaliation:'none',abilityId:'none',banner:''};
   const lines=Array.isArray(encounter.lastEvents)?encounter.lastEvents:[];
-  const abilityLine=ability?lines.find(line=>line.startsWith(ability.name)):null;
+  const abilityLine=ability?lines.find(line=>line.startsWith(ability.name)&&line!==`${ability.name} misses.`):null;
   const basicLine=lines.find(line=>line.startsWith('You strike for')||line.startsWith('Critical hit! You deal'));
   const attackMiss=lines.includes('Your attack misses.');
   const abilityMiss=ability?lines.includes(`${ability.name} misses.`):false;
@@ -752,7 +754,7 @@ async function postCombat(path,body,panel){
     const result=await response.json();
     if(response.status===401){await refresh();return;}
     if(!response.ok){
-      const message=({route_locked:'Complete the previous story encounter first.',area_locked:'Meet the required player level and clear preceding encounters or areas first.',tower_locked:'Clear the first three expanded areas to unlock the Trial Tower.',tower_floor_locked:'Clear the previous floor before challenging this one.',area_content_pending:'Expanded creature artwork is still in development.',hunt_locked:'Reach that region on the World Map before accepting its bounty.',stale_turn:'The battle state changed. Refreshing…',encounter_active:'An encounter is already active.',recovery_required:'Recover at camp before fighting again.',insufficient_mana:'Not enough mana for that ability.',insufficient_gold:'Not enough Gold for that purchase or recovery service.',potion_empty:'You have no potions of that type.',potion_battle_limit:'You have used both potions allowed in this battle.',potion_stock_limit:'You can carry at most 99 of each potion.',restore_not_needed:'That resource does not need recovery.',encounter_finished:'That encounter has ended.',request_expired:'That encounter request was already processed. Refreshing your roster.',combat_cooldown:'Your hero is preparing the next move. Please try again in a moment.',activity_required:'Complete the activity check above before starting another repeat encounter.',activity_incorrect:'Not quite. A new gem check is ready in three seconds.',activity_retry:'Please wait three seconds before trying again.',activity_stale:'The activity check changed. Choose from the current gems.',activity_not_required:'No activity check is currently needed.',quest_day_changed:'A new UTC day has begun. The journal has been refreshed.',quest_unavailable:'This quest is incomplete or already claimed.',title_locked:'Earn this achievement before equipping its title.'})[result.error]??'That action could not be completed.';
+      const message=({route_locked:'Complete the previous story encounter first.',area_locked:'Meet the required player level and clear preceding encounters or areas first.',tower_locked:'Clear the first three expanded areas to unlock the Trial Tower.',tower_floor_locked:'Clear the previous floor before challenging this one.',area_content_pending:'Expanded creature artwork is still in development.',hunt_locked:'Reach that region on the World Map before accepting its bounty.',stale_turn:'The battle state changed. Refreshing…',encounter_active:'An encounter is already active.',recovery_required:'Recover at camp before fighting again.',ability_cooldown:'That ability is recovering. Use another move first.',insufficient_mana:'Not enough mana for that ability.',insufficient_gold:'Not enough Gold for that purchase or recovery service.',potion_empty:'You have no potions of that type.',potion_battle_limit:'You have used both potions allowed in this battle.',potion_stock_limit:'You can carry at most 99 of each potion.',restore_not_needed:'That resource does not need recovery.',encounter_finished:'That encounter has ended.',request_expired:'That encounter request was already processed. Refreshing your roster.',combat_cooldown:'Your hero is preparing the next move. Please try again in a moment.',activity_required:'Complete the activity check above before starting another repeat encounter.',activity_incorrect:'Not quite. A new gem check is ready in three seconds.',activity_retry:'Please wait three seconds before trying again.',activity_stale:'The activity check changed. Choose from the current gems.',activity_not_required:'No activity check is currently needed.',quest_day_changed:'A new UTC day has begun. The journal has been refreshed.',quest_unavailable:'This quest is incomplete or already claimed.',title_locked:'Earn this achievement before equipping its title.',ability_level_locked:'Reach level 20 to unlock this ability.',ability_prerequisite:'Train the first defensive skill to rank III.',skill_stale_build:'Your build changed. Review the refreshed tree before resetting.',skill_reset_empty:'No invested skill points to reset.',skill_points_empty:'No skill points available.',skill_stale_rank:'Skill rank changed. Review the refreshed tree.',skill_prerequisite:'Train the preceding skill to rank III first.',skill_level_locked:'Reach the required level first.',skill_max_rank:'This skill is already at maximum rank.',invalid_skill:'This skill is not available to your class.'})[result.error]??'That action could not be completed.';
       await loadCombatPanel(panel);if(result.error==='combat_cooldown'){restoreScrollPosition(scrollTop);return;}const feedback=node('p',message,'combat-notice');feedback.setAttribute('role','status');panel.prepend(feedback);if(result.error?.startsWith('activity_'))requestAnimationFrame(()=>jumpToPanelTarget(panel,panel.querySelector('.fair-play-check')??feedback));else restoreScrollPosition(scrollTop);return;
     }
     if(path==='/api/combat/potion-buy')campState(body.characterId).feedback={kind:'success',text:result.events?.[0]??'Potions purchased.'};
@@ -821,7 +823,8 @@ function noticePending(data,scope){
   if(scope==='history')return history;
   if(scope==='quests')return quests;
   if(scope==='journal')return titles||history||quests;
-  if(scope==='adventure')return gear||titles||history||quests;
+  if(scope==='skills')return (data.skills?.available??0)>0;
+  if(scope==='adventure')return gear||titles||history||quests||(data.skills?.available??0)>0;
   return keys.includes(scope);
 }
 function noticeDot(el,data,scope){
@@ -1481,6 +1484,7 @@ function renderJournalSection(panel,data,sectionId){
   if(sectionId==='history'&&data.ability?.rank){
     const a=data.ability,mastery=node('div',undefined,'journal-entry'),copy=node('div');
     copy.append(node('p','CLASS MASTERY','kicker'),node('strong',`${a.name} · Rank ${romanRank(a.rank)}/${romanRank(a.maxRank)}`),node('p',`${a.manaCost} MP per cast · +${a.powerBonusPercent}% ability base power`,'muted'),node('p',a.nextRankLevel?`Next mastery rank at level ${a.nextRankLevel}. Ranks unlock automatically; Mana costs grow with level.`:'Maximum mastery rank reached. Mana costs continue scaling with level.','muted'));
+    if(a.manaDiscount)copy.append(node('p',`Skill discount: ${a.manaDiscount} MP saved per cast (base ${a.baseManaCost} MP).`,'muted'));
     mastery.append(copy);wrap.append(mastery);
   }
   if(sectionId==='titles'){
@@ -1525,6 +1529,46 @@ function renderJournalSection(panel,data,sectionId){
   return wrap;
 }
 
+function renderSkillTree(panel,data){
+  const s=data.skills,c=data.character;
+  const wrap=node('section',undefined,`skill-tree skill-theme-${c.classId??c.className.toLowerCase()}`);
+  wrap.append(node('p','CLASS SPECIALIZATION','kicker'),node('h3',`Path of the ${c.className}`));
+  if(!s){wrap.append(node('p','Skill tree unavailable. Refresh to retry.','combat-notice'));return wrap;}
+  const summary=node('div',undefined,'skill-summary');
+  for(const [label,value] of [['Available points',s.available],['Points invested',s.spent],['Points earned',s.earned]]){const cell=node('div');cell.append(node('small',label),node('strong',String(value)));summary.append(cell);}
+  wrap.append(summary,node('p',s.nextPointLevel?`Next point: level ${s.nextPointLevel}. Earn one point every five levels.`:'All current level-based points earned.','muted'));
+  const canvas=node('div',undefined,'skill-canvas'),root=node('div',undefined,'skill-root');
+  root.append(image(profileArtPath(c.classId??c.className.toLowerCase()),'', 'skill-root-portrait'),node('strong',c.className));canvas.append(root,node('div',undefined,'skill-fork'));
+  const branches=node('div',undefined,'skill-branches'),detail=node('section',undefined,'skill-detail');detail.setAttribute('aria-live','polite');
+  const controls=[],nodes=s.branches.flatMap(b=>b.nodes);
+  const rankText=n=>`${n.rank?romanRank(n.rank):'0'} / ${romanRank(n.maxRank)}`;
+  const reasonText=n=>({skill_max_rank:'Maximum rank',skill_level_locked:`Requires level ${n.minLevel}`,skill_prerequisite:`Requires ${n.prerequisiteName} rank III`,skill_points_empty:'No points available'})[n.reason]??'Ready to train';
+  const inBattle=data.encounter?.status==='active';
+  function show(n){
+    detail.replaceChildren();
+    for(const [button,id] of controls)button.setAttribute('aria-pressed',String(id===n.id));
+    detail.append(node('p','SELECTED PASSIVE · LEVEL '+n.minLevel,'kicker'),node('h4',n.name),node('p',`Rank ${rankText(n)} · Current +${n.rank} ${n.statLabel}`,'gold'),node('p',n.rank<n.maxRank?`Next rank: +${n.rank+1} ${n.statLabel} total (+1 improvement)`:'Maximum rank reached.','muted'));
+    if(n.effect){const e=n.effect;detail.append(node('p',`${e.label}: ${e.amount}${e.unit}${n.rank<n.maxRank?` → ${e.amount+e.perRank}${e.unit} next rank`:''}`,'gold'),node('p',e.description,'muted'));}
+    if(n.prerequisite)detail.append(node('p',`Prerequisite: ${n.prerequisiteName} rank III`,'muted'));
+    const b=makeButton(inBattle?'Finish combat first':n.reason?reasonText(n):'Train · 1 point',()=>{if(window.confirm(`Spend 1 skill point on ${n.name}?`))return postCombat('/api/combat/skill-rank',{characterId:c.id,skillId:n.id,expectedRank:n.rank,requestId:requestId()},panel);},'secondary-button skill-train');b.disabled=!!n.reason||inBattle;detail.append(b);
+  }
+  for(const [bi,branch] of s.branches.entries()){
+    const col=node('section',undefined,'skill-branch');col.append(node('h4',branch.name));
+    for(const [i,n] of branch.nodes.entries()){
+      if(i)col.append(node('div',undefined,`skill-link${branch.nodes[i-1].rank>=3?' skill-link-lit':''}`));
+      const locked=n.reason==='skill_level_locked'||n.reason==='skill_prerequisite';
+      const card=node('div',undefined,`skill-node${n.rank?' skill-trained':''}${locked?' skill-locked':''}`);
+      const b=makeButton('',()=>show(n),'skill-orb');b.setAttribute('aria-label',`${n.name}, rank ${rankText(n)}, ${reasonText(n)}`);b.title=`${n.name} · +${n.rank} ${n.statLabel} · ${reasonText(n)}${n.effect?` · ${n.effect.label}: ${n.effect.amount}${n.effect.unit}`:''}`;
+      const glyphs=bi?['⬡','✧','⛨']:['⚔','◈','✦'];b.append(node('span',glyphs[i],'skill-glyph'));controls.push([b,n.id]);
+      card.append(b,node('strong',n.name,'skill-node-name'),node('small',`Rank ${rankText(n)}`,'skill-node-rank'),node('small',locked?reasonText(n):`Level ${n.minLevel}`,'skill-node-gate'));col.append(card);
+    }branches.append(col);
+  }
+  canvas.append(branches);wrap.append(canvas,detail);
+  const chosen=nodes.find(n=>!n.reason)??nodes.find(n=>n.rank>0)??nodes[0];show(chosen);
+  if(data.secondaryAbility){const a=data.secondaryAbility,unlock=node('section',undefined,'skill-detail tactical-unlock');unlock.append(node('p','TACTICAL CLASS ABILITY','kicker'),node('h4',`${a.name} · ${a.unlocked?'Unlocked':'Locked'}`),node('p',a.description),node('p',`Level ${a.minLevel} · ${a.prerequisiteName} III · ${a.manaCost} MP · ${a.cooldownTurns??2} intervening turns between uses · Available in combat when unlocked`,'muted'));wrap.append(unlock);}
+  const footer=node('div',undefined,'skill-reset-row');footer.append(node('p','Respecialization is free during initial build testing. Returns all invested points; no levels, equipment or Gold are lost.','muted'));
+  const reset=makeButton(`Reset skills · Return ${s.spent} points`,()=>{if(!window.confirm(`Reset all ${s.spent} invested skill points for ${c.name??c.className}? All passive bonuses will be removed.`))return;if(!window.confirm('Confirm respecialization? Your points will be available to spend again.'))return;return postCombat('/api/combat/skill-reset',{characterId:c.id,expectedBuild:s.buildToken,confirmReset:true,requestId:requestId()},panel);},'secondary-button skill-reset');reset.disabled=!s.spent||inBattle;footer.append(reset);wrap.append(footer);return wrap;
+}
 function renderAdventureTabs(panel,data){
   const c=data.character,e=data.encounter,r=data.route,x=data.expanded;
   const prologueComplete=r.completed===r.total;
@@ -1533,7 +1577,8 @@ function renderAdventureTabs(panel,data){
     {id:'intro',label:'Introduction',meta:`${r.completed}/${r.total} cleared`},
     {id:'hunts',label:'Repeatable Hunts',meta:'Optional battles'},
     {id:'camp',label:'Ashen Camp',meta:'Store & equipment'},
-    {id:'journal',label:'Journal',meta:'Quests & titles'}
+    {id:'journal',label:'Journal',meta:'Quests & titles'},
+    {id:'skills',label:'Skills',meta:data.skills?.available?`${data.skills.available} points available`:'Specialization'}
   ];
   let active=activeGameTabs.get(c.id);
   if(!active)active=e?.towerFloor?'world':e?.areaId?'world':e?.routeNode?'intro':e?'hunts':prologueComplete?'world':'intro';
@@ -1574,6 +1619,8 @@ function renderAdventureTabs(panel,data){
       content.append(renderCampTab(panel,data));
     }else if(tabId==='journal'){
       content.append(renderJournal(panel,data));
+    }else if(tabId==='skills'){
+      content.append(renderSkillTree(panel,data));
     }
   }
   for(const tab of tabs){
@@ -1583,7 +1630,7 @@ function renderAdventureTabs(panel,data){
       show(tab.id);
     },`adventure-tab${tab.id===active?' is-active':''}`);
     b.id=`adventure-tab-${tab.id}-${c.id}`;b.dataset.adventureTab=tab.id;b.setAttribute('role','tab');b.setAttribute('aria-controls',content.id);
-    b.append(node('strong',tab.label),node('small',tab.meta));if(tab.id==='camp'||tab.id==='journal')noticeDot(b,data,tab.id);
+    b.append(node('strong',tab.label),node('small',tab.meta));if(tab.id==='camp'||tab.id==='journal'||tab.id==='skills')noticeDot(b,data,tab.id);
     if(tab.locked){b.disabled=true;b.title='Complete The Forsaken Path to unlock the World Map.';b.setAttribute('aria-disabled','true');}
     if(navigationBlocked){b.disabled=true;b.title='Finish or acknowledge the encounter before changing sections.';}
     tabButtons.set(tab.id,b);nav.append(b);
@@ -1702,9 +1749,25 @@ function renderBattleEncounter(panel,data,beat,animate,target=panel){
       characterId:c.id,encounterId:e.id,expectedTurn:e.turn,action:'ability',abilityId:data.ability.id,requestId:requestId()
     },panel),'secondary-button');
     abilityButton.title=`${data.ability.description??''} · ${data.ability.manaCost} MP · +${data.ability.powerBonusPercent??0}% mastery base power${data.ability.nextRankLevel?` · Next rank at level ${data.ability.nextRankLevel}`:''}`;
-    abilityButton.disabled=c.stats.mana<data.ability.manaCost;
-    if(abilityButton.disabled)abilityButton.textContent+=' · Low Mana';
+    if(data.ability.manaDiscount)abilityButton.title+=` · Skill discount: ${data.ability.manaDiscount} MP`;
+    const primaryCooldown=e.abilityCooldowns?.[data.ability.id]??0;
+    abilityButton.title+=` · Recovery: ${data.ability.cooldownTurns??1} intervening turn`;
+    abilityButton.disabled=c.stats.mana<data.ability.manaCost||primaryCooldown>0;
+    if(primaryCooldown>0){abilityButton.textContent+=` · ${primaryCooldown} turn${primaryCooldown===1?'':'s'} left`;abilityButton.classList.add('ability-recharging');}
+    else if(abilityButton.disabled)abilityButton.textContent+=' · Low Mana';
     controls.append(abilityButton);
+    const alternate=data.secondaryAbility;
+    if(alternate){
+      controls.classList.add('combat-controls-expanded');
+      const lock=alternate.reason==='ability_level_locked'?'Lv 20':`Requires ${alternate.prerequisiteName} III`;
+      const label=`✧ ${alternate.name} · ${alternate.manaCost} MP`;
+      const b=makeButton(label,()=>postCombat('/api/combat/action',{characterId:c.id,encounterId:e.id,expectedTurn:e.turn,action:'ability',abilityId:alternate.id,requestId:requestId()},panel),'secondary-button');
+      const alternateCooldown=e.abilityCooldowns?.[alternate.id]??0;
+      b.disabled=!alternate.unlocked||c.stats.mana<alternate.manaCost||alternateCooldown>0;
+      b.title=`${alternate.description} · Level 20 · ${alternate.prerequisiteName} III · Recovery: ${alternate.cooldownTurns??2} intervening turns`;
+      if(!alternate.unlocked)b.textContent+=` · ${lock}`;else if(alternateCooldown>0){b.textContent+=` · ${alternateCooldown} turn${alternateCooldown===1?'':'s'} left`;b.classList.add('ability-recharging');}else if(b.disabled)b.textContent+=' · Low Mana';
+      controls.append(b);
+    }
     controls.append(makeButton('↗ Flee',()=>postCombat('/api/combat/action',{
       characterId:c.id,encounterId:e.id,expectedTurn:e.turn,action:'flee',requestId:requestId()
     },panel),'secondary-button'));
@@ -1731,7 +1794,9 @@ function renderCombatPanel(panel,data){
   const previousTurn=lastRenderedTurns.get(c.id);
   const animate=!!(e&&previousTurn!==undefined&&e.turn>previousTurn);
   lastRenderedTurns.set(c.id,e?.turn??0);
-  const beat=deriveBattleBeat(e,data.ability,animate);
+  const alternate=data.secondaryAbility;
+  const usedAlternate=alternate&&e?.lastEvents?.some(line=>line.startsWith(alternate.name+' '));
+  const beat=deriveBattleBeat(e,usedAlternate?alternate:data.ability,animate);
   if(!worldMapModes.has(c.id)&&e?.areaId&&(e.status==='active'||(e.status==='defeat'&&c.stats.health<=0))){selectedAreas.set(c.id,e.areaId);worldMapModes.set(c.id,'area');}
   if(!worldMapModes.has(c.id)&&e?.towerFloor&&(e.status==='active'||(e.status==='defeat'&&c.stats.health<=0)))worldMapModes.set(c.id,'tower');
   const heading=node('div',undefined,'combat-heading');

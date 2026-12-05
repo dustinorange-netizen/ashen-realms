@@ -213,7 +213,7 @@ test('schema 7 to 9 migrations preserve existing characters, gear, equipped slot
   db.exec("INSERT INTO combat_encounters(id,start_request_id,character_id,enemy_id,enemy_name,enemy_level,enemy_health,enemy_max_health,enemy_attack,enemy_defense,enemy_evasion,xp_reward,gold_reward,status,turn,last_events,route_node,area_id) VALUES ('active-fight','active-request','hero','mire_slime','Mire Slime',2,40,40,9,1,0.1,40,12,'active',0,'[]',NULL,NULL)");
   db.exec("INSERT INTO combat_request_receipts(request_id,account_id,payload_hash,status_code,response_json) VALUES ('receipt','legacy',printf('%064d',0),200,'{}')");
   db.close();db=openDatabase(path);
-  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,17);
+  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);
   assert.equal(db.prepare("SELECT name,level,xp,gold,health,mana FROM characters WHERE id='hero'").get().gold,1237);
   assert.equal(db.prepare("SELECT count(*) AS n FROM character_items WHERE id='item'").get().n,1);
   assert.equal(db.prepare("SELECT count(*) AS n FROM character_equipment WHERE character_id='hero' AND slot='weapon'").get().n,1);
@@ -274,7 +274,7 @@ for(const [classId,abilityId] of Object.entries({warrior:'shieldbreaker',mage:'a
    const start=await call('/api/combat/start',{characterId:c.id,towerFloor:floor,requestId:rid()});assert.equal(start.status,201,await start.clone().text());
    let result=await start.json();assert.equal(result.encounter.enemy.health,towerFloors[floor-1].health);
    for(let i=0;i<50&&result.encounter.status==='active';i++){
-    const cast=result.character.stats.mana>=classAbility(classId,result.character.level).manaCost;
+    const cast=!(result.encounter.abilityCooldowns?.[abilityId]>0)&&result.character.stats.mana>=classAbility(classId,result.character.level).manaCost;
     const req={characterId:c.id,encounterId:result.encounter.id,expectedTurn:result.encounter.turn,...(cast?{action:'ability',abilityId}:{action:'attack'}),requestId:rid()};
     const action=await call('/api/combat/action',req);assert.equal(action.status,200,await action.clone().text());result=await action.json();
    }

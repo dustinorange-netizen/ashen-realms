@@ -39,7 +39,7 @@ test('free emergency recovery remains available in Camp and uses the existing se
 
 test('Stage 08.5 schema 9 to 10 migration remains present in the current build',()=>{
  const migrations=readdirSync(new URL('../migrations/',import.meta.url)).filter(x=>x.endsWith('.sql')).sort();
- assert.deepEqual(migrations,['001_foundation.sql','002_auth.sql','003_characters.sql','004_combat.sql','005_route.sql','006_expanded_areas.sql','007_equipment.sql','008_trial_tower.sql','009_hunt_contracts.sql','010_accessories_buyback.sql','011_hollow_sanctum.sql','012_blacksmith.sql','013_consumables.sql','014_frostveil_pass.sql','015_fair_play.sql','016_journal.sql','017_milestones.sql']);
+ assert.deepEqual(migrations,['001_foundation.sql','002_auth.sql','003_characters.sql','004_combat.sql','005_route.sql','006_expanded_areas.sql','007_equipment.sql','008_trial_tower.sql','009_hunt_contracts.sql','010_accessories_buyback.sql','011_hollow_sanctum.sql','012_blacksmith.sql','013_consumables.sql','014_frostveil_pass.sql','015_fair_play.sql','016_journal.sql','017_milestones.sql','018_skills.sql','019_ability_cooldowns.sql']);
  assert.match(html,/LOCAL BUILD 0\.9\./);
  assert.match(JSON.parse(read('package.json')).version,/^0\.9\./);
  assert.match(read('migrations/010_accessories_buyback.sql'),/equipment_buyback/);

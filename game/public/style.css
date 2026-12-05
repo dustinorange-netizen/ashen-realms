@@ -1743,3 +1743,64 @@ button:disabled,button:disabled *,input:disabled,select:disabled,textarea:disabl
 
 /* Stage 09.5d.21 — Frostveil collector cards share the uniform slot. */
 .monster-card.route-node .monster-portrait[data-card-scene="frostveil_pass"] {aspect-ratio:2/3;flex:none;min-height:0;max-height:none;box-sizing:border-box;}
+
+/* Stage 09.5e.1 — compact two-branch skill tree. */
+@media(min-width:761px){.adventure-tabs{grid-template-columns:repeat(6,minmax(0,1fr));}}
+.skill-tree{padding:12px;border:1px solid #625037;background:#11191c;}
+.skill-summary,.skill-branches{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.skill-summary{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;}
+.skill-summary>div{display:grid;gap:5px;background:#1a2529;border:1px solid #5d513c;padding:8px;text-align:center;}
+.skill-summary strong{font-size:1.35rem;color:#e8c783;}
+.skill-branch{min-width:0;padding:9px;background:#101619;border:1px solid #695437;}
+.skill-branch>h4{text-align:center;color:#e8c783;margin:0 0 9px;}
+.skill-node{display:grid;gap:5px;border:1px solid #534b3a;background:#182124;padding:9px;min-width:0;}
+.skill-node h4,.skill-node p{margin:0;}
+.skill-trained{border-color:#b39456;}
+.skill-locked{background:#111719;}
+.skill-pips{display:flex;gap:4px;margin:4px 0;}
+.skill-pips span{height:6px;flex:1;border:1px solid #6f6045;background:#222a2e;}
+.skill-pips .filled{background:#d7b66c;}
+.skill-link{text-align:center;color:#b99b62;line-height:1.6;}
+.skill-train{width:100%;margin-top:4px;}
+.stats .stat-skill-delta{color:#9dc8f3;font:600 .65rem/1.2 system-ui,sans-serif;}
+.stats::after{content:'Green + = gear · Blue + = skills';}
+@media(max-width:520px){.skill-branches{grid-template-columns:1fr;}.skill-summary{gap:4px;}.skill-summary>div{padding:5px;}.skill-summary small{font-size:.7rem;}}
+
+/* Stage 09.5e.2: connected, compact specialization graph. */
+.skill-tree{--skill-accent:#c5a5ed;--skill-glow:#704a9b;--skill-rgb:112,74,155;}
+.skill-theme-warrior{--skill-accent:#f0ad78;--skill-glow:#a94e35;--skill-rgb:169,78,53;}
+.skill-theme-mage{--skill-accent:#9ad7ff;--skill-glow:#336eaf;--skill-rgb:51,110,175;}
+.skill-theme-ranger{--skill-accent:#afd892;--skill-glow:#4a853c;--skill-rgb:74,133,60;}
+.skill-theme-necromancer{--skill-accent:#83e1c3;--skill-glow:#277d65;--skill-rgb:39,125,101;}
+.skill-theme-paladin{--skill-accent:#f2d18a;--skill-glow:#a5873a;--skill-rgb:165,135,58;}
+.skill-canvas{position:relative;isolation:isolate;padding:16px 8px 8px;margin:12px 0;background:radial-gradient(ellipse at 50% 0%,rgba(var(--skill-rgb),.24),transparent 70%),#0b1118;border:1px solid #63533f;overflow:hidden;}
+.skill-canvas::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.26;background-image:radial-gradient(circle at 20% 30%,var(--skill-accent) 1px,transparent 1.5px),radial-gradient(circle at 70% 60%,var(--skill-accent) .6px,transparent 1.1px);background-size:89px 107px,67px 83px;pointer-events:none;}
+.skill-root{display:grid;justify-items:center;gap:5px;color:var(--skill-accent);}
+.skill-root-portrait{width:70px;height:70px;object-fit:cover;border:2px solid #cfb078;border-radius:50%;box-shadow:0 0 20px var(--skill-glow);}
+.skill-fork{height:26px;width:50%;margin:0 auto;position:relative;border-bottom:1px solid var(--skill-accent);}
+.skill-fork::before{content:'';position:absolute;left:50%;height:100%;border-left:1px solid var(--skill-accent);}
+.skill-branches{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;}
+.skill-branch{display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:8px 4px;}
+.skill-branch>h4{color:var(--skill-accent);font-size:.88rem;margin:0 0 8px;overflow-wrap:anywhere;}
+.skill-node{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;border:0;background:none;padding:0;width:100%;min-height:100px;}
+.skill-orb{display:grid;place-items:center;width:54px;height:54px;min-height:0;padding:0;border-radius:50%;border:2px solid #87789c;background:radial-gradient(circle at 40% 28%,rgba(var(--skill-rgb),.58),#12131e 72%);color:var(--skill-accent);box-shadow:inset 0 0 0 3px #17131e;cursor:pointer;}
+.skill-orb:hover,.skill-orb:focus-visible,.skill-orb[aria-pressed=true]{border-color:#f2d18a;box-shadow:0 0 13px var(--skill-glow),inset 0 0 0 3px #17131e;outline-offset:3px;}
+.skill-trained .skill-orb{border-color:#e8c783;box-shadow:0 0 15px var(--skill-glow),inset 0 0 0 3px #17131e;}
+.skill-locked .skill-orb{filter:saturate(.45);border-color:#575264;background:#171822;color:#aaa3b4;}
+.skill-glyph{font-family:Georgia,'Segoe UI Symbol',serif;font-size:1.65rem;line-height:1;}
+.skill-node-name{color:#e8ddc7;font-size:.78rem;line-height:1.2;overflow-wrap:anywhere;}
+.skill-node-rank{color:var(--skill-accent);font-size:.73rem;}
+.skill-node-gate{color:#b2adba;font-size:.68rem;line-height:1.15;max-width:100%;overflow-wrap:anywhere;}
+.skill-link{height:20px;width:2px;background:#484351;flex:none;}
+.skill-link-lit{background:#e8c783;box-shadow:0 0 7px var(--skill-glow);}
+.skill-detail{border:1px solid #756044;background:#151d22;padding:12px;display:grid;gap:5px;}
+.skill-detail h4,.skill-detail p{margin:0;}.skill-detail .skill-train{max-width:280px;}
+.skill-reset-row{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:10px;flex-wrap:wrap;}.skill-reset-row p{flex:1;min-width:180px;margin:0;}.skill-reset{flex:none;}
+@media(max-width:520px){.skill-branches{grid-template-columns:repeat(2,minmax(0,1fr));}.skill-canvas{padding:10px 3px 5px;}.skill-node-gate{font-size:.64rem;}.skill-orb{width:48px;height:48px;}.skill-reset{width:100%;}.skill-branch>h4{font-size:.75rem;}}
+
+.combat-controls.combat-controls-expanded { grid-template-columns: repeat(4,minmax(0,1fr)); }
+@media(max-width:800px){.combat-controls.combat-controls-expanded {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:420px){.combat-controls.combat-controls-expanded {grid-template-columns:1fr;}}
+
+/* Ability recovery is measured in completed turns, not wall-clock time. */
+.combat-controls button.ability-recharging:disabled { cursor:default; color:#cbbd9f; border-color:#766443; background:linear-gradient(135deg,#25241f,#141b20); opacity:1; }

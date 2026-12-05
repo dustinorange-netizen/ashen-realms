@@ -34,7 +34,7 @@ test('schema 10 → 11 preserves all saved rows including old victories, active 
   });
   const snapshot=()=>Object.fromEntries(tables.map(t=>[t,normalize(t,db.prepare(`SELECT * FROM ${t} ORDER BY rowid`).all())]));
   const before=snapshot();db.close();db=openDatabase(path);
-  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,17);
+  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);
   assert.deepEqual(snapshot(),before);
   const state=towerSnapshot(db,'hero',eligible);assert.equal(state.highestCleared,10);assert.equal(state.nextFloor,11);assert.equal(state.chapters[0].completed,10);assert.equal(state.chapters[1].completed,0);
   assert.equal(grantTowerFloorReward(db,'hero',10),null,'sold historical reward remains consumed');

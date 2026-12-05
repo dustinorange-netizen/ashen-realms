@@ -63,7 +63,7 @@ test('schema 4 migration preserves progression and initializes persistent health
     const row=db.prepare("SELECT * FROM characters WHERE id='c'").get();
     assert.equal(row.level,3);assert.equal(row.xp,42);assert.equal(row.gold,77);
     assert.equal(row.health,150);assert.equal(row.mana,76);
-    assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,17);
+    assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);
     db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
@@ -338,8 +338,8 @@ test('Stage 07 schema 4 upgrade preserves character, old victories, credentials 
     db=openDatabase(path);assert.deepEqual(db.prepare('SELECT * FROM characters').all(),before);
     assert.deepEqual(db.prepare('SELECT * FROM credentials').all(),credentials);assert.deepEqual(db.prepare('SELECT * FROM sessions').all(),sessions);
     assert.deepEqual(db.prepare('SELECT * FROM combat_encounters ORDER BY id').all().map(({route_node,area_id,tower_floor,hunt_id,...r})=>{assert.equal(route_node,null);assert.equal(area_id,null);assert.equal(tower_floor,null);assert.equal(hunt_id,null);return r;}),enc.map(r=>({...r})));
-    assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,17);assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');db.close();
-    db=openDatabase(path);assert.equal(db.prepare('SELECT count(*) AS n FROM schema_migrations').get().n,17);db.close();
+    assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');db.close();
+    db=openDatabase(path);assert.equal(db.prepare('SELECT count(*) AS n FROM schema_migrations').get().n,19);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -390,7 +390,7 @@ test('Stage 07.2 real schema 5 migration preserves all old rows, receipts and ac
  db.prepare('INSERT INTO combat_request_receipts(request_id,account_id,payload_hash,status_code,response_json) VALUES (?,?,?,?,?)').run('req1','alpha','a'.repeat(64),201,'{"ok":true}');
  const tables=['characters','credentials','sessions','combat_request_receipts','combat_encounters'];const snapshot=()=>tables.map(t=>db.prepare(`SELECT * FROM ${t}`).all());const before=snapshot();db.close();db=openDatabase(path);const after=snapshot();assert.deepEqual(after.slice(0,4),before.slice(0,4));assert.deepEqual(after[4].map(({area_id,tower_floor,hunt_id,...row})=>{assert.equal(area_id,null);assert.equal(tower_floor,null);assert.equal(hunt_id,null);return row;}),before[4].map(r=>({...r})));
  assert.throws(()=>db.exec("UPDATE combat_encounters SET enemy_id='cinderback_boar' WHERE id='hunt'"));assert.throws(()=>db.exec("UPDATE combat_encounters SET enemy_id='cinderback_boar',area_id='drowned_hollow' WHERE id='hunt'"));assert.throws(()=>db.exec("UPDATE combat_encounters SET enemy_id='cinderback_boar',area_id='blackened_treeline' WHERE id='story'"));assert.throws(()=>db.exec("UPDATE combat_encounters SET enemy_id='tower_rift_hound',tower_floor=1,route_node=NULL,area_id=NULL WHERE id='hunt'"));
- assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');db.close();db=openDatabase(path);assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,17);db.close();}finally{rmSync(dir,{recursive:true,force:true});}
+ assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');db.close();db=openDatabase(path);assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);db.close();}finally{rmSync(dir,{recursive:true,force:true});}
 });
 
 test('Potions: buy once, consume a turn, persist stock, cap recovery and two uses; reject forged/stale requests',()=>fixture(async({db,call,b})=>{
@@ -449,7 +449,7 @@ test('Existing active fight clamps legacy MP, spends ranked cost and rejects exh
  const first=await call('/api/combat/action',req);assert.equal(first.status,200);let r=await first.json();assert.equal(r.character.stats.mana,cap-a.manaCost);
  const expected=Math.floor((72*1.35+66*.6+5)*1.08+2);assert.equal(r.encounter.enemy.health,10000-expected);
  assert.deepEqual(await (await call('/api/combat/action',req)).json(),r);
- for(let i=1;i<Math.floor(cap/a.manaCost);i++){const res=await call('/api/combat/action',action(c,r.encounter,'ability',{abilityId:a.id}));assert.equal(res.status,200);r=await res.json();}
+ for(let i=1;i<Math.floor(cap/a.manaCost);i++){const basic=await call('/api/combat/action',action(c,r.encounter));assert.equal(basic.status,200);r=await basic.json();const res=await call('/api/combat/action',action(c,r.encounter,'ability',{abilityId:a.id}));assert.equal(res.status,200);r=await res.json();}
  const mana=r.character.stats.mana,turn=r.encounter.turn;assert.ok(mana<a.manaCost);
  const fail=await call('/api/combat/action',action(c,r.encounter,'ability',{abilityId:a.id}));assert.equal(fail.status,409);assert.equal((await fail.json()).error,'insufficient_mana');assert.equal(db.prepare('SELECT turn FROM combat_encounters WHERE id=?').get(e.id).turn,turn);assert.equal(db.prepare('SELECT mana FROM characters WHERE id=?').get(c.id).mana,mana);
  const basic=await call('/api/combat/action',action(c,r.encounter));assert.equal(basic.status,200);r=await basic.json();assert.equal(r.character.stats.mana,mana);assert.equal(r.encounter.turn,turn+1);

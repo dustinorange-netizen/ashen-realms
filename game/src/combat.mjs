@@ -1,5 +1,6 @@
+import {skillSnapshot,allocateSkill,resetSkills} from './skills.mjs';
 import {recordVictoryMilestone,milestoneHistory} from './milestones.mjs';
-import {classAbility} from './progression.mjs';
+import {classAbility,secondaryAbility} from './progression.mjs';
 import {journalSnapshot} from './journal.mjs';
 import {createFairPlay} from './fair-play.mjs';
 import {frontierAreas,grantFrontierReward} from './frontier.mjs';
@@ -51,7 +52,9 @@ function encounterView(row,db) {
   if(!row)return null;
   let lastEvents=[];
   try { const parsed=JSON.parse(row.last_events); if(Array.isArray(parsed))lastEvents=parsed.filter(x=>typeof x==='string').slice(0,8); } catch {}
+  const abilityCooldowns=row.status==='active'?Object.fromEntries(db.prepare('SELECT ability_id,ready_turn FROM encounter_ability_cooldowns WHERE encounter_id=? AND ready_turn>?').all(row.id,row.turn).map(r=>[r.ability_id,r.ready_turn-row.turn])):{};
   return {
+    abilityCooldowns,
     id:row.id,characterId:row.character_id,status:row.status,turn:row.turn,routeNode:row.route_node??null,areaId:row.area_id??null,towerFloor:row.tower_floor??null,huntId:row.hunt_id??null,
     enemy:{id:row.enemy_id,name:row.enemy_name,level:row.enemy_level,health:row.enemy_health,maxHealth:row.enemy_max_health},
     xpReward:row.status==='active'&&row.tower_floor&&hasTowerVictory(db,row.character_id,row.tower_floor)?0:row.xp_reward,goldReward:row.gold_reward,lastEvents,
@@ -129,16 +132,19 @@ export function createCombat(db,{clock=Date.now,rng=randomSource,expandedEnabled
       const options=restorationOptions(character,db);
       const available=encounter?.status!=='active';
       const expanded=expandedView(characterId,encounter);
+      const skills=skillSnapshot(db,character);
       return json({
         fairPlay:guard?.view(account.id)??null,
         journal:journalSnapshot(db,character,clock()),
+        skills,
         milestones:milestoneHistory(db,character.id),
         character:viewCharacter(character),
         equipment:equipmentSnapshot(db,character.id),
         potions:potionSnapshot(db,character,maxima(character,db),encounter),
         enemies:publicEnemies,
         hunts:huntSnapshot(expanded,encounter),
-        ability:classAbility(character.class_id,character.level),
+        ability:classAbility(character.class_id,character.level,skills.effects),
+        secondaryAbility:secondaryAbility(character.class_id,character.level,skills),
         encounter:encounterView(encounter,db),
         route:routeView(characterId,encounter),
         expanded,
@@ -151,7 +157,7 @@ export function createCombat(db,{clock=Date.now,rng=randomSource,expandedEnabled
       });
     }
 
-    if(!['/api/combat/start','/api/combat/action','/api/combat/recover','/api/combat/restore','/api/combat/potion-buy','/api/combat/activity-check','/api/combat/quest-claim','/api/combat/title-select'].includes(path))
+    if(!['/api/combat/start','/api/combat/action','/api/combat/recover','/api/combat/restore','/api/combat/potion-buy','/api/combat/activity-check','/api/combat/quest-claim','/api/combat/title-select','/api/combat/skill-rank','/api/combat/skill-reset'].includes(path))
       return jsonError(json,'not_found',404);
     if(request.method!=='POST')return jsonError(json,'method_not_allowed',405,{Allow:'POST'});
     if(request.headers.get('origin')!==new URL(request.url).origin)return jsonError(json,'invalid_origin',403);
@@ -163,6 +169,30 @@ export function createCombat(db,{clock=Date.now,rng=randomSource,expandedEnabled
     const current=authenticatedAccount(db,request,clock);
     if(!current)return jsonError(json,'not_authenticated',401);
     if(typeof body?.characterId==='string'&&uuidPattern.test(body.characterId)&&!getOwnedCharacter(body.characterId,current))return jsonError(json,'not_found',404);
+
+    if(path==='/api/combat/skill-reset'){
+      if(!exactKeys(body,['characterId','expectedBuild','confirmReset','requestId'])||!['characterId','requestId'].every(k=>typeof body[k]==='string'&&uuidPattern.test(body[k]))||typeof body.expectedBuild!=='string'||body.expectedBuild.length>64||body.confirmReset!==true)return jsonError(json,'invalid_input',400);
+      begin();try{
+        const hero=getOwnedCharacter(body.characterId,current);if(!hero){rollback();return jsonError(json,'not_found',404);}
+        const duplicate=prior(json,current,body);if(duplicate){rollback();return duplicate;}
+        if(readActive.get(hero.id)){rollback();return jsonError(json,'encounter_active',409);}
+        const error=resetSkills(db,hero,body.expectedBuild);
+        if(error){rollback();return jsonError(json,error,409);}
+        return finish(json,current,body,200,{ok:true,character:viewCharacter(hero),skills:skillSnapshot(db,hero)});
+      }catch(error){rollback();throw error;}
+    }
+
+    if(path==='/api/combat/skill-rank'){
+      if(!exactKeys(body,['characterId','skillId','expectedRank','requestId'])||!['characterId','requestId'].every(k=>typeof body[k]==='string'&&uuidPattern.test(body[k]))||typeof body.skillId!=='string'||!Number.isInteger(body.expectedRank)||body.expectedRank<0||body.expectedRank>5)return jsonError(json,'invalid_input',400);
+      begin();try{
+        const hero=getOwnedCharacter(body.characterId,current);if(!hero){rollback();return jsonError(json,'not_found',404);}
+        const duplicate=prior(json,current,body);if(duplicate){rollback();return duplicate;}
+        if(readActive.get(hero.id)){rollback();return jsonError(json,'encounter_active',409);}
+        const error=allocateSkill(db,hero,body.skillId,body.expectedRank);
+        if(error){rollback();return jsonError(json,error,error==='invalid_skill'?400:409);}
+        return finish(json,current,body,200,{ok:true,character:viewCharacter(hero),skills:skillSnapshot(db,hero)});
+      }catch(error){rollback();throw error;}
+    }
 
     if(path==='/api/combat/quest-claim'||path==='/api/combat/title-select'){
       const claim=path==='/api/combat/quest-claim';
@@ -370,45 +400,63 @@ export function createCombat(db,{clock=Date.now,rng=randomSource,expandedEnabled
       if(!character){rollback();return jsonError(json,'not_found',404);}
       if(guard&&body.action!=='flee'&&guard.cooldown(account.id)>0){rollback();return jsonError(json,'combat_cooldown',429);}
       const stats=viewCharacter(character).stats;
+      const skills=skillSnapshot(db,character),effects=skills.effects;
+      const enemyDefense=Math.max(0,encounter.enemy_defense-(effects.armorPenetration??0));
+      const accuracy=base=>Math.min(0.99,base+(effects.accuracy??0)/100);
+      const critChance=base=>effects.criticalChance?Math.min(0.95,base+effects.criticalChance/100):base;
       const events=[];
       let enemyHealth=encounter.enemy_health,health=stats.health,mana=stats.mana,status='active';
+      let tacticalGuard=0,tacticalMiss=0;
       let reward=null,levelUps=[],towerReward=null,frontierReward=null,previousAchievements=null;
       if(body.action==='attack') {
         const hitChance=clamp(0.94-encounter.enemy_evasion+stats.dexterity*0.002,0.68,0.98);
-        if(rng()<hitChance) {
-          const critical=rng()<(0.05+stats.dexterity*0.003);
-          let damage=Math.max(1,Math.floor(stats.strength*1.25+stats.dexterity*0.2+(stats.weaponPower??0)+randomWhole(rng,0,4))-encounter.enemy_defense);
+        if(rng()<accuracy(hitChance)) {
+          const critical=rng()<critChance(0.05+stats.dexterity*0.003);
+          let damage=Math.max(1,Math.floor(stats.strength*1.25+stats.dexterity*0.2+(stats.weaponPower??0)+randomWhole(rng,0,4))-enemyDefense);
           if(critical)damage=Math.floor(damage*1.75);
           enemyHealth=Math.max(0,enemyHealth-damage);
           events.push(critical?`Critical hit! You deal ${damage} damage.`:`You strike for ${damage} damage.`);
         } else events.push('Your attack misses.');
       } else if(body.action==='ability') {
-        const ability=classAbility(character.class_id,character.level);
-        if(!ability||body.abilityId!==ability.id){rollback();return jsonError(json,'invalid_ability',400);}
+        const primary=classAbility(character.class_id,character.level,effects);
+        const alternate=secondaryAbility(character.class_id,character.level,skills);
+        const isAlternate=body.abilityId===alternate.id;
+        const ability=isAlternate?alternate:primary;
+        if(body.abilityId!==ability.id){rollback();return jsonError(json,'invalid_ability',400);}
+        if(isAlternate&&!alternate.unlocked){rollback();return jsonError(json,alternate.reason,409);}
         if(mana<ability.manaCost){rollback();return jsonError(json,'insufficient_mana',409);}
+        const readyTurn=db.prepare('SELECT ready_turn FROM encounter_ability_cooldowns WHERE encounter_id=? AND ability_id=?').get(encounter.id,ability.id)?.ready_turn??0;
+        if(readyTurn>encounter.turn){rollback();return json({error:'ability_cooldown',remainingTurns:readyTurn-encounter.turn},409);}
+        db.prepare('INSERT INTO encounter_ability_cooldowns(encounter_id,ability_id,ready_turn) VALUES (?,?,?) ON CONFLICT(encounter_id,ability_id) DO UPDATE SET ready_turn=excluded.ready_turn').run(encounter.id,ability.id,encounter.turn+1+ability.cooldownTurns);
         mana-=ability.manaCost;
         let power=0,critBonus=0;
         switch(character.class_id) {
           case 'warrior': power=stats.strength*1.75+4; break;
           case 'mage': power=stats.intelligence*1.9+5; break;
           case 'ranger': power=stats.dexterity*1.65+5; break;
-          case 'assassin': power=stats.dexterity*1.35+stats.strength*0.6+5;critBonus=0.12;break;
+          case 'assassin': power=stats.dexterity*1.35+stats.strength*0.6+5;critBonus=isAlternate?0:0.12;break;
           case 'necromancer': power=stats.intelligence*1.55+5;break;
           case 'paladin': power=stats.strength*0.8+stats.intelligence*1.1+5;break;
         }
         const hitChance=clamp(0.98-encounter.enemy_evasion,0.78,0.99);
-        if(rng()<hitChance) {
-          const critical=rng()<(0.05+stats.dexterity*0.003+critBonus);
-          let damage=Math.max(1,Math.floor(power*(1+ability.powerBonusPercent/100)+(stats.weaponPower??0)+randomWhole(rng,0,4))-encounter.enemy_defense);
+        if(rng()<accuracy(hitChance)) {
+          const critical=rng()<critChance(0.05+stats.dexterity*0.003+critBonus);
+          let damage=Math.max(1,Math.floor(power*(isAlternate?ability.powerMultiplier:1+ability.powerBonusPercent/100)+(stats.weaponPower??0)+randomWhole(rng,0,4))-Math.max(0,enemyDefense-(ability.tactical?.penetration??0)));
           if(critical)damage=Math.floor(damage*1.75);
+          const actualDamage=Math.min(enemyHealth,damage);
           enemyHealth=Math.max(0,enemyHealth-damage);
           events.push(`${ability.name}${critical?' critical hit':''} deals ${damage} damage.`);
-          if(character.class_id==='necromancer') {
-            const healing=Math.min(maxima(character,db).health-health,Math.max(1,Math.floor(damage*0.3)));
+          if(isAlternate){
+            tacticalGuard=ability.tactical.guard??0;tacticalMiss=ability.tactical.enemyMiss??0;
+            if(enemyHealth>0&&tacticalGuard)events.push('Your guard absorbs half of the immediate counterattack.');
+            if(enemyHealth>0&&tacticalMiss)events.push('The foe is disrupted; its immediate counterattack is less accurate.');
+          }
+          if(!isAlternate&&character.class_id==='necromancer') {
+            const healing=Math.min(maxima(character,db).health-health,Math.max(1,Math.floor(damage*0.3))+Math.floor(actualDamage*(effects.drainBonus??0)/100));
             health+=healing;if(healing)events.push(`Soul Drain restores ${healing} health.`);
           }
-          if(character.class_id==='paladin') {
-            const healing=Math.min(maxima(character,db).health-health,Math.max(1,Math.floor(maxima(character,db).health*0.05)));
+          if(!isAlternate&&character.class_id==='paladin') {
+            const healing=Math.min(maxima(character,db).health-health,Math.max(1,Math.floor(maxima(character,db).health*(5+(effects.smiteHeal??0))/100)));
             health+=healing;if(healing)events.push(`Radiant light restores ${healing} health.`);
           }
         } else events.push(`${ability.name} misses.`);
@@ -448,8 +496,9 @@ export function createCombat(db,{clock=Date.now,rng=randomSource,expandedEnabled
         for(const level of levelUps)events.push(`Level up! You are now level ${level}.`);
       } else if(status==='active'&&health>0) {
         const enemyHitChance=clamp(0.88-stats.dexterity*0.003,0.70,0.90);
-        if(rng()<enemyHitChance) {
-          const damage=Math.max(1,encounter.enemy_attack+randomWhole(rng,0,3)-Math.floor(stats.vitality*0.12)-(stats.defense??0));
+        if(rng()<Math.max(0,enemyHitChance-((effects.dodge??0)+tacticalMiss)/100)) {
+          const rawDamage=Math.max(1,encounter.enemy_attack+randomWhole(rng,0,3)-Math.floor(stats.vitality*0.12)-(stats.defense??0));
+          const damage=Math.max(1,Math.ceil(rawDamage*(100-(effects.damageReduction??0))/100*(tacticalGuard?0.5:1)));
           health=Math.max(0,health-damage);
           events.push(`${encounter.enemy_name} hits you for ${damage} damage.`);
           if(health===0){status='defeat';events.push('You have been defeated. Recover at the Ashen Camp before fighting again.');}
@@ -460,6 +509,8 @@ export function createCombat(db,{clock=Date.now,rng=randomSource,expandedEnabled
       db.prepare(`UPDATE combat_encounters SET enemy_health=?,status=?,turn=turn+1,last_events=?,
         updated_at=CURRENT_TIMESTAMP,completed_at=CASE WHEN ?='active' THEN NULL ELSE CURRENT_TIMESTAMP END
         WHERE id=?`).run(enemyHealth,status,JSON.stringify(events),status,encounter.id);
+      if(status!=='active')db.prepare('DELETE FROM encounter_ability_cooldowns WHERE encounter_id=?').run(encounter.id);
+      else db.prepare('DELETE FROM encounter_ability_cooldowns WHERE encounter_id=? AND ready_turn<=?').run(encounter.id,encounter.turn+1);
       guard?.stamp(account.id);
       // Bound receipt growth while retaining a one-week retry window.
       db.prepare("DELETE FROM combat_request_receipts WHERE created_at < datetime('now','-7 days')").run();

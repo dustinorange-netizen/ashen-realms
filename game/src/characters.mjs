@@ -1,3 +1,4 @@
+import {skillSnapshot} from './skills.mjs';
 import {maximumMana} from './progression.mjs';
 import { equippedTitleForCharacter } from './journal.mjs';
 import { randomUUID } from 'node:crypto';
@@ -14,12 +15,12 @@ const definitions = [
 ];
 const classes = Object.freeze(Object.fromEntries(definitions.map(([id,name,description,strength,dexterity,intelligence,vitality])=>[id,Object.freeze({id,name,description,strength,dexterity,intelligence,vitality})])));
 const maxCharacters=3;
-export function characterView(row, bonuses={}, title=null) {
+export function characterView(row, bonuses={}, title=null, skillBonuses={}) {
   const c=classes[row.class_id], growth=(row.level-1)*2;
   const baseStrength=c.strength+growth,baseDexterity=c.dexterity+growth,
     baseIntelligence=c.intelligence+growth,baseVitality=c.vitality+growth;
-  const titleBonuses=title?.bonuses??{},weaponPower=(bonuses.weaponPower??0)+(titleBonuses.weaponPower??0),defense=(bonuses.defense??0)+(titleBonuses.defense??0);
-  const strength=baseStrength+(bonuses.strength??0)+(titleBonuses.strength??0),dexterity=baseDexterity+(bonuses.dexterity??0)+(titleBonuses.dexterity??0),
+  const titleBonuses=title?.bonuses??{},weaponPower=(bonuses.weaponPower??0)+(titleBonuses.weaponPower??0)+(skillBonuses.weaponPower??0),defense=(bonuses.defense??0)+(titleBonuses.defense??0)+(skillBonuses.defense??0);
+  const strength=baseStrength+(bonuses.strength??0)+(titleBonuses.strength??0)+(skillBonuses.strength??0),dexterity=baseDexterity+(bonuses.dexterity??0)+(titleBonuses.dexterity??0)+(skillBonuses.dexterity??0),
     intelligence=baseIntelligence+(bonuses.intelligence??0),vitality=baseVitality+(bonuses.vitality??0);
   const baseMaxHealth=50+baseVitality*10,baseMaxMana=maximumMana(c.id,row.level);
   const maxHealth=50+vitality*10,maxMana=maximumMana(c.id,row.level,(bonuses.intelligence??0)+(titleBonuses.intelligence??0));
@@ -30,13 +31,13 @@ export function characterView(row, bonuses={}, title=null) {
     xpForNextLevel:row.level>=100?null:100*row.level,
     baseStats:{strength:baseStrength,dexterity:baseDexterity,intelligence:baseIntelligence,vitality:baseVitality,
       weaponPower:0,defense:0,maxHealth:baseMaxHealth,maxMana:baseMaxMana},
-    equipmentBonuses,titleBonuses,equippedTitleId:title?.id??null,equippedTitle:title?.name??null,displayName:title?`${row.name} · ${title.name}`:row.name,
+    equipmentBonuses,titleBonuses,skillBonuses,equippedTitleId:title?.id??null,equippedTitle:title?.name??null,displayName:title?`${row.name} · ${title.name}`:row.name,
     stats:{strength,dexterity,intelligence,vitality,...(weaponPower>0?{weaponPower}:{}),...(defense>0?{defense}:{}),maxHealth,maxMana,
       health:Math.max(0,Math.min(maxHealth,Number.isInteger(row.health)?row.health:maxHealth)),
       mana:Math.max(0,Math.min(maxMana,Number.isInteger(row.mana)?row.mana:maxMana))}};
 }
 export function savedCharacterView(db,row){
-  return characterView(row,equipmentBonusesForCharacter(db,row.id),equippedTitleForCharacter(db,row));
+  return characterView(row,equipmentBonusesForCharacter(db,row.id),equippedTitleForCharacter(db,row),skillSnapshot(db,row).bonuses);
 }
 export function createCharacters(db,{clock=Date.now}={}) {
   const list=db.prepare('SELECT id,name,class_id,level,xp,gold,health,mana FROM characters WHERE account_id=? ORDER BY created_at,id');
