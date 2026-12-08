@@ -1,0 +1,5 @@
+Stage 09.5e.7 — 0.9.5-skills.7, cumulative from skills.5 (includes E6 and CRLF hotfix).
+User plans to defer installation; no need to apply E6 separately.
+Stop local server and back up current game/data privately. Extract ZIP at repository root with Expand-Archive -Force.
+cd game; node -p "require('./package.json').version"; npm.cmd test (302 expected); npm.cmd start; Ctrl+F5.
+No data, no migrations, no existing art replacement. Never db:init. Windows visual approval pending.

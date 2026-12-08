@@ -23,6 +23,33 @@ const journalMigration=readFileSync(new URL('../migrations/016_journal.sql',impo
 const milestoneMigration=readFileSync(new URL('../migrations/017_milestones.sql',import.meta.url),'utf8');
 const cooldownMigration=readFileSync(new URL('../migrations/019_ability_cooldowns.sql',import.meta.url),'utf8');
 const skillMigration=readFileSync(new URL('../migrations/018_skills.sql',import.meta.url),'utf8');
+const dailyContractsMigration=readFileSync(new URL('../migrations/020_daily_contracts.sql',import.meta.url),'utf8');
+const weeklyContractsMigration=readFileSync(new URL('../migrations/021_weekly_contracts.sql',import.meta.url),'utf8');
+const relicMigration=readFileSync(new URL('../migrations/022_relics.sql',import.meta.url),'utf8');
+const companionMigration=readFileSync(new URL('../migrations/023_companions.sql',import.meta.url),'utf8');
+const companionBondMigration=readFileSync(new URL('../migrations/024_companion_bonds.sql',import.meta.url),'utf8');
+const socketMigration=readFileSync(new URL('../migrations/025_equipment_sockets.sql',import.meta.url),'utf8');
+const glacierMigration=readFileSync(new URL('../migrations/026_shattered_glacier.sql',import.meta.url),'utf8');
+const citadelMigration=readFileSync(new URL('../migrations/027_winter_citadel.sql',import.meta.url),'utf8');
+const ascensionMigration=readFileSync(new URL('../migrations/028_ascension_quest.sql',import.meta.url),'utf8');
+const guardianMigration=readFileSync(new URL('../migrations/029_ascension_guardian.sql',import.meta.url),'utf8');
+const advancementMigration=readFileSync(new URL('../migrations/030_class_advancement.sql',import.meta.url),'utf8');
+const bastionMigration=readFileSync(new URL('../migrations/032_ascendant_bastion.sql',import.meta.url),'utf8');
+const spireMigration=readFileSync(new URL('../migrations/031_frostbound_spire.sql',import.meta.url),'utf8');
+const gemMigration=readFileSync(new URL('../migrations/033_gem_inventory.sql',import.meta.url),'utf8');
+const vaultMigration=readFileSync(new URL('../migrations/034_gemstone_vault.sql',import.meta.url),'utf8');
+const rankedSocketMigration=readFileSync(new URL('../migrations/035_ranked_sockets.sql',import.meta.url),'utf8');
+const dailyVaultMailMigration=readFileSync(new URL('../migrations/036_daily_vault_mail.sql',import.meta.url),'utf8');
+const emberThroneMigration=readFileSync(new URL('../migrations/037_ember_throne.sql',import.meta.url),'utf8');
+const winterSovereignMigration=readFileSync(new URL('../migrations/038_winter_sovereign_reward.sql',import.meta.url),'utf8');
+const weeklyChronicleMigration=readFileSync(new URL('../migrations/039_weekly_chronicle.sql',import.meta.url),'utf8');
+const astralCitadelMigration=readFileSync(new URL('../migrations/040_astral_citadel.sql',import.meta.url),'utf8');
+const demonTrialsMigration=readFileSync(new URL('../migrations/045_demon_trials.sql',import.meta.url),'utf8');
+const abyssalGateMigration=readFileSync(new URL('../migrations/044_abyssal_gate.sql',import.meta.url),'utf8');
+const obsidianDescentMigration=readFileSync(new URL('../migrations/043_obsidian_descent.sql',import.meta.url),'utf8');
+const ashenFissuresMigration=readFileSync(new URL('../migrations/042_ashen_fissures.sql',import.meta.url),'utf8');
+const eternalSummitMigration=readFileSync(new URL('../migrations/041_eternal_summit.sql',import.meta.url),'utf8');
+const equipmentStarMigration=readFileSync(new URL('../migrations/046_equipment_star_ascension.sql',import.meta.url),'utf8');
 export function openDatabase(path = defaultDbPath) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
@@ -104,7 +131,115 @@ export function openDatabase(path = defaultDbPath) {
       db.exec(cooldownMigration);
       versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
     }
-    if (versions.length !== 19 || !versions.every((row,i)=>row.version===i+1)) throw new Error('Unsupported database schema');
+    if (versions.length === 19 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(dailyContractsMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 20 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(weeklyContractsMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 21 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(relicMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 22 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(companionMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 23 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(companionBondMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 24 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(socketMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 25 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(glacierMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 26 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(citadelMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 27 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(ascensionMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 28 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(guardianMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 29 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(advancementMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 30 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(spireMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 31 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(bastionMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 32 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(gemMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 33 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(vaultMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 34 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(rankedSocketMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 35 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(dailyVaultMailMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 36 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(emberThroneMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 37 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(winterSovereignMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 38 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(weeklyChronicleMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 39 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(astralCitadelMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 40 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(eternalSummitMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 41 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(ashenFissuresMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 42 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(obsidianDescentMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 43 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(abyssalGateMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 44 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(demonTrialsMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length === 45 && versions.every((row,i)=>row.version===i+1)) {
+      db.exec(equipmentStarMigration);
+      versions=db.prepare('SELECT version FROM schema_migrations ORDER BY version').all();
+    }
+    if (versions.length !== 46 || !versions.every((row,i)=>row.version===i+1)) throw new Error('Unsupported database schema');
     db.exec('COMMIT');
     return db;
   } catch (error) {

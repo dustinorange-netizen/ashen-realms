@@ -1,0 +1,29 @@
+{
+  "baseline": "Ashen_Realms_STAGE09_8A_CUMULATIVE_DEMON_TRIALS_PATCH.zip",
+  "preserved_art": 238,
+  "preserved_migrations": 24,
+  "new_art": {
+    "public/art/card-demon_ashmaw-collector.webp": "f5462e9d7a9466d6fedbf230c9c02dfc2733613860642af5c167b1dca342d02f",
+    "public/art/card-demon_bloodweaver-collector.webp": "e875f613d77c27a78d4d1b69b29d42bd28cb04e42cd9ea71743c88d071c28afa",
+    "public/art/card-demon_iron_tyrant-collector.webp": "97003dc7b087542bbe2a91340ee8c579253c5eb569b8aefc00ca4c75184ec10a",
+    "public/art/card-demon_soulreaver-collector.webp": "c4a6985b171b2c226b7cd6daf24bebd7b8c6e6e4936381b0cf44b154b913da8f",
+    "public/art/card-demon_trial_sovereign-collector.webp": "14bf0df6a2bebe5832f7fb415527c8853bd297ce24eb9dbf7e99ead94dd9a90e",
+    "public/art/material-demon_shard.webp": "972ea2d27854896c172dc172ae2f2615c8585b88aec37fd5dbdfec8d6e67fb40",
+    "public/art/mob-demon_ashmaw-premium.webp": "4005b8c72e0d7d20b548132356bf009734d32285b9facaaab54a431dfa91eca8",
+    "public/art/mob-demon_bloodweaver-premium.webp": "dab6d3b78e912d1abf2499a240a04cfd83fe7996c8207bbdf9f8a4cd652431d8",
+    "public/art/mob-demon_iron_tyrant-premium.webp": "b7531683d13448487a05d23de3deba75aae4206469bf3898d7b8cac2dc2966b8",
+    "public/art/mob-demon_soulreaver-premium.webp": "0d14cd67cf0af0ff1e42110f0981c948e6523f4d0912bdffb784546de9f73beb",
+    "public/art/mob-demon_trial_sovereign-premium.webp": "6ad326e8d94be065e815009fdc608493bb17b5919b1b00a83fea64fea3293b61"
+  },
+  "modified_before_log_updates": [
+    "package.json",
+    "public/app.js",
+    "public/index.html",
+    "public/style.css",
+    "src/frontier.mjs",
+    "src/server.mjs",
+    "test/stage097k_descent_battlefield.test.mjs",
+    "test/stage097l_gate_fixture.test.mjs",
+    "test/stage098a_demon_trials.test.mjs"
+  ]
+}

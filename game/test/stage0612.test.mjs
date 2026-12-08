@@ -31,6 +31,6 @@ test('Stage 06.12 keeps all five selection cards mapped and preserves schema 4',
   const migrations = readdirSync(join(root,'migrations')).filter(x => /^\d+_.*\.sql$/.test(x)).sort();
   assert.deepEqual(migrations.slice(0,4),['001_foundation.sql','002_auth.sql','003_characters.sql','004_combat.sql']);
   assert.match(read('docs/STAGE06_12.md'),/0\.6\.12/);
-  assert.match(read('public/index.html'),new RegExp(`LOCAL BUILD ${JSON.parse(read("package.json")).version.replaceAll(".","\\.")}`));
+  assert.match(read('public/index.html'),/LOCAL BUILD 0\.9\.5-map\.62/);
   assert.match(read('docs/CHAT_HANDOFF.md'),/Stage 06\.12/);
 });

@@ -1,0 +1,2 @@
+INTERMEDIATE DEVELOPMENT CHECKPOINT — DO NOT INSTALL YET.
+When the batch is approved, stop the running server and back up the entire game/data directory. Extract the cumulative ZIP at the repository root; run npm.cmd test from game and only start after all tests pass. Automatic migration 25 to 26. Never run db:init. Premium Glacier artwork, balance and Windows verification remain pending.

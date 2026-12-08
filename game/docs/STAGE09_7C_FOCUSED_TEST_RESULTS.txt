@@ -1,0 +1,56 @@
+TAP version 13
+# Subtest: Guardian battle renderer resolves premium WebP and keeps original fallback; quest portrait matches new actor
+ok 1 - Guardian battle renderer resolves premium WebP and keeps original fallback; quest portrait matches new actor
+  ---
+  duration_ms: 4.16441
+  type: 'test'
+  ...
+# (node:9788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Schema 31 to 32 preserves active floor 30, previous wins, potion/cooldown records, and gear; restart is idempotent
+ok 2 - Schema 31 to 32 preserves active floor 30, previous wins, potion/cooldown records, and gear; restart is idempotent
+  ---
+  duration_ms: 1213.942512
+  type: 'test'
+  ...
+# Subtest: Bastion is victory-only, preserves first-clear reward entitlement and rejects mismatched provenance
+ok 3 - Bastion is victory-only, preserves first-clear reward entitlement and rejects mismatched provenance
+  ---
+  duration_ms: 127.599337
+  type: 'test'
+  ...
+# Subtest: New weapon improves on all existing weapon rewards at equal enhancement and five premium sprites retain placeholder fallback
+ok 4 - New weapon improves on all existing weapon rewards at equal enhancement and five premium sprites retain placeholder fallback
+  ---
+  duration_ms: 9.351516
+  type: 'test'
+  ...
+# (node:9789) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Schema 40 to 41 preserves all existing save rows, active floor 45, cooldowns and daily records on repeated opens
+ok 5 - Schema 40 to 41 preserves all existing save rows, active floor 45, cooldowns and daily records on repeated opens
+  ---
+  duration_ms: 1616.369028
+  type: 'test'
+  ...
+# Subtest: Eternal Summit progression preserves existing floor rewards, unlocks on victories without promotion and prohibits duplicate milestone rewards
+ok 6 - Eternal Summit progression preserves existing floor rewards, unlocks on victories without promotion and prohibits duplicate milestone rewards
+  ---
+  duration_ms: 109.577781
+  type: 'test'
+  ...
+# Subtest: Eternal Summit boots and weapon dominate earlier obtainable items at equal enhancement; fallback art resolves
+ok 7 - Eternal Summit boots and weapon dominate earlier obtainable items at equal enhancement; fallback art resolves
+  ---
+  duration_ms: 11.917225
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1879.061971

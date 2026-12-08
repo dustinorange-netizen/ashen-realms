@@ -1,0 +1,439 @@
+[
+  {
+    "tier": "normal",
+    "level": 12,
+    "cls": "assassin",
+    "wins": 3,
+    "remaining": [
+      304,
+      323,
+      279
+    ],
+    "losses": []
+  },
+  {
+    "tier": "normal",
+    "level": 12,
+    "cls": "warrior",
+    "wins": 3,
+    "remaining": [
+      322,
+      332,
+      286
+    ],
+    "losses": []
+  },
+  {
+    "tier": "normal",
+    "level": 12,
+    "cls": "mage",
+    "wins": 3,
+    "remaining": [
+      260,
+      288,
+      335
+    ],
+    "losses": []
+  },
+  {
+    "tier": "normal",
+    "level": 12,
+    "cls": "ranger",
+    "wins": 3,
+    "remaining": [
+      297,
+      312,
+      289
+    ],
+    "losses": []
+  },
+  {
+    "tier": "normal",
+    "level": 12,
+    "cls": "necromancer",
+    "wins": 3,
+    "remaining": [
+      353,
+      370,
+      300
+    ],
+    "losses": []
+  },
+  {
+    "tier": "normal",
+    "level": 12,
+    "cls": "paladin",
+    "wins": 3,
+    "remaining": [
+      361,
+      395,
+      328
+    ],
+    "losses": []
+  },
+  {
+    "tier": "normal",
+    "level": 15,
+    "cls": "assassin",
+    "wins": 3,
+    "remaining": [
+      382,
+      383,
+      363
+    ],
+    "losses": []
+  },
+  {
+    "tier": "normal",
+    "level": 15,
+    "cls": "warrior",
+    "wins": 3,
+    "remaining": [
+      407,
+      416,
+      397
+    ],
+    "losses": []
+  },
+  {
+    "tier": "normal",
+    "level": 15,
+    "cls": "mage",
+    "wins": 3,
+    "remaining": [
+      369,
+      373,
+      353
+    ],
+    "losses": []
+  },
+  {
+    "tier": "normal",
+    "level": 15,
+    "cls": "ranger",
+    "wins": 3,
+    "remaining": [
+      373,
+      393,
+      373
+    ],
+    "losses": []
+  },
+  {
+    "tier": "normal",
+    "level": 15,
+    "cls": "necromancer",
+    "wins": 3,
+    "remaining": [
+      348,
+      437,
+      417
+    ],
+    "losses": []
+  },
+  {
+    "tier": "normal",
+    "level": 15,
+    "cls": "paladin",
+    "wins": 3,
+    "remaining": [
+      380,
+      464,
+      445
+    ],
+    "losses": []
+  },
+  {
+    "tier": "hard",
+    "level": 28,
+    "cls": "assassin",
+    "wins": 3,
+    "remaining": [
+      239,
+      580,
+      519
+    ],
+    "losses": []
+  },
+  {
+    "tier": "hard",
+    "level": 28,
+    "cls": "warrior",
+    "wins": 3,
+    "remaining": [
+      219,
+      481,
+      432
+    ],
+    "losses": []
+  },
+  {
+    "tier": "hard",
+    "level": 28,
+    "cls": "mage",
+    "wins": 3,
+    "remaining": [
+      294,
+      634,
+      573
+    ],
+    "losses": []
+  },
+  {
+    "tier": "hard",
+    "level": 28,
+    "cls": "ranger",
+    "wins": 3,
+    "remaining": [
+      255,
+      659,
+      535
+    ],
+    "losses": []
+  },
+  {
+    "tier": "hard",
+    "level": 28,
+    "cls": "necromancer",
+    "wins": 3,
+    "remaining": [
+      507,
+      582,
+      659
+    ],
+    "losses": []
+  },
+  {
+    "tier": "hard",
+    "level": 28,
+    "cls": "paladin",
+    "wins": 3,
+    "remaining": [
+      501,
+      681,
+      612
+    ],
+    "losses": []
+  },
+  {
+    "tier": "hard",
+    "level": 32,
+    "cls": "assassin",
+    "wins": 3,
+    "remaining": [
+      588,
+      758,
+      561
+    ],
+    "losses": []
+  },
+  {
+    "tier": "hard",
+    "level": 32,
+    "cls": "warrior",
+    "wins": 3,
+    "remaining": [
+      330,
+      796,
+      668
+    ],
+    "losses": []
+  },
+  {
+    "tier": "hard",
+    "level": 32,
+    "cls": "mage",
+    "wins": 3,
+    "remaining": [
+      574,
+      746,
+      616
+    ],
+    "losses": []
+  },
+  {
+    "tier": "hard",
+    "level": 32,
+    "cls": "ranger",
+    "wins": 3,
+    "remaining": [
+      537,
+      771,
+      641
+    ],
+    "losses": []
+  },
+  {
+    "tier": "hard",
+    "level": 32,
+    "cls": "necromancer",
+    "wins": 3,
+    "remaining": [
+      774,
+      727,
+      670
+    ],
+    "losses": []
+  },
+  {
+    "tier": "hard",
+    "level": 32,
+    "cls": "paladin",
+    "wins": 3,
+    "remaining": [
+      653,
+      746,
+      746
+    ],
+    "losses": []
+  },
+  {
+    "tier": "elite",
+    "level": 42,
+    "cls": "assassin",
+    "wins": 1,
+    "remaining": [
+      310
+    ],
+    "losses": [
+      73,
+      492
+    ]
+  },
+  {
+    "tier": "elite",
+    "level": 42,
+    "cls": "warrior",
+    "wins": 0,
+    "remaining": [],
+    "losses": [
+      460,
+      258,
+      708
+    ]
+  },
+  {
+    "tier": "elite",
+    "level": 42,
+    "cls": "mage",
+    "wins": 3,
+    "remaining": [
+      116,
+      583,
+      11
+    ],
+    "losses": []
+  },
+  {
+    "tier": "elite",
+    "level": 42,
+    "cls": "ranger",
+    "wins": 1,
+    "remaining": [
+      42
+    ],
+    "losses": [
+      371,
+      535
+    ]
+  },
+  {
+    "tier": "elite",
+    "level": 42,
+    "cls": "necromancer",
+    "wins": 2,
+    "remaining": [
+      920,
+      611
+    ],
+    "losses": [
+      216
+    ]
+  },
+  {
+    "tier": "elite",
+    "level": 42,
+    "cls": "paladin",
+    "wins": 2,
+    "remaining": [
+      1007,
+      774
+    ],
+    "losses": [
+      186
+    ]
+  },
+  {
+    "tier": "elite",
+    "level": 48,
+    "cls": "assassin",
+    "wins": 3,
+    "remaining": [
+      436,
+      809,
+      126
+    ],
+    "losses": []
+  },
+  {
+    "tier": "elite",
+    "level": 48,
+    "cls": "warrior",
+    "wins": 1,
+    "remaining": [
+      201
+    ],
+    "losses": [
+      525,
+      205
+    ]
+  },
+  {
+    "tier": "elite",
+    "level": 48,
+    "cls": "mage",
+    "wins": 3,
+    "remaining": [
+      448,
+      791,
+      348
+    ],
+    "losses": []
+  },
+  {
+    "tier": "elite",
+    "level": 48,
+    "cls": "ranger",
+    "wins": 3,
+    "remaining": [
+      340,
+      576,
+      12
+    ],
+    "losses": []
+  },
+  {
+    "tier": "elite",
+    "level": 48,
+    "cls": "necromancer",
+    "wins": 3,
+    "remaining": [
+      306,
+      1254,
+      853
+    ],
+    "losses": []
+  },
+  {
+    "tier": "elite",
+    "level": 48,
+    "cls": "paladin",
+    "wins": 3,
+    "remaining": [
+      427,
+      1171,
+      1058
+    ],
+    "losses": []
+  }
+]

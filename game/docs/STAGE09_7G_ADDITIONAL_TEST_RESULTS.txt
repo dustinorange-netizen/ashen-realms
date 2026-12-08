@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: Frostveil premium battle and card art resolve to five distinct transparent WebPs, with legacy fallback and no temporary labels
+ok 1 - Frostveil premium battle and card art resolve to five distinct transparent WebPs, with legacy fallback and no temporary labels
+  ---
+  duration_ms: 14.291489
+  type: 'test'
+  ...
+# Subtest: Frontier snapshot advertises premium art, preserves sequential gates and reward identity
+ok 2 - Frontier snapshot advertises premium art, preserves sequential gates and reward identity
+  ---
+  duration_ms: 2.555118
+  type: 'test'
+  ...
+# Subtest: All 35 canonical Tower floors resolve to their unique premium card and battle art, with legacy fallbacks
+ok 3 - All 35 canonical Tower floors resolve to their unique premium card and battle art, with legacy fallbacks
+  ---
+  duration_ms: 14.80886
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves exact premium battle and collector artwork bytes and correct content types
+ok 4 - Live HTTP serves exact premium battle and collector artwork bytes and correct content types
+  ---
+  duration_ms: 2265.277639
+  type: 'test'
+  ...
+# Subtest: Glacier battle art resolves to five unique premium sprites with legacy fallbacks
+ok 5 - Glacier battle art resolves to five unique premium sprites with legacy fallbacks
+  ---
+  duration_ms: 6.071367
+  type: 'test'
+  ...
+# Subtest: Citadel battle art resolves to five unique premium sprites with legacy fallbacks
+ok 6 - Citadel battle art resolves to five unique premium sprites with legacy fallbacks
+  ---
+  duration_ms: 4.61091
+  type: 'test'
+  ...
+# Subtest: All 25 Tower portrait cards keep canonical names, levels, floor roles, reward states and request identities across ten-floor pages
+ok 7 - All 25 Tower portrait cards keep canonical names, levels, floor roles, reward states and request identities across ten-floor pages
+  ---
+  duration_ms: 6.629638
+  type: 'test'
+  ...
+# Subtest: Campaign, Frostveil, intro and hunt cards use canonical names and correct encounter actions; placeholder and gates remain explicit
+ok 8 - Campaign, Frostveil, intro and hunt cards use canonical names and correct encounter actions; placeholder and gates remain explicit
+  ---
+  duration_ms: 4.63883
+  type: 'test'
+  ...
+# Subtest: Card presentation keeps locked text legible, supports keyboard focus, reduced motion and separates scene artwork from battle assets
+ok 9 - Card presentation keeps locked text legible, supports keyboard focus, reduced motion and separates scene artwork from battle assets
+  ---
+  duration_ms: 0.718876
+  type: 'test'
+  ...
+# Subtest: Collector card art is restricted to all twenty-five canonical Tower identities and switches only after a successful image load
+ok 10 - Collector card art is restricted to all twenty-five canonical Tower identities and switches only after a successful image load
+  ---
+  duration_ms: 4.780436
+  type: 'test'
+  ...
+# Subtest: Intro collector art maps all five canonical route identities with original fallback and unchanged lock/action behavior
+ok 11 - Intro collector art maps all five canonical route identities with original fallback and unchanged lock/action behavior
+  ---
+  duration_ms: 0.721717
+  type: 'test'
+  ...
+# Subtest: Blackened Treeline collector images map canonical encounters only; fallback, rewards, locks, guardian role and actions stay intact
+ok 12 - Blackened Treeline collector images map canonical encounters only; fallback, rewards, locks, guardian role and actions stay intact
+  ---
+  duration_ms: 0.612755
+  type: 'test'
+  ...
+# Subtest: Drowned Hollow collector images map canonical encounters only; fallback, rewards, locks, guardian role and actions stay intact
+ok 13 - Drowned Hollow collector images map canonical encounters only; fallback, rewards, locks, guardian role and actions stay intact
+  ---
+  duration_ms: 0.892569
+  type: 'test'
+  ...
+# Subtest: Fallen Ruins collector images map canonical encounters only; fallback, rewards, locks, guardian role and actions stay intact
+ok 14 - Fallen Ruins collector images map canonical encounters only; fallback, rewards, locks, guardian role and actions stay intact
+  ---
+  duration_ms: 0.585024
+  type: 'test'
+  ...
+# Subtest: Disabled controls use a normal arrow, not a loading cursor; enabled buttons retain pointer
+ok 15 - Disabled controls use a normal arrow, not a loading cursor; enabled buttons retain pointer
+  ---
+  duration_ms: 0.947939
+  type: 'test'
+  ...
+# Subtest: Briars collector images map all five canonical encounters with rewards, locks, guardian role, action identity and load fallback
+ok 16 - Briars collector images map all five canonical encounters with rewards, locks, guardian role, action identity and load fallback
+  ---
+  duration_ms: 0.823967
+  type: 'test'
+  ...
+# Subtest: Forgotten Barrow collector images map all five canonical encounters with rewards, locks, guardian role, action identity and load fallback
+ok 17 - Forgotten Barrow collector images map all five canonical encounters with rewards, locks, guardian role, action identity and load fallback
+  ---
+  duration_ms: 0.453424
+  type: 'test'
+  ...
+# Subtest: Repeatable bounties reuse the correct regional collector artwork for all five hunts and preserve live bounty identities and locks
+ok 18 - Repeatable bounties reuse the correct regional collector artwork for all five hunts and preserve live bounty identities and locks
+  ---
+  duration_ms: 1.048054
+  type: 'test'
+  ...
+# Subtest: Bonebound Archer bounty remains selectable when its region unlocks
+ok 19 - Bonebound Archer bounty remains selectable when its region unlocks
+  ---
+  duration_ms: 0.493951
+  type: 'test'
+  ...
+# Subtest: Frostveil Pass environment is premium on entry and encounter board with fallback; entry gates stay intact
+ok 20 - Frostveil Pass environment is premium on entry and encounter board with fallback; entry gates stay intact
+  ---
+  duration_ms: 1.249413
+  type: 'test'
+  ...
+# Subtest: Frostveil collector cards keep canonical names, sequential gates, rewards, actions and separate battle fallback
+ok 21 - Frostveil collector cards keep canonical names, sequential gates, rewards, actions and separate battle fallback
+  ---
+  duration_ms: 0.846445
+  type: 'test'
+  ...
+# Subtest: Glacier collector cards keep canonical names, sequential gates, rewards, actions and separate battle fallback
+ok 22 - Glacier collector cards keep canonical names, sequential gates, rewards, actions and separate battle fallback
+  ---
+  duration_ms: 1.281098
+  type: 'test'
+  ...
+# Subtest: Glacier and Citadel use dedicated environments in map and area board
+ok 23 - Glacier and Citadel use dedicated environments in map and area board
+  ---
+  duration_ms: 2.677699
+  type: 'test'
+  ...
+# Subtest: Citadel collector cards keep canonical names, sequential gates, rewards, actions and separate battle fallback
+ok 24 - Citadel collector cards keep canonical names, sequential gates, rewards, actions and separate battle fallback
+  ---
+  duration_ms: 0.971059
+  type: 'test'
+  ...
+# Subtest: Winter Citadel active battlefield and portrait use dedicated artwork with placeholder fallback
+ok 25 - Winter Citadel active battlefield and portrait use dedicated artwork with placeholder fallback
+  ---
+  duration_ms: 0.67375
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2444.798825

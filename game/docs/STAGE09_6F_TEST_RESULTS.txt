@@ -1,0 +1,5 @@
+Node 22.16.0
+Reconstructed suite: 348 passed, 0 failed.
+New focused tests: 2/2.
+428 prior artwork files preserved.
+Windows verification and three missing historical tests pending.

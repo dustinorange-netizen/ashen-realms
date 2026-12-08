@@ -42,8 +42,10 @@ test('Live deletion is scoped to owned hero, clears dependencies, rejects stale 
  assert.equal((await call('/api/equipment/buy',{characterId:h.id,itemId:'camp_scout_helm',requestId:randomUUID()},owner)).status,200);
  const inventory=(await call('/api/equipment?characterId='+h.id,undefined,owner)).data.equipment.inventory;assert.equal((await call('/api/equipment/sell',{characterId:h.id,itemInstanceId:inventory.find(i=>i.slot==='helmet').instanceId,requestId:randomUUID()},owner)).status,200);
  assert.equal((await call('/api/combat/potion-buy',{characterId:h.id,potionId:'health',quantity:5,requestId:randomUUID()},owner)).status,200);
- await delay(850);const start={characterId:h.id,enemyId:'ash_wolf',requestId:randomUUID()};starts.set(h.id,start);const fight=await call('/api/combat/start',start,owner);assert.equal(fight.status,201);
- await delay(850);assert.equal((await call('/api/combat/action',{characterId:h.id,encounterId:fight.data.encounter.id,expectedTurn:0,action:'potion',potionId:'health',requestId:randomUUID()},owner)).status,200);
+ await delay(850);
+ const start={characterId:h.id,enemyId:'ash_wolf',requestId:randomUUID()};starts.set(h.id,start);const fight=await call('/api/combat/start',start,owner);assert.equal(fight.status,201);
+ await delay(850);
+ assert.equal((await call('/api/combat/action',{characterId:h.id,encounterId:fight.data.encounter.id,expectedTurn:0,action:'potion',potionId:'health',requestId:randomUUID()},owner)).status,200);
  }
  const other=await login('delete_other');const body={characterId:a.id,confirmName:a.name,confirmDelete:true};
  assert.equal((await call('/api/characters/delete',body,'')).status,401);

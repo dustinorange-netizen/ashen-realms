@@ -1,0 +1,2 @@
+INTERMEDIATE DEVELOPMENT CHECKPOINT — NO INSTALL NOW.
+When a later cumulative batch is approved: stop the server, back up game/data, overlay at repository root, run npm.cmd test and start only after all tests pass. Never db:init. Schema 25; no new migration.

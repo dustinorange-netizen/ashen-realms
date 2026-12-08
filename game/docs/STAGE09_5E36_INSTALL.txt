@@ -1,0 +1,17 @@
+ASHEN REALMS — 0.9.5-skills.36
+Equipment sockets. Save the ZIP to Downloads and stop the local server with Ctrl+C before installing.
+
+& {
+    $ErrorActionPreference = 'Stop'
+    cd "$env:USERPROFILE\Development\ashen-realms"
+    if (Test-Path 'game\data') {
+        $backup = Join-Path (Split-Path $PWD.Path) ("ashen-realms-save-" + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+        Copy-Item 'game\data' -Destination $backup -Recurse
+    }
+    Expand-Archive "$env:USERPROFILE\Downloads\Ashen_Realms_STAGE09_5E36_CUMULATIVE_GAMEPLAY_PATCH.zip" -DestinationPath $PWD.Path -Force
+    cd game
+    npm.cmd test
+    if ($LASTEXITCODE -eq 0) { npm.cmd start }
+}
+
+Expect 336 passing tests and v0.9.5-skills.36. Startup upgrades the save to schema 25. Hard-refresh Chrome with Ctrl+F5 and check Journal → Relics and Companions. Win a battle with a companion to see its bond progress.

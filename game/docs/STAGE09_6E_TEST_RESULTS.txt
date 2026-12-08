@@ -1,0 +1,5 @@
+Node 22.16.0
+Final reconstructed npm test: 344 passed / 0 failed.
+Initial focused collector and HTTP suite: 21/21.
+415 original artwork files byte-identical.
+Windows visual review and three missing historical tests pending.

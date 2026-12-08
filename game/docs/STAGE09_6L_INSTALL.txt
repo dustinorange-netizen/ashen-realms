@@ -1,0 +1,1 @@
+INTERMEDIATE CHECKPOINT — no separate install requested. When ready, stop server, back up full game/data, overlay at repo root, npm.cmd test, start only after green. Schema 31 migrates on startup. Never db:init. Cumulative over Stage 09.6H HF2; original source still required.

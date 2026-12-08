@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: Every canonical pendant has distinct identity-based transparent artwork and preserves slot fallback
+ok 1 - Every canonical pendant has distinct identity-based transparent artwork and preserves slot fallback
+  ---
+  duration_ms: 2.442658
+  type: 'test'
+  ...
+# Subtest: Pendant Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+ok 2 - Pendant Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+  ---
+  duration_ms: 0.559164
+  type: 'test'
+  ...
+# Subtest: Citadel first-clear rewards have distinct identity-based artwork in all equipment views
+ok 3 - Citadel first-clear rewards have distinct identity-based artwork in all equipment views
+  ---
+  duration_ms: 1.884916
+  type: 'test'
+  ...
+# Subtest: Fissures cards and environment are distinct canonical assets with dedicated premium battle sprites
+ok 4 - Fissures cards and environment are distinct canonical assets with dedicated premium battle sprites
+  ---
+  duration_ms: 5.157897
+  type: 'test'
+  ...
+# Subtest: Both Legendary Fissures item illustrations retain stable IDs and slot fallbacks
+ok 5 - Both Legendary Fissures item illustrations retain stable IDs and slot fallbacks
+  ---
+  duration_ms: 2.468095
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all thirteen Ashen Fissures assets with correct MIME and exact bytes
+ok 6 - Live HTTP serves all thirteen Ashen Fissures assets with correct MIME and exact bytes
+  ---
+  duration_ms: 540.80621
+  type: 'test'
+  ...
+# (node:5253) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Descent unlocks after Fissures, sequential victories and two first-clear rewards without advancement
+ok 7 - Descent unlocks after Fissures, sequential victories and two first-clear rewards without advancement
+  ---
+  duration_ms: 118.996012
+  type: 'test'
+  ...
+# Subtest: Schema 42 to 43 preserves an active Fissures encounter and all existing tables, with idempotent reopen
+ok 8 - Schema 42 to 43 preserves an active Fissures encounter and all existing tables, with idempotent reopen
+  ---
+  duration_ms: 680.261019
+  type: 'test'
+  ...
+# Subtest: Descent necklace upgrades prior necklace rewards, boots offer deliberate defensive sidegrade at every enhancement rank
+ok 9 - Descent necklace upgrades prior necklace rewards, boots offer deliberate defensive sidegrade at every enhancement rank
+  ---
+  duration_ms: 6.767514
+  type: 'test'
+  ...
+# Subtest: Descent cards and environment are distinct canonical assets with temporary battle sprites
+ok 10 - Descent cards and environment are distinct canonical assets with temporary battle sprites
+  ---
+  duration_ms: 4.193336
+  type: 'test'
+  ...
+# Subtest: Both Legendary Descent item illustrations retain stable IDs and slot fallbacks
+ok 11 - Both Legendary Descent item illustrations retain stable IDs and slot fallbacks
+  ---
+  duration_ms: 1.74481
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all eight Obsidian Descent assets with correct MIME and exact bytes
+ok 12 - Live HTTP serves all eight Obsidian Descent assets with correct MIME and exact bytes
+  ---
+  duration_ms: 533.303297
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 877.965459

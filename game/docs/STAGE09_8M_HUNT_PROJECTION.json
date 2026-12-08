@@ -1,0 +1,105 @@
+{
+  "assumptions": "Starting at 117349 cumulative XP (level 48), all normal hunts won, excludes all other rewards and expenses.",
+  "previous": {
+    "wins": 188,
+    "grossGold": 89016,
+    "totalXp": 446637,
+    "level": 95
+  },
+  "updated": {
+    "wins": 73,
+    "grossGold": 107002,
+    "totalXp": 447726,
+    "level": 95
+  },
+  "sample": [
+    {
+      "level": 20,
+      "enemyLevel": 15,
+      "oldXp": 420,
+      "newXp": 420,
+      "oldGold": 115,
+      "newGold": 115,
+      "hpPotion": 205,
+      "mpPotion": 155,
+      "netAfterBoth": -245
+    },
+    {
+      "level": 30,
+      "enemyLevel": 25,
+      "oldXp": 680,
+      "newXp": 955,
+      "oldGold": 185,
+      "newGold": 311,
+      "hpPotion": 285,
+      "mpPotion": 215,
+      "netAfterBoth": -189
+    },
+    {
+      "level": 40,
+      "enemyLevel": 35,
+      "oldXp": 940,
+      "newXp": 1710,
+      "oldGold": 255,
+      "newGold": 573,
+      "hpPotion": 365,
+      "mpPotion": 275,
+      "netAfterBoth": -67
+    },
+    {
+      "level": 55,
+      "enemyLevel": 50,
+      "oldXp": 1330,
+      "newXp": 3255,
+      "oldGold": 360,
+      "newGold": 1086,
+      "hpPotion": 485,
+      "mpPotion": 365,
+      "netAfterBoth": 236
+    },
+    {
+      "level": 60,
+      "enemyLevel": 55,
+      "oldXp": 1460,
+      "newXp": 3880,
+      "oldGold": 395,
+      "newGold": 1290,
+      "hpPotion": 525,
+      "mpPotion": 395,
+      "netAfterBoth": 370
+    },
+    {
+      "level": 75,
+      "enemyLevel": 70,
+      "oldXp": 1850,
+      "newXp": 4930,
+      "oldGold": 500,
+      "newGold": 1590,
+      "hpPotion": 645,
+      "mpPotion": 485,
+      "netAfterBoth": 460
+    },
+    {
+      "level": 95,
+      "enemyLevel": 90,
+      "oldXp": 2370,
+      "newXp": 6330,
+      "oldGold": 640,
+      "newGold": 1990,
+      "hpPotion": 805,
+      "mpPotion": 605,
+      "netAfterBoth": 580
+    },
+    {
+      "level": 100,
+      "enemyLevel": 95,
+      "oldXp": 2500,
+      "newXp": 6680,
+      "oldGold": 675,
+      "newGold": 2090,
+      "hpPotion": 845,
+      "mpPotion": 635,
+      "netAfterBoth": 610
+    }
+  ]
+}

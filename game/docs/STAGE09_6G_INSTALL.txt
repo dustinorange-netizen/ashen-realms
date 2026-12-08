@@ -1,0 +1,1 @@
+INTERMEDIATE CHECKPOINT — NO INSTALL REQUESTED. When approved, stop server, back up entire game/data, overlay cumulative ZIP at repo root, npm.cmd test, start only after pass. Never db:init. Expected v0.9.5-map.10, schema 29.

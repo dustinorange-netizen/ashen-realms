@@ -25,7 +25,8 @@ export async function handle(request, { health, assets, origin, auth, characters
       return new Response(asset.body, {headers:{...headers, 'Content-Type':asset.type}});
     }
     return json({error:'not_found'}, 404);
-  } catch {
+  } catch (error) {
+    console.error('LOCAL_API_ERROR',request.method,new URL(request.url).pathname,error?.code??error?.name??'Error');
     return json({error:'service_unavailable'}, 503);
   }
 }

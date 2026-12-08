@@ -1,0 +1,6 @@
+Node 22.16.0
+Full reconstructed npm test: 340 passed / 0 failed.
+Focused collector + HTTP art suite: 19 passed / 0 failed.
+Client/server syntax check passed.
+Prior art byte preservation verified.
+Windows and missing three original historical tests pending.

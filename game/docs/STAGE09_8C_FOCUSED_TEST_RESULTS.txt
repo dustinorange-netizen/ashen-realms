@@ -1,0 +1,278 @@
+TAP version 13
+# Subtest: Fissures sprites route to five distinct alpha WebPs with original SVG fallbacks
+ok 1 - Fissures sprites route to five distinct alpha WebPs with original SVG fallbacks
+  ---
+  duration_ms: 6.431972
+  type: 'test'
+  ...
+# Subtest: Obsidian Stalker: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 2 - Obsidian Stalker: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 1.304836
+  type: 'test'
+  ...
+# Subtest: Riftbound Executioner: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 3 - Riftbound Executioner: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.353823
+  type: 'test'
+  ...
+# Subtest: Voidglass Matriarch: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 4 - Voidglass Matriarch: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.42685
+  type: 'test'
+  ...
+# Subtest: Hollowflame Oracle: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 5 - Hollowflame Oracle: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.592915
+  type: 'test'
+  ...
+# Subtest: The Obsidian Archon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 6 - The Obsidian Archon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.567798
+  type: 'test'
+  ...
+# Subtest: All five sprites and matching collector cards are distinct
+ok 7 - All five sprites and matching collector cards are distinct
+  ---
+  duration_ms: 3.122488
+  type: 'test'
+  ...
+# Subtest: Descent dedicated landscape is opaque, high-resolution and approximately 16:9
+ok 8 - Descent dedicated landscape is opaque, high-resolution and approximately 16:9
+  ---
+  duration_ms: 2.754034
+  type: 'test'
+  ...
+# Subtest: Descent art is shared by battle, board and map destination, with original fallback
+ok 9 - Descent art is shared by battle, board and map destination, with original fallback
+  ---
+  duration_ms: 2.795716
+  type: 'test'
+  ...
+# Subtest: Release footer and both client cache keys agree with package version
+ok 10 - Release footer and both client cache keys agree with package version
+  ---
+  duration_ms: 0.476444
+  type: 'test'
+  ...
+# (node:5031) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Gate adds exactly five increasingly difficult encounters after Descent; trial follows Gate
+ok 11 - Gate adds exactly five increasingly difficult encounters after Descent; trial follows Gate
+  ---
+  duration_ms: 1.485412
+  type: 'test'
+  ...
+# Subtest: Exact v44 SQL preserves active encounter, potion and cooldown rows from exact v43 combat DDL
+ok 12 - Exact v44 SQL preserves active encounter, potion and cooldown rows from exact v43 combat DDL
+  ---
+  duration_ms: 13.346696
+  type: 'test'
+  ...
+# Subtest: Gate unlocks sequentially on victory, no class-change or level gate; rewards cannot repeat
+ok 13 - Gate unlocks sequentially on victory, no class-change or level gate; rewards cannot repeat
+  ---
+  duration_ms: 26.583439
+  type: 'test'
+  ...
+# Subtest: New ring and helmet dominate existing same-slot frontier, tower and camp rewards at equal rank
+ok 14 - New ring and helmet dominate existing same-slot frontier, tower and camp rewards at equal rank
+  ---
+  duration_ms: 0.630991
+  type: 'test'
+  ...
+# Subtest: Original fallback art registered and version consistent
+ok 15 - Original fallback art registered and version consistent
+  ---
+  duration_ms: 1.776702
+  type: 'test'
+  ...
+# Subtest: Abyssal Gatehound: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 16 - Abyssal Gatehound: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.933748
+  type: 'test'
+  ...
+# Subtest: Riftseal Knight: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 17 - Riftseal Knight: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.376055
+  type: 'test'
+  ...
+# Subtest: Abyssal Hexweaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 18 - Abyssal Hexweaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.273193
+  type: 'test'
+  ...
+# Subtest: Gatebound Behemoth: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 19 - Gatebound Behemoth: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.525746
+  type: 'test'
+  ...
+# Subtest: The Abyssal Gatekeeper: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 20 - The Abyssal Gatekeeper: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.619804
+  type: 'test'
+  ...
+# Subtest: All five sprites and matching collector cards are distinct
+ok 21 - All five sprites and matching collector cards are distinct
+  ---
+  duration_ms: 2.957694
+  type: 'test'
+  ...
+# Subtest: Gate collector cards match combat identities and preserve the fallback when card loading fails
+ok 22 - Gate collector cards match combat identities and preserve the fallback when card loading fails
+  ---
+  duration_ms: 1.439554
+  type: 'test'
+  ...
+# Subtest: Both Gate Legendary item illustrations resolve by stable ID with slot fallback
+ok 23 - Both Gate Legendary item illustrations resolve by stable ID with slot fallback
+  ---
+  duration_ms: 1.381919
+  type: 'test'
+  ...
+# Subtest: Gate premium environment and original SVG fallback are registered
+ok 24 - Gate premium environment and original SVG fallback are registered
+  ---
+  duration_ms: 0.876103
+  type: 'test'
+  ...
+# Subtest: Dedicated Gate battlefield has opaque 1672×941 WebP dimensions
+ok 25 - Dedicated Gate battlefield has opaque 1672×941 WebP dimensions
+  ---
+  duration_ms: 1.80911
+  type: 'test'
+  ...
+# Subtest: Gate map, board, battlefield and portrait paths share dedicated art and original fallback
+ok 26 - Gate map, board, battlefield and portrait paths share dedicated art and original fallback
+  ---
+  duration_ms: 2.481992
+  type: 'test'
+  ...
+# Subtest: All five final Gate collector cards are opaque 420×630 WebP
+ok 27 - All five final Gate collector cards are opaque 420×630 WebP
+  ---
+  duration_ms: 1.39554
+  type: 'test'
+  ...
+# (node:5064) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Trial catalog follows Gate with five escalating encounters and fixed rewards
+ok 28 - Trial catalog follows Gate with five escalating encounters and fixed rewards
+  ---
+  duration_ms: 1.463069
+  type: 'test'
+  ...
+# Subtest: Exact v45 migration preserves v44 active Gate fight, potion usage and cooldowns
+ok 29 - Exact v45 migration preserves v44 active Gate fight, potion usage and cooldowns
+  ---
+  duration_ms: 10.695444
+  type: 'test'
+  ...
+# Subtest: Gate defeat or flee cannot unlock trials; optional class promotion and level do not gate entry
+ok 30 - Gate defeat or flee cannot unlock trials; optional class promotion and level do not gate entry
+  ---
+  duration_ms: 31.315883
+  type: 'test'
+  ...
+# Subtest: Only settled victories earn shards, first clears and replays are deterministic; rollback and repeated reads grant nothing extra
+ok 31 - Only settled victories earn shards, first clears and replays are deterministic; rollback and repeated reads grant nothing extra
+  ---
+  duration_ms: 10.372777
+  type: 'test'
+  ...
+# Subtest: Trial placeholder paths registered, UI shows first clear/replay materials and combat uses existing victory settlement
+ok 32 - Trial placeholder paths registered, UI shows first clear/replay materials and combat uses existing victory settlement
+  ---
+  duration_ms: 2.447763
+  type: 'test'
+  ...
+# Subtest: Ashmaw Demon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 33 - Ashmaw Demon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 1.207783
+  type: 'test'
+  ...
+# Subtest: Soulreaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 34 - Soulreaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.496623
+  type: 'test'
+  ...
+# Subtest: Bloodweaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 35 - Bloodweaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.318951
+  type: 'test'
+  ...
+# Subtest: Iron Tyrant: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 36 - Iron Tyrant: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.829864
+  type: 'test'
+  ...
+# Subtest: The Demon Sovereign: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 37 - The Demon Sovereign: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.349155
+  type: 'test'
+  ...
+# Subtest: All five sprites and matching collector cards are distinct
+ok 38 - All five sprites and matching collector cards are distinct
+  ---
+  duration_ms: 2.922343
+  type: 'test'
+  ...
+# Subtest: Demon collector cards match combat identities and preserve the fallback when card loading fails
+ok 39 - Demon collector cards match combat identities and preserve the fallback when card loading fails
+  ---
+  duration_ms: 1.406065
+  type: 'test'
+  ...
+# Subtest: Demon Shard icon registered and integrated into earned notice
+ok 40 - Demon Shard icon registered and integrated into earned notice
+  ---
+  duration_ms: 0.232503
+  type: 'test'
+  ...
+# Subtest: Demon collector card dimensions are 420×630 and original fallback retained
+ok 41 - Demon collector card dimensions are 420×630 and original fallback retained
+  ---
+  duration_ms: 1.302061
+  type: 'test'
+  ...
+# Subtest: Dedicated Demon Trials battlefield is opaque 1672×941 WebP
+ok 42 - Dedicated Demon Trials battlefield is opaque 1672×941 WebP
+  ---
+  duration_ms: 2.048343
+  type: 'test'
+  ...
+# Subtest: Demon Trials map, board, battlefield and portrait paths share dedicated environment and original fallback
+ok 43 - Demon Trials map, board, battlefield and portrait paths share dedicated environment and original fallback
+  ---
+  duration_ms: 2.210933
+  type: 'test'
+  ...
+# Subtest: Five final Demon Trials collector cards are opaque 420×630 WebP
+ok 44 - Five final Demon Trials collector cards are opaque 420×630 WebP
+  ---
+  duration_ms: 1.068607
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 264.866553

@@ -1,0 +1,15 @@
+ASHEN REALMS — 0.9.5-skills.31
+Cumulative overlay from 0.9.5-skills.19-hf1 through the six-class animation batch.
+Stop the game server with Ctrl+C and save the ZIP to Downloads. Paste into PowerShell:
+
+& {
+    $ErrorActionPreference = 'Stop'
+    cd "$env:USERPROFILE\Development\ashen-realms"
+    Expand-Archive "$env:USERPROFILE\Downloads\Ashen_Realms_STAGE09_5E31_CUMULATIVE_ANIMATION_PATCH.zip" -DestinationPath $PWD.Path -Force
+    cd game
+    node -p "require('./package.json').version"
+    npm.cmd test
+    if ($LASTEXITCODE -eq 0) { npm.cmd start }
+}
+
+Expect version 0.9.5-skills.31 and 331 passing tests. Hard-refresh with Ctrl+F5 and verify the browser tab icon and absence of a favicon 404. Locked abilities stay locked until earned. The ZIP contains no save data.

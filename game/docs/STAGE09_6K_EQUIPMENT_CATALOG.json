@@ -1,0 +1,1175 @@
+{
+  "catalog": [
+    {
+      "id": "camp_iron_weapon",
+      "name": "Camp-Issued Iron Weapon",
+      "slot": "weapon",
+      "source": "Camp Store",
+      "rarity": "common",
+      "price": 75,
+      "base": {
+        "weaponPower": 2
+      },
+      "plus3": {
+        "bonus": {
+          "weaponPower": 5
+        },
+        "expected": 556
+      },
+      "plus5": {
+        "bonus": {
+          "weaponPower": 7,
+          "strength": 1
+        },
+        "expected": 1692
+      },
+      "plus10": {
+        "bonus": {
+          "weaponPower": 12,
+          "strength": 2
+        },
+        "expected": 11081
+      },
+      "plus15": {
+        "bonus": {
+          "weaponPower": 17,
+          "strength": 3
+        },
+        "expected": 81667
+      },
+      "sale": {
+        "marketValue": 124,
+        "salePrice": 24,
+        "repurchasePrice": 310
+      }
+    },
+    {
+      "id": "camp_scout_helm",
+      "name": "Scout’s Reinforced Helm",
+      "slot": "helmet",
+      "source": "Camp Store",
+      "rarity": "common",
+      "price": 45,
+      "base": {
+        "vitality": 1
+      },
+      "plus3": {
+        "bonus": {
+          "vitality": 4
+        },
+        "expected": 556
+      },
+      "plus5": {
+        "bonus": {
+          "vitality": 6,
+          "intelligence": 1
+        },
+        "expected": 1692
+      },
+      "plus10": {
+        "bonus": {
+          "vitality": 11,
+          "intelligence": 2
+        },
+        "expected": 11081
+      },
+      "plus15": {
+        "bonus": {
+          "vitality": 16,
+          "intelligence": 3
+        },
+        "expected": 81667
+      },
+      "sale": {
+        "marketValue": 92,
+        "salePrice": 18,
+        "repurchasePrice": 230
+      }
+    },
+    {
+      "id": "camp_padded_armor",
+      "name": "Wayfarer’s Padded Armor",
+      "slot": "armor",
+      "source": "Camp Store",
+      "rarity": "common",
+      "price": 85,
+      "base": {
+        "defense": 2
+      },
+      "plus3": {
+        "bonus": {
+          "defense": 5
+        },
+        "expected": 556
+      },
+      "plus5": {
+        "bonus": {
+          "defense": 7,
+          "vitality": 1
+        },
+        "expected": 1692
+      },
+      "plus10": {
+        "bonus": {
+          "defense": 12,
+          "vitality": 2
+        },
+        "expected": 11081
+      },
+      "plus15": {
+        "bonus": {
+          "defense": 17,
+          "vitality": 3
+        },
+        "expected": 81667
+      },
+      "sale": {
+        "marketValue": 144,
+        "salePrice": 28,
+        "repurchasePrice": 360
+      }
+    },
+    {
+      "id": "camp_trail_boots",
+      "name": "Pathrunner Boots",
+      "slot": "boots",
+      "source": "Camp Store",
+      "rarity": "common",
+      "price": 55,
+      "base": {
+        "dexterity": 1
+      },
+      "plus3": {
+        "bonus": {
+          "dexterity": 4
+        },
+        "expected": 556
+      },
+      "plus5": {
+        "bonus": {
+          "dexterity": 6,
+          "vitality": 1
+        },
+        "expected": 1692
+      },
+      "plus10": {
+        "bonus": {
+          "dexterity": 11,
+          "vitality": 2
+        },
+        "expected": 11081
+      },
+      "plus15": {
+        "bonus": {
+          "dexterity": 16,
+          "vitality": 3
+        },
+        "expected": 81667
+      },
+      "sale": {
+        "marketValue": 87,
+        "salePrice": 17,
+        "repurchasePrice": 218
+      }
+    },
+    {
+      "id": "camp_silver_ring",
+      "name": "Wayfarer’s Silver Ring",
+      "slot": "ring",
+      "source": "Camp Store",
+      "rarity": "common",
+      "price": 65,
+      "base": {
+        "dexterity": 1
+      },
+      "plus3": {
+        "bonus": {
+          "dexterity": 4
+        },
+        "expected": 556
+      },
+      "plus5": {
+        "bonus": {
+          "dexterity": 6,
+          "vitality": 1
+        },
+        "expected": 1692
+      },
+      "plus10": {
+        "bonus": {
+          "dexterity": 11,
+          "vitality": 2
+        },
+        "expected": 11081
+      },
+      "plus15": {
+        "bonus": {
+          "dexterity": 16,
+          "vitality": 3
+        },
+        "expected": 81667
+      },
+      "sale": {
+        "marketValue": 102,
+        "salePrice": 20,
+        "repurchasePrice": 255
+      }
+    },
+    {
+      "id": "camp_amber_pendant",
+      "name": "Amber Focus Pendant",
+      "slot": "necklace",
+      "source": "Camp Store",
+      "rarity": "common",
+      "price": 70,
+      "base": {
+        "intelligence": 1
+      },
+      "plus3": {
+        "bonus": {
+          "intelligence": 4
+        },
+        "expected": 556
+      },
+      "plus5": {
+        "bonus": {
+          "intelligence": 6,
+          "vitality": 1
+        },
+        "expected": 1692
+      },
+      "plus10": {
+        "bonus": {
+          "intelligence": 11,
+          "vitality": 2
+        },
+        "expected": 11081
+      },
+      "plus15": {
+        "bonus": {
+          "intelligence": 16,
+          "vitality": 3
+        },
+        "expected": 81667
+      },
+      "sale": {
+        "marketValue": 102,
+        "salePrice": 20,
+        "repurchasePrice": 255
+      }
+    },
+    {
+      "id": "tower_reward_floor_03_ashglass_edge",
+      "name": "Ashglass Edge",
+      "slot": "weapon",
+      "source": "Tower 3",
+      "rarity": "uncommon",
+      "price": null,
+      "base": {
+        "weaponPower": 3,
+        "strength": 1
+      },
+      "plus3": {
+        "bonus": {
+          "weaponPower": 6,
+          "strength": 1
+        },
+        "expected": 742
+      },
+      "plus5": {
+        "bonus": {
+          "weaponPower": 8,
+          "strength": 2
+        },
+        "expected": 2257
+      },
+      "plus10": {
+        "bonus": {
+          "weaponPower": 13,
+          "strength": 3
+        },
+        "expected": 14778
+      },
+      "plus15": {
+        "bonus": {
+          "weaponPower": 18,
+          "strength": 4
+        },
+        "expected": 108897
+      },
+      "sale": {
+        "marketValue": 296,
+        "salePrice": 59,
+        "repurchasePrice": 740
+      }
+    },
+    {
+      "id": "tower_reward_floor_05_gilded_visor",
+      "name": "Gilded Visor",
+      "slot": "helmet",
+      "source": "Tower 5",
+      "rarity": "rare",
+      "price": null,
+      "base": {
+        "vitality": 2,
+        "intelligence": 1
+      },
+      "plus3": {
+        "bonus": {
+          "vitality": 5,
+          "intelligence": 1
+        },
+        "expected": 1051
+      },
+      "plus5": {
+        "bonus": {
+          "vitality": 7,
+          "intelligence": 2
+        },
+        "expected": 3198
+      },
+      "plus10": {
+        "bonus": {
+          "vitality": 12,
+          "intelligence": 3
+        },
+        "expected": 20936
+      },
+      "plus15": {
+        "bonus": {
+          "vitality": 17,
+          "intelligence": 4
+        },
+        "expected": 154272
+      },
+      "sale": {
+        "marketValue": 464,
+        "salePrice": 92,
+        "repurchasePrice": 1160
+      }
+    },
+    {
+      "id": "tower_reward_floor_07_wardenplate",
+      "name": "Wardenplate",
+      "slot": "armor",
+      "source": "Tower 7",
+      "rarity": "rare",
+      "price": null,
+      "base": {
+        "defense": 4,
+        "vitality": 1
+      },
+      "plus3": {
+        "bonus": {
+          "defense": 7,
+          "vitality": 1
+        },
+        "expected": 1051
+      },
+      "plus5": {
+        "bonus": {
+          "defense": 9,
+          "vitality": 2
+        },
+        "expected": 3198
+      },
+      "plus10": {
+        "bonus": {
+          "defense": 14,
+          "vitality": 3
+        },
+        "expected": 20936
+      },
+      "plus15": {
+        "bonus": {
+          "defense": 19,
+          "vitality": 4
+        },
+        "expected": 154272
+      },
+      "sale": {
+        "marketValue": 720,
+        "salePrice": 144,
+        "repurchasePrice": 1800
+      }
+    },
+    {
+      "id": "tower_reward_floor_10_ascendant_striders",
+      "name": "Ascendant Striders",
+      "slot": "boots",
+      "source": "Tower 10",
+      "rarity": "epic",
+      "price": null,
+      "base": {
+        "dexterity": 3,
+        "vitality": 2
+      },
+      "plus3": {
+        "bonus": {
+          "dexterity": 6,
+          "vitality": 2
+        },
+        "expected": 1484
+      },
+      "plus5": {
+        "bonus": {
+          "dexterity": 8,
+          "vitality": 3
+        },
+        "expected": 4514
+      },
+      "plus10": {
+        "bonus": {
+          "dexterity": 13,
+          "vitality": 4
+        },
+        "expected": 29555
+      },
+      "plus15": {
+        "bonus": {
+          "dexterity": 18,
+          "vitality": 5
+        },
+        "expected": 217791
+      },
+      "sale": {
+        "marketValue": 1080,
+        "salePrice": 216,
+        "repurchasePrice": 2700
+      }
+    },
+    {
+      "id": "tower_reward_floor_12_veilbound_ring",
+      "name": "Veilbound Ring",
+      "slot": "ring",
+      "source": "Tower 12",
+      "rarity": "rare",
+      "price": null,
+      "base": {
+        "dexterity": 3,
+        "vitality": 1
+      },
+      "plus3": {
+        "bonus": {
+          "dexterity": 6,
+          "vitality": 1
+        },
+        "expected": 1051
+      },
+      "plus5": {
+        "bonus": {
+          "dexterity": 8,
+          "vitality": 2
+        },
+        "expected": 3198
+      },
+      "plus10": {
+        "bonus": {
+          "dexterity": 13,
+          "vitality": 3
+        },
+        "expected": 20936
+      },
+      "plus15": {
+        "bonus": {
+          "dexterity": 18,
+          "vitality": 4
+        },
+        "expected": 154272
+      },
+      "sale": {
+        "marketValue": 552,
+        "salePrice": 110,
+        "repurchasePrice": 1380
+      }
+    },
+    {
+      "id": "tower_reward_floor_15_inquisitor_pendant",
+      "name": "Inquisitor Pendant",
+      "slot": "necklace",
+      "source": "Tower 15",
+      "rarity": "epic",
+      "price": null,
+      "base": {
+        "intelligence": 4,
+        "vitality": 2
+      },
+      "plus3": {
+        "bonus": {
+          "intelligence": 7,
+          "vitality": 2
+        },
+        "expected": 1484
+      },
+      "plus5": {
+        "bonus": {
+          "intelligence": 9,
+          "vitality": 3
+        },
+        "expected": 4514
+      },
+      "plus10": {
+        "bonus": {
+          "intelligence": 14,
+          "vitality": 4
+        },
+        "expected": 29555
+      },
+      "plus15": {
+        "bonus": {
+          "intelligence": 19,
+          "vitality": 5
+        },
+        "expected": 217791
+      },
+      "sale": {
+        "marketValue": 1296,
+        "salePrice": 259,
+        "repurchasePrice": 3240
+      }
+    },
+    {
+      "id": "tower_reward_floor_17_hollowforged_edge",
+      "name": "Hollowforged Edge",
+      "slot": "weapon",
+      "source": "Tower 17",
+      "rarity": "epic",
+      "price": null,
+      "base": {
+        "weaponPower": 7,
+        "strength": 2
+      },
+      "plus3": {
+        "bonus": {
+          "weaponPower": 10,
+          "strength": 2
+        },
+        "expected": 1484
+      },
+      "plus5": {
+        "bonus": {
+          "weaponPower": 12,
+          "strength": 3
+        },
+        "expected": 4514
+      },
+      "plus10": {
+        "bonus": {
+          "weaponPower": 17,
+          "strength": 4
+        },
+        "expected": 29555
+      },
+      "plus15": {
+        "bonus": {
+          "weaponPower": 22,
+          "strength": 5
+        },
+        "expected": 217791
+      },
+      "sale": {
+        "marketValue": 1664,
+        "salePrice": 332,
+        "repurchasePrice": 4160
+      }
+    },
+    {
+      "id": "tower_reward_floor_20_sanctum_plate",
+      "name": "Sanctum Plate",
+      "slot": "armor",
+      "source": "Tower 20",
+      "rarity": "legendary",
+      "price": null,
+      "base": {
+        "defense": 8,
+        "vitality": 3
+      },
+      "plus3": {
+        "bonus": {
+          "defense": 11,
+          "vitality": 3
+        },
+        "expected": 1979
+      },
+      "plus5": {
+        "bonus": {
+          "defense": 13,
+          "vitality": 4
+        },
+        "expected": 6020
+      },
+      "plus10": {
+        "bonus": {
+          "defense": 18,
+          "vitality": 5
+        },
+        "expected": 39409
+      },
+      "plus15": {
+        "bonus": {
+          "defense": 23,
+          "vitality": 6
+        },
+        "expected": 290396
+      },
+      "sale": {
+        "marketValue": 4032,
+        "salePrice": 806,
+        "repurchasePrice": 10080
+      }
+    },
+    {
+      "id": "tower_reward_floor_22_dusk_striders",
+      "name": "Dusk Striders",
+      "slot": "boots",
+      "source": "Tower 22",
+      "rarity": "epic",
+      "price": null,
+      "base": {
+        "dexterity": 5,
+        "vitality": 3
+      },
+      "plus3": {
+        "bonus": {
+          "dexterity": 8,
+          "vitality": 3
+        },
+        "expected": 1484
+      },
+      "plus5": {
+        "bonus": {
+          "dexterity": 10,
+          "vitality": 4
+        },
+        "expected": 4514
+      },
+      "plus10": {
+        "bonus": {
+          "dexterity": 15,
+          "vitality": 5
+        },
+        "expected": 29555
+      },
+      "plus15": {
+        "bonus": {
+          "dexterity": 20,
+          "vitality": 6
+        },
+        "expected": 217791
+      },
+      "sale": {
+        "marketValue": 1368,
+        "salePrice": 273,
+        "repurchasePrice": 3420
+      }
+    },
+    {
+      "id": "tower_reward_floor_25_sovereign_crown",
+      "name": "Sovereign Crown",
+      "slot": "helmet",
+      "source": "Tower 25",
+      "rarity": "legendary",
+      "price": null,
+      "base": {
+        "vitality": 5,
+        "intelligence": 3,
+        "defense": 2
+      },
+      "plus3": {
+        "bonus": {
+          "vitality": 8,
+          "intelligence": 3,
+          "defense": 2
+        },
+        "expected": 1979
+      },
+      "plus5": {
+        "bonus": {
+          "vitality": 10,
+          "intelligence": 4,
+          "defense": 2
+        },
+        "expected": 6020
+      },
+      "plus10": {
+        "bonus": {
+          "vitality": 15,
+          "intelligence": 5,
+          "defense": 2
+        },
+        "expected": 39409
+      },
+      "plus15": {
+        "bonus": {
+          "vitality": 20,
+          "intelligence": 6,
+          "defense": 2
+        },
+        "expected": 290396
+      },
+      "sale": {
+        "marketValue": 3200,
+        "salePrice": 640,
+        "repurchasePrice": 8000
+      }
+    },
+    {
+      "id": "frontier_glasswing_signet",
+      "name": "Glasswing Signet",
+      "slot": "ring",
+      "source": "Frostveil Pass / Glasswing Drake",
+      "rarity": "epic",
+      "price": null,
+      "base": {
+        "dexterity": 4,
+        "intelligence": 2
+      },
+      "plus3": {
+        "bonus": {
+          "dexterity": 7,
+          "intelligence": 2
+        },
+        "expected": 1484
+      },
+      "plus5": {
+        "bonus": {
+          "dexterity": 9,
+          "intelligence": 2,
+          "vitality": 1
+        },
+        "expected": 4514
+      },
+      "plus10": {
+        "bonus": {
+          "dexterity": 14,
+          "intelligence": 2,
+          "vitality": 2
+        },
+        "expected": 29555
+      },
+      "plus15": {
+        "bonus": {
+          "dexterity": 19,
+          "intelligence": 2,
+          "vitality": 3
+        },
+        "expected": 217791
+      },
+      "sale": {
+        "marketValue": 1296,
+        "salePrice": 259,
+        "repurchasePrice": 3240
+      }
+    },
+    {
+      "id": "frontier_regent_bulwark",
+      "name": "Regent’s Bulwark",
+      "slot": "armor",
+      "source": "Frostveil Pass / The Frostgate Regent",
+      "rarity": "legendary",
+      "price": null,
+      "base": {
+        "defense": 10,
+        "vitality": 3
+      },
+      "plus3": {
+        "bonus": {
+          "defense": 13,
+          "vitality": 3
+        },
+        "expected": 1979
+      },
+      "plus5": {
+        "bonus": {
+          "defense": 15,
+          "vitality": 4
+        },
+        "expected": 6020
+      },
+      "plus10": {
+        "bonus": {
+          "defense": 20,
+          "vitality": 5
+        },
+        "expected": 39409
+      },
+      "plus15": {
+        "bonus": {
+          "defense": 25,
+          "vitality": 6
+        },
+        "expected": 290396
+      },
+      "sale": {
+        "marketValue": 4416,
+        "salePrice": 883,
+        "repurchasePrice": 11040
+      }
+    },
+    {
+      "id": "frontier_rimeclad_striders",
+      "name": "Rimeclad Striders",
+      "slot": "boots",
+      "source": "Shattered Glacier / Rimeclad Giant",
+      "rarity": "epic",
+      "price": null,
+      "base": {
+        "dexterity": 5,
+        "defense": 4
+      },
+      "plus3": {
+        "bonus": {
+          "dexterity": 8,
+          "defense": 4
+        },
+        "expected": 1484
+      },
+      "plus5": {
+        "bonus": {
+          "dexterity": 10,
+          "defense": 4,
+          "vitality": 1
+        },
+        "expected": 4514
+      },
+      "plus10": {
+        "bonus": {
+          "dexterity": 15,
+          "defense": 4,
+          "vitality": 2
+        },
+        "expected": 29555
+      },
+      "plus15": {
+        "bonus": {
+          "dexterity": 20,
+          "defense": 4,
+          "vitality": 3
+        },
+        "expected": 217791
+      },
+      "sale": {
+        "marketValue": 1464,
+        "salePrice": 292,
+        "repurchasePrice": 3660
+      }
+    },
+    {
+      "id": "frontier_tyrant_edge",
+      "name": "Glacier Tyrant’s Edge",
+      "slot": "weapon",
+      "source": "Shattered Glacier / The Glacier Tyrant",
+      "rarity": "legendary",
+      "price": null,
+      "base": {
+        "weaponPower": 15
+      },
+      "plus3": {
+        "bonus": {
+          "weaponPower": 18
+        },
+        "expected": 1979
+      },
+      "plus5": {
+        "bonus": {
+          "weaponPower": 20,
+          "strength": 1
+        },
+        "expected": 6020
+      },
+      "plus10": {
+        "bonus": {
+          "weaponPower": 25,
+          "strength": 2
+        },
+        "expected": 39409
+      },
+      "plus15": {
+        "bonus": {
+          "weaponPower": 30,
+          "strength": 3
+        },
+        "expected": 290396
+      },
+      "sale": {
+        "marketValue": 4480,
+        "salePrice": 896,
+        "repurchasePrice": 11200
+      }
+    },
+    {
+      "id": "frontier_ironfrost_helm",
+      "name": "Ironfrost Helm",
+      "slot": "helmet",
+      "source": "Winter Citadel / Ironfrost Colossus",
+      "rarity": "epic",
+      "price": null,
+      "base": {
+        "vitality": 6,
+        "defense": 5
+      },
+      "plus3": {
+        "bonus": {
+          "vitality": 9,
+          "defense": 5
+        },
+        "expected": 1484
+      },
+      "plus5": {
+        "bonus": {
+          "vitality": 11,
+          "defense": 5,
+          "intelligence": 1
+        },
+        "expected": 4514
+      },
+      "plus10": {
+        "bonus": {
+          "vitality": 16,
+          "defense": 5,
+          "intelligence": 2
+        },
+        "expected": 29555
+      },
+      "plus15": {
+        "bonus": {
+          "vitality": 21,
+          "defense": 5,
+          "intelligence": 3
+        },
+        "expected": 217791
+      },
+      "sale": {
+        "marketValue": 1696,
+        "salePrice": 339,
+        "repurchasePrice": 4240
+      }
+    },
+    {
+      "id": "frontier_winter_crown_plate",
+      "name": "Winter Crown Plate",
+      "slot": "armor",
+      "source": "Winter Citadel / The Winter Crown",
+      "rarity": "legendary",
+      "price": null,
+      "base": {
+        "defense": 15,
+        "vitality": 5
+      },
+      "plus3": {
+        "bonus": {
+          "defense": 18,
+          "vitality": 5
+        },
+        "expected": 1979
+      },
+      "plus5": {
+        "bonus": {
+          "defense": 20,
+          "vitality": 6
+        },
+        "expected": 6020
+      },
+      "plus10": {
+        "bonus": {
+          "defense": 25,
+          "vitality": 7
+        },
+        "expected": 39409
+      },
+      "plus15": {
+        "bonus": {
+          "defense": 30,
+          "vitality": 8
+        },
+        "expected": 290396
+      },
+      "sale": {
+        "marketValue": 5760,
+        "salePrice": 1152,
+        "repurchasePrice": 14400
+      }
+    }
+  ],
+  "floor25": {
+    "floor": 25,
+    "id": "tower_hollow_sovereign",
+    "name": "The Hollow Sovereign",
+    "description": "The ancient ruler of the Hollow Sanctum, awaiting a worthy challenger.",
+    "level": 35,
+    "health": 1320,
+    "attack": 82,
+    "defense": 25,
+    "evasion": 0.06,
+    "xp": 1100,
+    "gold": 480,
+    "role": "boss"
+  },
+  "frontier": [
+    {
+      "name": "Frostveil Pass",
+      "enemies": [
+        {
+          "name": "Frostveil Prowler",
+          "level": 24,
+          "health": 620,
+          "attack": 59,
+          "defense": 16,
+          "evasion": 0.13,
+          "xp": 410,
+          "gold": 155
+        },
+        {
+          "name": "Rimebound Raider",
+          "level": 26,
+          "health": 740,
+          "attack": 66,
+          "defense": 19,
+          "evasion": 0.08,
+          "xp": 460,
+          "gold": 175
+        },
+        {
+          "name": "Glasswing Drake",
+          "level": 28,
+          "health": 860,
+          "attack": 73,
+          "defense": 22,
+          "evasion": 0.14,
+          "xp": 510,
+          "gold": 195
+        },
+        {
+          "name": "Winterforged Sentinel",
+          "level": 30,
+          "health": 1040,
+          "attack": 82,
+          "defense": 26,
+          "evasion": 0.06,
+          "xp": 570,
+          "gold": 220
+        },
+        {
+          "name": "The Frostgate Regent",
+          "level": 32,
+          "health": 1450,
+          "attack": 94,
+          "defense": 31,
+          "evasion": 0.07,
+          "xp": 780,
+          "gold": 300
+        }
+      ]
+    },
+    {
+      "name": "Shattered Glacier",
+      "enemies": [
+        {
+          "name": "Glacier Fang",
+          "level": 34,
+          "health": 1650,
+          "attack": 104,
+          "defense": 34,
+          "evasion": 0.12,
+          "xp": 860,
+          "gold": 330
+        },
+        {
+          "name": "Shardwing Harrier",
+          "level": 36,
+          "health": 1850,
+          "attack": 112,
+          "defense": 37,
+          "evasion": 0.15,
+          "xp": 950,
+          "gold": 360
+        },
+        {
+          "name": "Rimeclad Giant",
+          "level": 38,
+          "health": 2240,
+          "attack": 121,
+          "defense": 42,
+          "evasion": 0.04,
+          "xp": 1070,
+          "gold": 400
+        },
+        {
+          "name": "Crevasse Wraith",
+          "level": 40,
+          "health": 2460,
+          "attack": 130,
+          "defense": 45,
+          "evasion": 0.16,
+          "xp": 1190,
+          "gold": 440
+        },
+        {
+          "name": "The Glacier Tyrant",
+          "level": 42,
+          "health": 3300,
+          "attack": 144,
+          "defense": 52,
+          "evasion": 0.08,
+          "xp": 1600,
+          "gold": 620
+        }
+      ]
+    },
+    {
+      "name": "Winter Citadel",
+      "enemies": [
+        {
+          "name": "Citadel Snowguard",
+          "level": 44,
+          "health": 3650,
+          "attack": 154,
+          "defense": 55,
+          "evasion": 0.07,
+          "xp": 1800,
+          "gold": 690
+        },
+        {
+          "name": "Frozen Spellweaver",
+          "level": 46,
+          "health": 3980,
+          "attack": 165,
+          "defense": 58,
+          "evasion": 0.13,
+          "xp": 2010,
+          "gold": 750
+        },
+        {
+          "name": "Ironfrost Colossus",
+          "level": 48,
+          "health": 4600,
+          "attack": 179,
+          "defense": 65,
+          "evasion": 0.04,
+          "xp": 2290,
+          "gold": 820
+        },
+        {
+          "name": "Pale Royal Duelist",
+          "level": 50,
+          "health": 4900,
+          "attack": 191,
+          "defense": 68,
+          "evasion": 0.16,
+          "xp": 2520,
+          "gold": 900
+        },
+        {
+          "name": "The Winter Crown",
+          "level": 52,
+          "health": 6500,
+          "attack": 210,
+          "defense": 78,
+          "evasion": 0.09,
+          "xp": 3400,
+          "gold": 1250
+        }
+      ]
+    }
+  ]
+}

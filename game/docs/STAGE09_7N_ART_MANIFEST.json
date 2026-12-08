@@ -1,0 +1,54 @@
+{
+  "base_archive": "Ashen_Realms_STAGE09_7M_CUMULATIVE_GATE_ART_PATCH.zip",
+  "version": "0.9.5-map.49",
+  "schema": 44,
+  "previous_art_count": 231,
+  "previous_art_unchanged": 226,
+  "migrations_unchanged": 23,
+  "changed_art": {
+    "game/public/art/card-abyssal_gatehound-collector.webp": {
+      "before": "3cc4f592b60e2e5c5634c2745e389372236c670894c7d5ebd131ad62d22b894a",
+      "after": "0826fa3bd2dc5d37fe24f166bc7f079b280e4f9ddb59ab485e2e57eeba2bba21"
+    },
+    "game/public/art/card-abyssal_gatekeeper-collector.webp": {
+      "before": "ddbb4d6985d9f4f342dd6e37854a702a13820d288e191d960d4b89b8d64c3580",
+      "after": "ccc5d5a4e8069fd2154e24bd8c5d7cd3f8a8d8151db722f54a60a79ccf2aadc2"
+    },
+    "game/public/art/card-abyssal_hexweaver-collector.webp": {
+      "before": "615957acade636a87f675b09a6f6a356acb7fef781b23a7bd3998aaeae967442",
+      "after": "7cfc9027335db6b2d42bd3ec38f3da8ab17a435b7fa988621f77e164d9dd3ddc"
+    },
+    "game/public/art/card-gatebound_behemoth-collector.webp": {
+      "before": "c7b11f379498ae0c5a6c719da65d9cb0754af2579d0e68541782aeac03ef0181",
+      "after": "d3a043e4fa5eeb6c1f85b184705876c2e66ecbbac4e36869c8268f16a17d909c"
+    },
+    "game/public/art/card-riftseal_knight-collector.webp": {
+      "before": "9488405c3dcc740778786941869ed7acaa74bcb8904763f52f2ec13efc24c82e",
+      "after": "a6e62b9e7c914fcb3e79922ac56af74a6418f3d232a59cd440926f939b9c145e"
+    }
+  },
+  "new_art": {
+    "game/public/art/area-abyssal_gate-premium.webp": "118e08b00c6c1b70801c526a401684a5edda2fb428c8339b436245b549deffb1"
+  },
+  "changed_files_before_logging": [
+    "game/package.json",
+    "game/public/app.js",
+    "game/public/art/card-abyssal_gatehound-collector.webp",
+    "game/public/art/card-abyssal_gatekeeper-collector.webp",
+    "game/public/art/card-abyssal_hexweaver-collector.webp",
+    "game/public/art/card-gatebound_behemoth-collector.webp",
+    "game/public/art/card-riftseal_knight-collector.webp",
+    "game/public/index.html",
+    "game/public/style.css",
+    "game/src/server.mjs",
+    "game/test/stage097k_descent_battlefield.test.mjs",
+    "game/test/stage097l_gate_fixture.test.mjs",
+    "game/test/stage097m_gate_art.test.mjs"
+  ],
+  "new_files_before_logging": [
+    "game/docs/STAGE09_7N_FOCUSED_TEST_RESULTS.txt",
+    "game/public/art/area-abyssal_gate-premium.webp",
+    "game/test/stage097n_gate_environment.test.mjs"
+  ],
+  "removed_files": []
+}

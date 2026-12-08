@@ -1,0 +1,3 @@
+ASHEN REALMS — Stage 09.6J, v0.9.5-map.14 / schema 30
+Cumulative overlay from Stage 09.6I. Intermediate art checkpoint; no separate install requested. Full-body Guardian artwork pending.
+When instructed to install: stop server, back up game/data, extract at repo root, run npm.cmd test from game and start only on success. Ctrl+F5. Never run db:init. No player data included.

@@ -1,0 +1,42 @@
+ASHEN REALMS — Stage 09.8T Windows playtest update
+Target build 0.9.5-map.62 | schema 46 | Node.js 22.13 or newer
+
+1. Extract the ENTIRE ZIP into a new folder OUTSIDE your existing game folder
+   (for example Downloads\Ashen_Realms_09_8T). Do not overlay this ZIP on your game.
+2. Stop the game server with Ctrl+C. Close all game terminals and editors.
+   Keep your original backup, if you have one. Do not delete SQLite sidecars.
+3. Double-click CHECK_UPDATE.cmd. Enter the existing game directory (not its parent).
+   Default: %USERPROFILE%\Development\ashen-realms\game. If using a custom port,
+   set ASHEN_LOCAL_PORT in a terminal and run node update.mjs --check "full path".
+   Confirm STOPPED. The check validates the actual save COPY, without changing it.
+4. If and only if PREFLIGHT PASS appears, double-click INSTALL_UPDATE.cmd.
+   Enter the same directory; confirm STOPPED, then INSTALL. The installer repeats
+   all checks, stages the release, and retains the entire original game as a
+   sibling AshenRealms_PRIVATE_backup_... folder. Do not share/commit that folder.
+5. Only after INSTALL PASS, open a NEW PowerShell window in your game directory.
+   Run npm.cmd test (expected 538 tests), then npm.cmd start if tests pass.
+   Open http://127.0.0.1:8787/ (or your custom port), Ctrl+F5. Verify your hero,
+   inventory, equipped items, enhancement ranks, gems, stars, titles and maps.
+   Normal startup applies pending migrations. Never run npm.cmd run db:init.
+
+If any step fails: stop, retain the full output and send it to ChatGPT. Do not
+start the game, rerun blindly, or delete the original/backup. Windows execution
+has not yet been tested; the update engine is tested on Linux Node 22.16.
+The updater refuses unknown versions, schema outside 20–46, active port,
+missing saves, SQLite sidecars, links/junctions and altered package files.
+Make sure all game processes are stopped, including any custom port instances.
+A port check cannot detect every possible external database writer. Do not run
+from a folder with an open game server or other process writing to the save.
+
+ROLLBACK (manual, only with all game processes stopped):
+The full private backup is the original game and save before installation.
+1. Rename the current game directory to game-after-update-KEEP (choose unique name).
+2. Rename the printed AshenRealms_PRIVATE_backup_... folder to the original game
+   directory name. Verify the original package version and save are present.
+3. Start the original version normally. Never copy the new migrated database
+   over the old version. Progress made after installation stays in the retained
+   game-after-update-KEEP folder and is NOT merged into the old save.
+If interrupted between directory renames, preserve all folders and restore the
+private backup to the original path if the game directory is missing. If the
+.ashen-update-lock folder remains, confirm
+no updater is running before manually removing the EMPTY lock directory.

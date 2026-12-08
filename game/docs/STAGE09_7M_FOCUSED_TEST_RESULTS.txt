@@ -1,0 +1,194 @@
+TAP version 13
+# Subtest: Fissures sprites route to five distinct alpha WebPs with original SVG fallbacks
+ok 1 - Fissures sprites route to five distinct alpha WebPs with original SVG fallbacks
+  ---
+  duration_ms: 6.957741
+  type: 'test'
+  ...
+# Subtest: Obsidian Stalker: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 2 - Obsidian Stalker: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 1.198426
+  type: 'test'
+  ...
+# Subtest: Riftbound Executioner: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 3 - Riftbound Executioner: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.723276
+  type: 'test'
+  ...
+# Subtest: Voidglass Matriarch: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 4 - Voidglass Matriarch: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.623138
+  type: 'test'
+  ...
+# Subtest: Hollowflame Oracle: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 5 - Hollowflame Oracle: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.444866
+  type: 'test'
+  ...
+# Subtest: The Obsidian Archon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 6 - The Obsidian Archon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.738228
+  type: 'test'
+  ...
+# Subtest: All five sprites and matching collector cards are distinct
+ok 7 - All five sprites and matching collector cards are distinct
+  ---
+  duration_ms: 3.446098
+  type: 'test'
+  ...
+# Subtest: Descent dedicated landscape is opaque, high-resolution and approximately 16:9
+ok 8 - Descent dedicated landscape is opaque, high-resolution and approximately 16:9
+  ---
+  duration_ms: 1.933068
+  type: 'test'
+  ...
+# Subtest: Descent art is shared by battle, board and map destination, with original fallback
+ok 9 - Descent art is shared by battle, board and map destination, with original fallback
+  ---
+  duration_ms: 1.776898
+  type: 'test'
+  ...
+# Subtest: Release footer and both client cache keys agree with package version
+ok 10 - Release footer and both client cache keys agree with package version
+  ---
+  duration_ms: 0.280884
+  type: 'test'
+  ...
+# (node:2883) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Gate adds exactly five increasingly difficult encounters after Descent; trial remains planned
+ok 11 - Gate adds exactly five increasingly difficult encounters after Descent; trial remains planned
+  ---
+  duration_ms: 1.292574
+  type: 'test'
+  ...
+# Subtest: Exact v44 SQL preserves active encounter, potion and cooldown rows from exact v43 combat DDL
+ok 12 - Exact v44 SQL preserves active encounter, potion and cooldown rows from exact v43 combat DDL
+  ---
+  duration_ms: 12.364429
+  type: 'test'
+  ...
+# Subtest: Gate unlocks sequentially on victory, no class-change or level gate; rewards cannot repeat
+ok 13 - Gate unlocks sequentially on victory, no class-change or level gate; rewards cannot repeat
+  ---
+  duration_ms: 22.408307
+  type: 'test'
+  ...
+# Subtest: New ring and helmet dominate existing same-slot frontier, tower and camp rewards at equal rank
+ok 14 - New ring and helmet dominate existing same-slot frontier, tower and camp rewards at equal rank
+  ---
+  duration_ms: 0.72624
+  type: 'test'
+  ...
+# Subtest: Original fallback art registered and version consistent
+ok 15 - Original fallback art registered and version consistent
+  ---
+  duration_ms: 1.937204
+  type: 'test'
+  ...
+# Subtest: Abyssal Gatehound: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 16 - Abyssal Gatehound: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 1.578616
+  type: 'test'
+  ...
+# Subtest: Riftseal Knight: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 17 - Riftseal Knight: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.774872
+  type: 'test'
+  ...
+# Subtest: Abyssal Hexweaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 18 - Abyssal Hexweaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.25139
+  type: 'test'
+  ...
+# Subtest: Gatebound Behemoth: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 19 - Gatebound Behemoth: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.57684
+  type: 'test'
+  ...
+# Subtest: The Abyssal Gatekeeper: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 20 - The Abyssal Gatekeeper: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.429243
+  type: 'test'
+  ...
+# Subtest: All five sprites and matching collector cards are distinct
+ok 21 - All five sprites and matching collector cards are distinct
+  ---
+  duration_ms: 3.334323
+  type: 'test'
+  ...
+# Subtest: Gate collector cards match combat identities and preserve the fallback when card loading fails
+ok 22 - Gate collector cards match combat identities and preserve the fallback when card loading fails
+  ---
+  duration_ms: 2.125411
+  type: 'test'
+  ...
+# Subtest: Both Gate Legendary item illustrations resolve by stable ID with slot fallback
+ok 23 - Both Gate Legendary item illustrations resolve by stable ID with slot fallback
+  ---
+  duration_ms: 1.322118
+  type: 'test'
+  ...
+# Subtest: Interim Gate environment remains the registered SVG; no phantom premium path
+ok 24 - Interim Gate environment remains the registered SVG; no phantom premium path
+  ---
+  duration_ms: 0.916651
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 159.583649
+TAP version 13
+# node:internal/modules/esm/resolve:275
+#     throw new ERR_MODULE_NOT_FOUND(
+#           ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/mnt/data/ashen7m/game/src/auth.mjs' imported from /mnt/data/ashen7m/game/src/equipment.mjs
+#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:860:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///mnt/data/ashen7m/game/src/auth.mjs'
+# }
+# Node.js v22.16.0
+# Subtest: test/stage095d27_pendants_art.test.mjs
+not ok 1 - test/stage095d27_pendants_art.test.mjs
+  ---
+  duration_ms: 80.319948
+  type: 'test'
+  location: '/mnt/data/ashen7m/game/test/stage095d27_pendants_art.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 89.449644

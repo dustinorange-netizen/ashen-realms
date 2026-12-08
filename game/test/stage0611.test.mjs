@@ -37,7 +37,7 @@ test('Stage 06.11 integrates the full-body transparent Thorn Stalker battlefield
   assert.match(css, /\.battle-enemy-thorn_stalker \.battle-sprite\.actor-art\[data-motion=\"attack\"\]/);
 });
 
-test('Stage 06.11 is presentation-only and preserves schema 4', () => {
+test('Stage 06.11 presentation assets and original schema prefix remain intact', () => {
   const migrations = readdirSync(join(root, 'migrations')).filter(x => /^\d+_.*\.sql$/.test(x)).sort();
   assert.deepEqual(migrations.slice(0,4), ['001_foundation.sql','002_auth.sql','003_characters.sql','004_combat.sql']);
   assert.ok(!server.includes("'/art/mob-hollow-bandit-realistic.png': asset('art/mob-hollow-bandit-realistic.png','image/svg+xml"), 'serve the Bandit PNG with its correct MIME type');

@@ -21,7 +21,7 @@ test('schema 9 to 10 migration preserves existing character, gear, equipment, en
   db.exec("INSERT INTO combat_encounters(id,start_request_id,character_id,enemy_id,enemy_name,enemy_level,enemy_health,enemy_max_health,enemy_attack,enemy_defense,enemy_evasion,xp_reward,gold_reward,status,turn,last_events,route_node,area_id,tower_floor,hunt_id) VALUES ('fight','request','hero','ash_wolf','Ash Wolf',1,10,44,8,1,0.08,34,11,'victory',1,'[]',1,NULL,NULL,NULL)");
   db.exec("INSERT INTO equipment_request_receipts(request_id,account_id,payload_hash,status_code,response_json) VALUES ('receipt','legacy',printf('%064d',0),200,'{}')");
   db.close();db=openDatabase(path);
-  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);
+  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,46);
   assert.deepEqual({...db.prepare("SELECT name,level,xp,gold,health,mana FROM characters WHERE id='hero'").get()},
    {name:'Dusahri',level:15,xp:454,gold:893,health:220,mana:138});
   assert.equal(db.prepare("SELECT count(*) AS n FROM character_items WHERE id='weapon' AND slot='weapon' AND rarity='uncommon'").get().n,1);

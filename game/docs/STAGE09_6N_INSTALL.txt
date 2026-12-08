@@ -1,0 +1,1 @@
+Intermediate cumulative development checkpoint; no installation requested. Overlay at repository root only when ready, with server stopped and full game/data backup. npm.cmd test before startup. Schema 32 on normal startup. Never db:init. Requires existing original game source.

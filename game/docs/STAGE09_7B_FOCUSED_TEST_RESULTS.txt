@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: Every canonical pendant has distinct identity-based transparent artwork and preserves slot fallback
+ok 1 - Every canonical pendant has distinct identity-based transparent artwork and preserves slot fallback
+  ---
+  duration_ms: 5.071677
+  type: 'test'
+  ...
+# Subtest: Pendant Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+ok 2 - Pendant Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+  ---
+  duration_ms: 0.843713
+  type: 'test'
+  ...
+# Subtest: Citadel first-clear rewards have distinct identity-based artwork in all equipment views
+ok 3 - Citadel first-clear rewards have distinct identity-based artwork in all equipment views
+  ---
+  duration_ms: 3.111857
+  type: 'test'
+  ...
+# (node:6330) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Schema 39 to 40 preserves all existing save rows, active floor 40, cooldowns and daily records on repeated opens
+ok 4 - Schema 39 to 40 preserves all existing save rows, active floor 40, cooldowns and daily records on repeated opens
+  ---
+  duration_ms: 1538.378088
+  type: 'test'
+  ...
+# Subtest: Astral Citadel progression preserves existing floor rewards, unlocks on victories without promotion and prohibits duplicate helm rewards
+ok 5 - Astral Citadel progression preserves existing floor rewards, unlocks on victories without promotion and prohibits duplicate helm rewards
+  ---
+  duration_ms: 101.974808
+  type: 'test'
+  ...
+# Subtest: Legendary Astral Sovereign Helm improves on every earlier helmet at every equal enhancement rank; premium art and local placeholder fallback resolve
+ok 6 - Legendary Astral Sovereign Helm improves on every earlier helmet at every equal enhancement rank; premium art and local placeholder fallback resolve
+  ---
+  duration_ms: 6.88425
+  type: 'test'
+  ...
+# Subtest: Astral Citadel collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+ok 7 - Astral Citadel collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+  ---
+  duration_ms: 9.902443
+  type: 'test'
+  ...
+# Subtest: Astral Sovereign Helm illustration follow stable item identities in equipment, inventory, reward and buyback views
+ok 8 - Astral Sovereign Helm illustration follow stable item identities in equipment, inventory, reward and buyback views
+  ---
+  duration_ms: 9.248671
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all eleven Astral Citadel assets with correct MIME and exact bytes
+ok 9 - Live HTTP serves all eleven Astral Citadel assets with correct MIME and exact bytes
+  ---
+  duration_ms: 1290.667395
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1832.251553

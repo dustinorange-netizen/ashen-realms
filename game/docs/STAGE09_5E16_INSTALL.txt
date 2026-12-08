@@ -1,0 +1,1 @@
+Stop server and privately back up game/data. Extract ZIP into repository root. cd game; verify package version 0.9.5-skills.16; npm.cmd test (311 expected); npm.cmd start; Ctrl+F5. Never db:init. Cumulative from skills.5. No migration.

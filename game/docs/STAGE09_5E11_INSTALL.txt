@@ -1,0 +1,4 @@
+Stage 09.5e.11 — 0.9.5-skills.11 cumulative from skills.5 (E6–E11 plus CRLF hotfix). Assassin, Warrior, Mage, Ranger artwork.
+Hold installation until ready. Stop server and back up current game/data privately, extract at repo root with Expand-Archive -Force.
+cd game; node -p "require('./package.json').version"; npm.cmd test (303 expected); npm.cmd start; Ctrl+F5.
+No data, migrations, dependencies or prior art replacements. Never db:init.

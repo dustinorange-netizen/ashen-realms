@@ -1,0 +1,1 @@
+Intermediate cumulative development checkpoint. No install requested. Requires original game source. Stop server, back up game/data, overlay at repository root, npm.cmd test and start only on success. Schema 32 unchanged. Never db:init.

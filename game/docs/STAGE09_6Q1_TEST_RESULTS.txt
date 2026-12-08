@@ -1,0 +1,57 @@
+Node 22.16.0; final npm test 402/402, 0 failures, 0 skipped.
+
+# tests 402
+# suites 0
+# pass 402
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 36301.492605
+
+Focused tests:
+TAP version 13
+# (node:8199) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Dusahri example transfer Gold: 2887
+# Subtest: Dusahri weapon example: server quote transfers +6 to Legendary, returns legacy Ruby, auto-equips and charges once
+ok 1 - Dusahri weapon example: server quote transfers +6 to Legendary, returns legacy Ruby, auto-equips and charges once
+  ---
+  duration_ms: 118.245532
+  type: 'test'
+  ...
+# Subtest: Every equipment slot transfers exact +15 increments, returns ranked source gem, preserves destination gem and never grants free resources
+ok 2 - Every equipment slot transfers exact +15 increments, returns ranked source gem, preserves destination gem and never grants free resources
+  ---
+  duration_ms: 111.192176
+  type: 'test'
+  ...
+# Subtest: Transfer rejects wrong slot, equal rank, ownership, forged/stale quote, insufficient Gold and full gem stock atomically
+ok 3 - Transfer rejects wrong slot, equal rank, ownership, forged/stale quote, insufficient Gold and full gem stock atomically
+  ---
+  duration_ms: 74.621641
+  type: 'test'
+  ...
+# Subtest: Active combat blocks quote and confirmation; malformed stored rank is refused
+ok 4 - Active combat blocks quote and confirmation; malformed stored rank is refused
+  ---
+  duration_ms: 79.059394
+  type: 'test'
+  ...
+# (node:8200) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real HTTP transfer preview and confirmation persist exact ranks after server mutation
+ok 5 - real HTTP transfer preview and confirmation persist exact ranks after server mutation
+  ---
+  duration_ms: 1895.708093
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1982.394762

@@ -1,0 +1,237 @@
+TAP version 13
+# (node:34301) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Stage 08 migration 007 preserves schema-6 character, combat, route and receipt data
+ok 1 - Stage 08 migration 007 preserves schema-6 character, combat, route and receipt data
+  ---
+  duration_ms: 181.733851
+  type: 'test'
+  ...
+# Subtest: Ashen Camp offers six common equipment slots including Ring and Necklace, without wings or aura
+ok 2 - Ashen Camp offers six common equipment slots including Ring and Necklace, without wings or aura
+  ---
+  duration_ms: 151.71034
+  type: 'test'
+  ...
+# Subtest: shop purchase charges server-owned price once, stores common item and is idempotent
+ok 3 - shop purchase charges server-owned price once, stores common item and is idempotent
+  ---
+  duration_ms: 103.623698
+  type: 'test'
+  ...
+# Subtest: store prevents duplicate ownership and insufficient gold without changing currency
+ok 4 - store prevents duplicate ownership and insufficient gold without changing currency
+  ---
+  duration_ms: 103.179888
+  type: 'test'
+  ...
+# Subtest: equipping weapon, helmet, armor and boots applies server-owned stats and updates character roster
+ok 5 - equipping weapon, helmet, armor and boots applies server-owned stats and updates character roster
+  ---
+  duration_ms: 122.630146
+  type: 'test'
+  ...
+# Subtest: weapon improves damage and armor reduces incoming damage in server combat
+ok 6 - weapon improves damage and armor reduces incoming damage in server combat
+  ---
+  duration_ms: 102.286025
+  type: 'test'
+  ...
+# Subtest: buy and equip are blocked during an active encounter
+ok 7 - buy and equip are blocked during an active encounter
+  ---
+  duration_ms: 116.100896
+  type: 'test'
+  ...
+# Subtest: equipment endpoints enforce authentication, ownership, origin, method and exact payloads
+ok 8 - equipment endpoints enforce authentication, ownership, origin, method and exact payloads
+  ---
+  duration_ms: 114.104475
+  type: 'test'
+  ...
+# Subtest: Ring and Necklace bonuses are server-applied to character stats and maximum Mana
+ok 9 - Ring and Necklace bonuses are server-applied to character stats and maximum Mana
+  ---
+  duration_ms: 120.974042
+  type: 'test'
+  ...
+# Subtest: equipped gear cannot be sold; explicit unequip then sale credits Gold once and stores expensive camp buyback
+ok 10 - equipped gear cannot be sold; explicit unequip then sale credits Gold once and stores expensive camp buyback
+  ---
+  duration_ms: 106.029836
+  type: 'test'
+  ...
+# Subtest: selling and repurchasing enforce ownership, active combat, payload shape and buyback idempotency
+ok 11 - selling and repurchasing enforce ownership, active combat, payload shape and buyback idempotency
+  ---
+  duration_ms: 104.112584
+  type: 'test'
+  ...
+# Subtest: Blacksmith enhancement upgrades stats, renames the item, and persists through sell and repurchase
+ok 12 - Blacksmith enhancement upgrades stats, renames the item, and persists through sell and repurchase
+  ---
+  duration_ms: 107.030097
+  type: 'test'
+  ...
+# Subtest: Blacksmith failure spends gold but never destroys the item or lowers its enhancement level
+ok 13 - Blacksmith failure spends gold but never destroys the item or lowers its enhancement level
+  ---
+  duration_ms: 102.111092
+  type: 'test'
+  ...
+# Subtest: Equipment mutations preserve legitimate warrior resources before and after advancement
+ok 14 - Equipment mutations preserve legitimate warrior resources before and after advancement
+  ---
+  duration_ms: 142.93961
+  type: 'test'
+  ...
+# Subtest: Equipment mutations preserve legitimate mage resources before and after advancement
+ok 15 - Equipment mutations preserve legitimate mage resources before and after advancement
+  ---
+  duration_ms: 116.582546
+  type: 'test'
+  ...
+# Subtest: Equipment mutations preserve legitimate ranger resources before and after advancement
+ok 16 - Equipment mutations preserve legitimate ranger resources before and after advancement
+  ---
+  duration_ms: 111.157765
+  type: 'test'
+  ...
+# Subtest: Equipment mutations preserve legitimate assassin resources before and after advancement
+ok 17 - Equipment mutations preserve legitimate assassin resources before and after advancement
+  ---
+  duration_ms: 117.03987
+  type: 'test'
+  ...
+# Subtest: Equipment mutations preserve legitimate necromancer resources before and after advancement
+ok 18 - Equipment mutations preserve legitimate necromancer resources before and after advancement
+  ---
+  duration_ms: 110.603779
+  type: 'test'
+  ...
+# Subtest: Equipment mutations preserve legitimate paladin resources before and after advancement
+ok 19 - Equipment mutations preserve legitimate paladin resources before and after advancement
+  ---
+  duration_ms: 117.136483
+  type: 'test'
+  ...
+# (node:34302) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Dusahri example transfer Gold: 2215
+# Subtest: Dusahri weapon example: server quote transfers +6 to Legendary, returns legacy Ruby, auto-equips and charges once
+ok 20 - Dusahri weapon example: server quote transfers +6 to Legendary, returns legacy Ruby, auto-equips and charges once
+  ---
+  duration_ms: 144.018541
+  type: 'test'
+  ...
+# Subtest: Every equipment slot transfers exact +15 increments, returns ranked source gem, preserves destination gem and never grants free resources
+ok 21 - Every equipment slot transfers exact +15 increments, returns ranked source gem, preserves destination gem and never grants free resources
+  ---
+  duration_ms: 125.586115
+  type: 'test'
+  ...
+# Subtest: Transfer rejects wrong slot, equal rank, ownership, forged/stale quote, insufficient Gold and full gem stock atomically
+ok 22 - Transfer rejects wrong slot, equal rank, ownership, forged/stale quote, insufficient Gold and full gem stock atomically
+  ---
+  duration_ms: 121.922558
+  type: 'test'
+  ...
+# Subtest: Active combat blocks quote and confirmation; malformed stored rank is refused
+ok 23 - Active combat blocks quote and confirmation; malformed stored rank is refused
+  ---
+  duration_ms: 123.144358
+  type: 'test'
+  ...
+# Subtest: Transfer preserves actual paid equipment stars, target gem, source gem return and shard ledger; replay does not spend again
+ok 24 - Transfer preserves actual paid equipment stars, target gem, source gem return and shard ledger; replay does not spend again
+  ---
+  duration_ms: 114.962717
+  type: 'test'
+  ...
+# (node:34308) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real HTTP transfer preview and confirmation persist exact ranks after server mutation
+ok 25 - real HTTP transfer preview and confirmation persist exact ranks after server mutation
+  ---
+  duration_ms: 1751.617483
+  type: 'test'
+  ...
+# (node:34345) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Additive v46 migration preserves equipment, buyback, ranked gems, gold, and defaults old gear to zero stars
+ok 26 - Additive v46 migration preserves equipment, buyback, ranked gems, gold, and defaults old gear to zero stars
+  ---
+  duration_ms: 3.70837
+  type: 'test'
+  ...
+# Subtest: Gold cannot buy stars; only owned item, earned victory material, no active combat
+ok 27 - Gold cannot buy stars; only owned item, earned victory material, no active combat
+  ---
+  duration_ms: 1.648061
+  type: 'test'
+  ...
+# Subtest: All five guaranteed ranks, exact ledger costs and max cap; stale and duplicate requests never debit twice
+ok 28 - All five guaranteed ranks, exact ledger costs and max cap; stale and duplicate requests never debit twice
+  ---
+  duration_ms: 3.336611
+  type: 'test'
+  ...
+# Subtest: Rollback restores stars and shard balance together, and retry can settle once
+ok 29 - Rollback restores stars and shard balance together, and retry can settle once
+  ---
+  duration_ms: 1.362469
+  type: 'test'
+  ...
+# Subtest: Two items cannot overspend shared character shard balance, defeated and hunt rows earn nothing
+ok 30 - Two items cannot overspend shared character shard balance, defeated and hunt rows earn nothing
+  ---
+  duration_ms: 1.04405
+  type: 'test'
+  ...
+# Subtest: Star bonuses add independently to enhanced and socketed values without mutating base stats
+ok 31 - Star bonuses add independently to enhanced and socketed values without mutating base stats
+  ---
+  duration_ms: 1.13253
+  type: 'test'
+  ...
+# Subtest: Persisted rank and ledger survive reopen; removing item does not refund shards, character deletion cascades ledger
+ok 32 - Persisted rank and ledger survive reopen; removing item does not refund shards, character deletion cascades ledger
+  ---
+  duration_ms: 28.037992
+  type: 'test'
+  ...
+# Subtest: Source integrates stars in stat aggregation and sale/repurchase, not enhancement or gem mutation; API uses existing receipt transaction
+ok 33 - Source integrates stars in stat aggregation and sale/repurchase, not enhancement or gem mutation; API uses existing receipt transaction
+  ---
+  duration_ms: 4.728495
+  type: 'test'
+  ...
+# (node:34356) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real HTTP star ascension, replay, equipped stats, and buyback persistence
+ok 34 - real HTTP star ascension, replay, equipped stats, and buyback persistence
+  ---
+  duration_ms: 1572.536253
+  type: 'test'
+  ...
+# Subtest: All 90 enhancement prices: starter unchanged, subsequent reductions, strictly increasing cost and rarity; odds unchanged
+ok 35 - All 90 enhancement prices: starter unchanged, subsequent reductions, strictly increasing cost and rarity; odds unchanged
+  ---
+  duration_ms: 2.079888
+  type: 'test'
+  ...
+# Subtest: Legendary full set expected cost matches affordability targets without changing chance
+ok 36 - Legendary full set expected cost matches affordability targets without changing chance
+  ---
+  duration_ms: 0.20354
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2546.782959

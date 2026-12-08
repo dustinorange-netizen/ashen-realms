@@ -1,0 +1,4 @@
+ASHEN REALMS — Stage 09.6I, v0.9.5-map.13 / schema 30
+Cumulative overlay: Stage 09.6H + HF1 + HF2 + aura update. Intermediate development checkpoint. No installation requested yet.
+When instructed to install: stop server, back up game/data, extract at repository root, run npm.cmd test from game, start only on success; Ctrl+F5 browser. Never run db:init.
+No saved player data included.

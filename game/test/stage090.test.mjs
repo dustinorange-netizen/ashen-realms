@@ -28,13 +28,12 @@ test('schema 10 → 11 preserves all saved rows including old victories, active 
   db.exec(`INSERT INTO combat_encounters(id,start_request_id,character_id,enemy_id,enemy_name,enemy_level,enemy_health,enemy_max_health,enemy_attack,enemy_defense,enemy_evasion,xp_reward,gold_reward,status,turn,last_events,hunt_id) VALUES ('active-hunt','hunt-request','hero','briarhorn_stag','Briarhorn Stag',7,25,100,10,3,0.1,30,20,'active',2,'["hunt in progress"]','contract_briarhorn_stag')`);
   const tables=['accounts','characters','credentials','sessions','character_items','character_equipment','equipment_buyback','combat_request_receipts','equipment_request_receipts','combat_encounters'];
   const normalize=(table,rows)=>rows.map(row=>{
-    if(table==='character_items'&&!Object.hasOwn(row,'enhancement_level'))return Object.assign(Object.create(null),row,{enhancement_level:0});
-    if(table==='equipment_buyback'&&!Object.hasOwn(row,'enhancement_level'))return Object.assign(Object.create(null),row,{enhancement_level:0});
+    if(table==='character_items'||table==='equipment_buyback')return Object.assign(Object.create(null),{enhancement_level:0,gem_id:null,ascension_stars:0},row);
     return row;
   });
   const snapshot=()=>Object.fromEntries(tables.map(t=>[t,normalize(t,db.prepare(`SELECT * FROM ${t} ORDER BY rowid`).all())]));
   const before=snapshot();db.close();db=openDatabase(path);
-  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);
+  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,46);
   assert.deepEqual(snapshot(),before);
   const state=towerSnapshot(db,'hero',eligible);assert.equal(state.highestCleared,10);assert.equal(state.nextFloor,11);assert.equal(state.chapters[0].completed,10);assert.equal(state.chapters[1].completed,0);
   assert.equal(grantTowerFloorReward(db,'hero',10),null,'sold historical reward remains consumed');
@@ -46,10 +45,10 @@ test('schema 10 → 11 preserves all saved rows including old victories, active 
  }finally{try{db?.close()}catch{}rmSync(dir,{recursive:true,force:true});}
 });
 test('Hollow Sanctum chapter, reward slots and local temporary artwork are complete',()=>{
- assert.deepEqual(towerChapters.map(c=>[c.first,c.last]),[[1,10],[11,25]]);
- const next=towerFloors.slice(10);assert.equal(next.length,15);assert.equal(new Set(next.map(f=>f.id)).size,15);
+ assert.deepEqual(towerChapters.map(c=>[c.first,c.last]),[[1,10],[11,25],[26,30],[31,35],[36,40],[41,45],[46,50]]);
+ const next=towerFloors.slice(10,25);assert.equal(next.length,15);assert.equal(new Set(next.map(f=>f.id)).size,15);
  assert.deepEqual(next.filter(f=>f.role==='elite').map(f=>f.floor),[15,20,24]);assert.equal(next.at(-1).role,'boss');
- const rewards=Object.entries(towerFloorRewards).filter(([f])=>Number(f)>10).map(([,r])=>r);
+ const rewards=Object.entries(towerFloorRewards).filter(([f])=>Number(f)>10&&Number(f)<=25).map(([,r])=>r);
  assert.deepEqual(rewards.map(r=>r.slot).sort(),['armor','boots','helmet','necklace','ring','weapon']);
  const server=read('src/server.mjs'),app=read('public/app.js');
  for(const f of next){const asset=`mob-${f.id}-placeholder.svg`;assert.match(read('public/art/'+asset),/TEMPORARY ART/);assert.ok(server.includes('/art/'+asset));assert.ok(app.includes(f.id));}

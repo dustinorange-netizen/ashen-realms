@@ -1,0 +1,66 @@
+TAP version 13
+# (node:39288) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Six distinct advancement-only techniques have rank-only costs, no branch gate, and bounded progression
+ok 1 - Six distinct advancement-only techniques have rank-only costs, no branch gate, and bounded progression
+  ---
+  duration_ms: 1.245231
+  type: 'test'
+  ...
+# Subtest: Authenticated casts require an earned matching promotion, expose actual hit chance, consume Mana, and apply class-specific effects and independent cooldowns
+ok 2 - Authenticated casts require an earned matching promotion, expose actual hit chance, consume Mana, and apply class-specific effects and independent cooldowns
+  ---
+  duration_ms: 193.006652
+  type: 'test'
+  ...
+# Subtest: Misses grant no healing, Mana refund or guard; failed foreign and insufficient Mana actions do not mutate combat
+ok 3 - Misses grant no healing, Mana refund or guard; failed foreign and insufficient Mana actions do not mutate combat
+  ---
+  duration_ms: 84.383308
+  type: 'test'
+  ...
+# Subtest: Finishing a foe with Soul Requiem cannot heal for overkill damage and does not duplicate victory rewards
+ok 4 - Finishing a foe with Soul Requiem cannot heal for overkill damage and does not duplicate victory rewards
+  ---
+  duration_ms: 60.098163
+  type: 'test'
+  ...
+# Subtest: Advanced abilities route to existing class combat FX, display in hotbar, skill tree, and history
+ok 5 - Advanced abilities route to existing class combat FX, display in hotbar, skill tree, and history
+  ---
+  duration_ms: 5.006222
+  type: 'test'
+  ...
+# Subtest: New promotions record their exclusive ability and later rank milestones; historical promotion stays unique
+ok 6 - New promotions record their exclusive ability and later rank milestones; historical promotion stays unique
+  ---
+  duration_ms: 50.596576
+  type: 'test'
+  ...
+# Subtest: Each exclusive ability has dedicated canonical icon; skill tree, detail and hotbar use same route
+ok 7 - Each exclusive ability has dedicated canonical icon; skill tree, detail and hotbar use same route
+  ---
+  duration_ms: 4.26678
+  type: 'test'
+  ...
+# Subtest: Winter Sovereign signet art is stable through enhancement and buyback, legacy armor retains its own art
+ok 8 - Winter Sovereign signet art is stable through enhancement and buyback, legacy armor retains its own art
+  ---
+  duration_ms: 1.660902
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all seven Ascendant assets with correct MIME and exact bytes
+ok 9 - Live HTTP serves all seven Ascendant assets with correct MIME and exact bytes
+  ---
+  duration_ms: 789.629031
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 864.295589

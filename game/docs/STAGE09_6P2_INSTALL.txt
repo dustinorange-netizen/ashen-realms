@@ -1,0 +1,1 @@
+Intermediate cumulative checkpoint. No installation requested. Original repository required. Stop server, back up game/data, extract at repository root, cd game, npm.cmd test; start only on pass. Never db:init. Version 0.9.5-map.22; schema 35.

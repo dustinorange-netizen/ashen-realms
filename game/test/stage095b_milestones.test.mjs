@@ -11,7 +11,7 @@ import {savedCharacterView} from '../src/characters.mjs';
 import {journalSnapshot} from '../src/journal.mjs';
 test('Schema 16 upgrades additively, no fabricated history, rare reward history survives restart and older accomplishments are not reannounced',()=>{
  const dir=mkdtempSync(join(tmpdir(),'ashen-milestone-')),path=join(dir,'old.sqlite');let db;
- try{db=new DatabaseSync(path);for(const file of readdirSync(new URL('../migrations/',import.meta.url)).filter(f=>f.endsWith('.sql')&&!f.startsWith('017')&&!f.startsWith('018')&&!f.startsWith('019')).sort())db.exec(readFileSync(new URL('../migrations/'+file,import.meta.url),'utf8'));
+ try{db=new DatabaseSync(path);for(const file of readdirSync(new URL('../migrations/',import.meta.url)).filter(f=>f.endsWith('.sql')&&!f.startsWith('017')&&!f.startsWith('018')&&!f.startsWith('019')&&!f.startsWith('020')&&!f.startsWith('021')&&!f.startsWith('022')&&!f.startsWith('023')&&!f.startsWith('024')&&!f.startsWith('025')&&Number(f.slice(0,3))<=25).sort())db.exec(readFileSync(new URL('../migrations/'+file,import.meta.url),'utf8'));
  db.exec("INSERT INTO accounts(id) VALUES ('a'); INSERT INTO characters(id,account_id,name,class_id,level,xp,gold) VALUES ('h','a','Veteran','mage',31,42,88)");
  const old=db.prepare('SELECT * FROM characters').get();db.close();db=openDatabase(path);assert.deepEqual(db.prepare('SELECT * FROM characters').get(),old);assert.deepEqual(milestoneHistory(db,'h'),[]);
  const hero=savedCharacterView(db,old),previousAchievements=journalSnapshot(db,hero).achievements;

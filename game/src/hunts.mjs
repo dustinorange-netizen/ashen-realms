@@ -15,16 +15,38 @@ export const huntContracts = Object.freeze(definitions.map(definition=>{
   return Object.freeze({...definition,enemy});
 }));
 
-export function huntSnapshot(expanded,encounter=null){
+export const huntDifficulties=Object.freeze(['normal','hard','elite']);
+export function scaledHuntEnemy(contract,heroLevel,difficulty='normal'){
+ if(!huntDifficulties.includes(difficulty))throw new Error('Invalid hunt difficulty');
+ const base=contract.enemy,level=Math.max(base.level,Math.min(100,Math.max(1,heroLevel)+({normal:-5,hard:0,elite:5}[difficulty])));
+ if(level===base.level)return {...base};
+ const multiplier={normal:1,hard:1.10,elite:1.25}[difficulty];
+ // Preserve identity, evasion and native low-level encounters. Use absolute target-level curves rather than multiplying starter stats exponentially.
+ // Ramp up farming rewards between hero levels 20 and 60; preserve starter rewards.
+ const hero=Math.max(1,Math.min(100,heroLevel)),ramp=Math.max(0,Math.min(1,(hero-20)/40));
+ const oldGold=10+7*level;
+ // At full ramp normal victories cover two same-level health potions plus 4 gold per hero level.
+ const sustainableGold=90+20*hero;
+ // Early-game supplement: rise from level 6 to 20, hold through 30,
+ // then taper into the established late-game reward curve by level 60.
+ const early=Math.max(0,Math.min(1,(hero-6)/14,(60-hero)/30));
+ const xp=Math.round((30+(26+44*ramp)*level)*multiplier*(1+0.8*early));
+ const gold=Math.round((oldGold+ramp*Math.max(0,sustainableGold-oldGold))*multiplier*(1+0.65*early));
+ return {...base,level,health:Math.max(base.health,Math.round((80+.8*level*level)*multiplier)),attack:Math.max(base.attack,Math.round((10+2.4*level)*multiplier)),defense:Math.max(base.defense,Math.round(.85*level)),xp:Math.max(base.xp,xp),gold:Math.max(base.gold,gold)};
+}
+export function huntSnapshot(expanded,encounter=null,heroLevel=1){
   return huntContracts.map(contract=>{
     const area=expanded.areas.find(candidate=>candidate.id===contract.areaId);
     const active=encounter?.status==='active'&&encounter.hunt_id===contract.id;
+    const tiers=huntDifficulties.map(id=>{const e=scaledHuntEnemy(contract,heroLevel,id);return {id,level:e.level,maxHealth:e.health,xpReward:e.xp,goldReward:e.gold};});
+    const normal=tiers[0];
     return {
+      tiers,
       id:contract.id,title:contract.title,brief:contract.brief,
       areaId:contract.areaId,regionName:area?.name??contract.areaId,
       enemyId:contract.enemyId,name:contract.enemy.name,description:contract.enemy.description,
-      level:contract.enemy.level,maxHealth:contract.enemy.health,
-      xpReward:contract.enemy.xp,goldReward:contract.enemy.gold,
+      level:normal.level,maxHealth:normal.maxHealth,
+      xpReward:normal.xpReward,goldReward:normal.goldReward,
       status:active?'active':area&&area.status!=='locked'?'available':'locked',
       artStatus:contract.enemy.artStatus,placeholderArt:contract.enemy.artStatus==='placeholder'
     };

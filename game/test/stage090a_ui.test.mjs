@@ -43,11 +43,11 @@ test('Blacksmith UI and Tower reward thumbnails are wired into the camp and vict
  assert.ok(css.includes('.blacksmith-item'));
 });
 
-test('Camp art is capped by viewport height with full artwork and mobile fallback; all destinations remain',()=>{
- assert.match(css,/\.camp-visual-map\{width:min\(100%,720px,72vh\)/);
- assert.match(css,/\.camp-map-art\{object-fit:contain;\}/);
+test('Expanded camp uses full artwork, uncropped normalized hotspots and a collapsible fallback; all destinations remain',()=>{
+ assert.match(css,/\.camp-visual-map\{width:100%;aspect-ratio:auto;max-width:none/);
+ assert.match(css,/\.camp-map-art\{display:block;width:100%;height:auto;aspect-ratio:1672\/941;object-fit:contain/);
  assert.match(css,/@media\(max-width:760px\)\{\.camp-visual-map,\.camp-map-links\{width:100%;\}/);
- assert.ok(app.includes("['blacksmith','Blacksmith','Enhance equipment',57,69]"));
- assert.match(app,/Failure spends Gold but keeps your item and current level/);
+ assert.ok(app.includes("['blacksmith','Blacksmith','Enhance equipment',66,76]"));
+ assert.match(app,/camp-accessible-links/);assert.match(app,/ashen-camp-expanded\.webp/);assert.match(app,/Failure spends Gold but keeps your item and current level/);
  assert.match(app,/blacksmith-result/);
 });

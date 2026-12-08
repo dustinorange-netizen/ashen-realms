@@ -1,0 +1,1 @@
+Cumulative overlay from skills.5 (including CRLF hotfix). Stop server; privately back up game/data. Extract at repository root, not game/. Verify package version 0.9.5-skills.14; cd game; npm.cmd test (306 expected); npm.cmd start; Ctrl+F5. Never db:init. Optional shortcuts OFF by default; enable in hotbar. No schema or save changes.

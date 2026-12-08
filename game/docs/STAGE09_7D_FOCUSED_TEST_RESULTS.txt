@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: Every canonical pendant has distinct identity-based transparent artwork and preserves slot fallback
+ok 1 - Every canonical pendant has distinct identity-based transparent artwork and preserves slot fallback
+  ---
+  duration_ms: 3.062678
+  type: 'test'
+  ...
+# Subtest: Pendant Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+ok 2 - Pendant Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+  ---
+  duration_ms: 1.017036
+  type: 'test'
+  ...
+# Subtest: Citadel first-clear rewards have distinct identity-based artwork in all equipment views
+ok 3 - Citadel first-clear rewards have distinct identity-based artwork in all equipment views
+  ---
+  duration_ms: 2.420822
+  type: 'test'
+  ...
+# (node:11610) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Schema 40 to 41 preserves all existing save rows, active floor 45, cooldowns and daily records on repeated opens
+ok 4 - Schema 40 to 41 preserves all existing save rows, active floor 45, cooldowns and daily records on repeated opens
+  ---
+  duration_ms: 1401.694357
+  type: 'test'
+  ...
+# Subtest: Eternal Summit progression preserves existing floor rewards, unlocks on victories without promotion and prohibits duplicate milestone rewards
+ok 5 - Eternal Summit progression preserves existing floor rewards, unlocks on victories without promotion and prohibits duplicate milestone rewards
+  ---
+  duration_ms: 111.290762
+  type: 'test'
+  ...
+# Subtest: Eternal Summit boots and weapon dominate earlier obtainable items at equal enhancement; fallback art resolves
+ok 6 - Eternal Summit boots and weapon dominate earlier obtainable items at equal enhancement; fallback art resolves
+  ---
+  duration_ms: 9.639411
+  type: 'test'
+  ...
+# Subtest: Eternal Summit collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+ok 7 - Eternal Summit collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+  ---
+  duration_ms: 7.122108
+  type: 'test'
+  ...
+# Subtest: Eternal Striders and Monarch’s Legacy illustrations follow stable item identities in equipment, inventory, reward and buyback views
+ok 8 - Eternal Striders and Monarch’s Legacy illustrations follow stable item identities in equipment, inventory, reward and buyback views
+  ---
+  duration_ms: 6.333954
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all twelve Eternal Summit assets with correct MIME and exact bytes
+ok 9 - Live HTTP serves all twelve Eternal Summit assets with correct MIME and exact bytes
+  ---
+  duration_ms: 1209.424136
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1625.901557

@@ -1,0 +1,1 @@
+Cumulative development overlay; requires original source and historical base artwork. Windows validation pending. For the next Windows playtest: stop server, back up game/data outside the game directory, extract ZIP at repository root to overlay game/, npm.cmd test from game, launch only if successful. Schema 35; never db:init or overwrite game/data. This ZIP has no game/data.

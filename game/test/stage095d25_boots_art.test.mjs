@@ -36,3 +36,14 @@ test('Boots Tower snapshot includes stable reward identities without changing re
  assert.equal(state.floors.length,towerFloors.length);
  for(const fragment of ["'sidebar-equipment-art-frame',item)","'inventory-item-art-frame',item)","'camp-detail-art',item)","'tower-reward-art-frame',reward)"])assert.ok(app.includes(fragment));
 });
+
+test('Glacier reward art uses stable item IDs in inventory, equip, buyback and reward previews',()=>{
+ for(const [id,slot,file] of [['frontier_rimeclad_striders','boots','gear-rimeclad-striders.webp'],['frontier_tyrant_edge','weapon','gear-glacier-tyrant-edge.webp']]){
+ const path='/art/'+file,b=read('public'+path);assert.equal(b.toString('ascii',8,12),'WEBP');assert.ok(b.includes(Buffer.from('ALPH'))||b.includes(Buffer.from('VP8L')));
+ for(const variant of [{itemId:id,slot,name:'Reward'},{itemId:id,slot,instanceId:'item',name:'+15 reward'},{itemId:id,slot,buybackId:'sold',name:'Reward'}]){
+ for(const frame of ['sidebar-equipment-art-frame','inventory-item-art-frame','camp-detail-art']){const img=equipmentArt(slot,variant.name,frame,variant).children[0];assert.equal(img.src,path);assert.equal(img.fallback,`/art/gear-${slot}-premium.webp`);}
+ assert.equal(towerRewardPreview({...variant,rarity:'epic',bonuses:{}},true).children[0].children[0].src,path);
+ }
+ assert.equal(equipmentArt('ring','Wrong slot','frame',{itemId:id}).children[0].src,'/art/gear-ring-premium.webp');
+ }
+});

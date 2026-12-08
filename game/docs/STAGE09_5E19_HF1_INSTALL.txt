@@ -1,0 +1,1 @@
+Target: skills.19. Stop server, privately back up current game/data; overlay game folder at repository root; npm.cmd test then npm.cmd start; Ctrl+F5. Expected version 0.9.5-skills.19-hf1. No data or migration included. Check Gold and item rank before any further spend. Home verification pending.

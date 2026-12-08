@@ -1,0 +1,48 @@
+TAP version 13
+# (node:37528) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Six distinct advancement-only techniques have rank-only costs, no branch gate, and bounded progression
+ok 1 - Six distinct advancement-only techniques have rank-only costs, no branch gate, and bounded progression
+  ---
+  duration_ms: 1.1535
+  type: 'test'
+  ...
+# Subtest: Authenticated casts require an earned matching promotion, expose actual hit chance, consume Mana, and apply class-specific effects and independent cooldowns
+ok 2 - Authenticated casts require an earned matching promotion, expose actual hit chance, consume Mana, and apply class-specific effects and independent cooldowns
+  ---
+  duration_ms: 152.87385
+  type: 'test'
+  ...
+# Subtest: Misses grant no healing, Mana refund or guard; failed foreign and insufficient Mana actions do not mutate combat
+ok 3 - Misses grant no healing, Mana refund or guard; failed foreign and insufficient Mana actions do not mutate combat
+  ---
+  duration_ms: 81.440241
+  type: 'test'
+  ...
+# Subtest: Finishing a foe with Soul Requiem cannot heal for overkill damage and does not duplicate victory rewards
+ok 4 - Finishing a foe with Soul Requiem cannot heal for overkill damage and does not duplicate victory rewards
+  ---
+  duration_ms: 60.535764
+  type: 'test'
+  ...
+# Subtest: Advanced abilities route to existing class combat FX, display in hotbar, skill tree, and history
+ok 5 - Advanced abilities route to existing class combat FX, display in hotbar, skill tree, and history
+  ---
+  duration_ms: 3.729389
+  type: 'test'
+  ...
+# Subtest: New promotions record their exclusive ability and later rank milestones; historical promotion stays unique
+ok 6 - New promotions record their exclusive ability and later rank milestones; historical promotion stays unique
+  ---
+  duration_ms: 53.570355
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 437.113878

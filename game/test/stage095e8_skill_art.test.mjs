@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {runInNewContext} from 'node:vm';
+import {skillSnapshot} from '../src/skills.mjs';
+import {classAbility,secondaryAbility,offensiveAbility} from '../src/progression.mjs';
+import {openDatabase} from '../src/db.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url));
+const source=read('public/app.js').toString(),server=read('src/server.mjs').toString();
+const node=(tag,text,cls)=>({tag,text,cls,children:[],append(...x){this.children.push(...x);},replaceChildren(){this.children=[];},setAttribute(k,v){this[k]=v;},showModal(){this.open=true;},close(){this.open=false;}});
+const render=runInNewContext(source.slice(source.indexOf('function renderSkillTree('),source.indexOf('function renderAdventureTabs('))+'\nrenderSkillTree',{node,image:(src,alt,cls)=>({...node('img',alt,cls),src}),profileArtPath:()=>'/portrait',romanRank:n=>['','I','II','III','IV','V','VI'][n],makeButton:(text,handler,cls)=>({...node('button',text,cls),handler}),window:{confirm:()=>false}});
+const flat=x=>[x,...x.children.flatMap(flat)];
+test('All six classes have fifty-four unique allowlisted illustrated skill nodes and matching detail assets',()=>{const db=openDatabase(':memory:');try{db.exec("INSERT INTO accounts(id) VALUES ('a')");const hashes=new Set();for(const cls of ['assassin','warrior','mage','ranger','necromancer','paladin']){db.prepare('INSERT INTO characters(id,account_id,name,class_id,level,health,mana,gold,xp) VALUES (?,?,?,?,32,100,100,0,0)').run(cls,'a','Hero_'+cls,cls);const h=db.prepare('SELECT * FROM characters WHERE id=?').get(cls),skills=skillSnapshot(db,h);const all=flat(render({}, {character:{id:cls,classId:cls,className:cls},skills,ability:classAbility(cls,32),secondaryAbility:secondaryAbility(cls,32,skills),offensiveAbility:offensiveAbility(cls,32,skills)}));const buttons=all.filter(x=>x.cls==='skill-orb'||x.cls==='skill-orb skill-active-orb');assert.equal(buttons.length,9);const paths=buttons.map(b=>b.children.find(x=>x.cls==='skill-node-art')?.src);assert.deepEqual(paths,[...skills.branches.flatMap(b=>b.nodes.map(n=>'/art/skill-'+n.id+'.webp')),`/art/skill-${cls}_primary.webp`,`/art/skill-${cls}_tactical.webp`,`/art/skill-${cls}_offensive.webp`]);for(const [i,path] of paths.entries()){const file=read('public'+path);assert.equal(file.toString('ascii',0,4),'RIFF');assert.equal(file.toString('ascii',8,12),'WEBP');assert.ok(file.length>1000);assert.ok(server.includes(`'${path}': asset('${path.slice(1)}','image/webp')`));hashes.add(createHash('sha256').update(file).digest('hex'));buttons[i].handler();const dialog=all.find(x=>x.tag==='dialog');assert.equal(flat(dialog).find(x=>x.cls==='skill-detail-art').src,path);dialog.close();}}assert.equal(hashes.size,54);}finally{db.close();}});

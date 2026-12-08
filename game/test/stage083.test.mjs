@@ -86,7 +86,7 @@ test('expanded-area monsters unlock strictly one at a time; guardian remains fif
  assert.equal((await overview(call,c)).expanded.areas[0].status,'cleared');
 }));
 
-test('Trial Tower unlocks after three regions, has 25 sequential unique floors and grants tower-only gear once',()=>fixture(async({db,call})=>{
+test('Trial Tower unlocks after three regions, has 40 sequential unique floors and grants tower-only gear once',()=>fixture(async({db,call})=>{
  const c=await makeCharacter(call,'TowerClimber');await completePrologue(db,call,c);
  let state=await overview(call,c);
  assert.equal(state.tower.eligible,false);
@@ -94,12 +94,12 @@ test('Trial Tower unlocks after three regions, has 25 sequential unique floors a
  assert.equal(locked.status,409);assert.equal((await locked.json()).error,'tower_locked');
  for(const area of expandedAreas.slice(0,3))await clearArea(db,call,c,area);
  state=await overview(call,c);
- assert.equal(state.tower.eligible,true);assert.equal(state.tower.total,25);assert.equal(state.tower.nextFloor,1);
+ assert.equal(state.tower.eligible,true);assert.equal(state.tower.total,50);assert.equal(state.tower.nextFloor,1);
  assert.deepEqual(state.tower.floors.slice(0,3).map(x=>x.status),['available','locked','locked']);
  const skip=await call('/api/combat/start',{characterId:c.id,towerFloor:2,requestId:rid()});
  assert.equal(skip.status,409);assert.equal((await skip.json()).error,'tower_floor_locked');
- for(let floor=1;floor<=25;floor++){
-  if(floor===10||floor===15||floor===24){const skipped=await call('/api/combat/start',{characterId:c.id,towerFloor:floor+1,requestId:rid()});assert.equal(skipped.status,409);}
+ for(let floor=1;floor<=50;floor++){
+  if(floor===10||floor===15||floor===24||floor===25||floor===29||floor===40||floor===44||floor===45||floor===49){const skipped=await call('/api/combat/start',{characterId:c.id,towerFloor:floor+1,requestId:rid()});assert.equal(skipped.status,409);}
   db.prepare('UPDATE characters SET health=5000,mana=3000 WHERE id=?').run(c.id);
   const start=await call('/api/combat/start',{characterId:c.id,towerFloor:floor,requestId:rid()});
   assert.equal(start.status,201,await start.clone().text());
@@ -119,7 +119,7 @@ test('Trial Tower unlocks after three regions, has 25 sequential unique floors a
   }
  }
  state=await overview(call,c);
- assert.equal(state.tower.highestCleared,25);assert.equal(state.tower.nextFloor,null);
+ assert.equal(state.tower.highestCleared,50);assert.equal(state.tower.nextFloor,null);
  assert.equal(state.expanded.mainCampaignContinues,true);
  const replay=await call('/api/combat/start',{characterId:c.id,towerFloor:3,requestId:rid()});assert.equal(replay.status,201);
  const replayEncounter=(await replay.json()).encounter;
@@ -129,7 +129,7 @@ test('Trial Tower unlocks after three regions, has 25 sequential unique floors a
  assert.equal(repeated.reward.xp,0);assert.equal(repeated.encounter.xpReward,0);
  assert.deepEqual({...db.prepare('SELECT level,xp,gold FROM characters WHERE id=?').get(c.id)},{...before,gold:before.gold+towerFloors[2].gold});
  assert.equal(repeated.towerReward,undefined);
- assert.equal(db.prepare("SELECT count(*) AS n FROM character_items WHERE character_id=? AND source='trial_tower'").get(c.id).n,10);
+ assert.equal(db.prepare("SELECT count(*) AS n FROM character_items WHERE character_id=? AND source='trial_tower'").get(c.id).n,18);
 }));
 
 test('selling a first-clear Tower reward cannot regenerate it by replaying the floor',()=>fixture(async({db,call})=>{
@@ -160,11 +160,11 @@ test('selling a first-clear Tower reward cannot regenerate it by replaying the f
  assert.equal(db.prepare('SELECT count(*) AS n FROM equipment_buyback WHERE character_id=? AND item_id=?').get(c.id,itemId).n,0);
 }));
 
-test('Trial Tower catalog contains 25 distinct floors, elite floor five and boss floor ten',()=>{
- assert.equal(towerFloors.length,25);assert.equal(new Set(towerFloors.map(x=>x.id)).size,25);
+test('Trial Tower catalog contains 50 distinct floors, elite floor five and boss floor ten',()=>{
+ assert.equal(towerFloors.length,50);assert.equal(new Set(towerFloors.map(x=>x.id)).size,50);
  assert.equal(towerFloors[4].role,'elite');assert.equal(towerFloors[9].role,'boss');
  assert.ok(towerFloors.every((f,i)=>f.floor===i+1&&f.level>=11&&f.health>0&&f.attack>0));
- assert.deepEqual(Object.keys(towerFloorRewards).map(Number).sort((a,b)=>a-b),[3,5,7,10,12,15,17,20,22,25]);
+ assert.deepEqual(Object.keys(towerFloorRewards).map(Number).sort((a,b)=>a-b),[3,5,7,10,12,15,17,20,22,25,28,30,35,38,40,45,48,50]);
  assert.ok(towerFloorRewards[10].rarity==='epic');
 });
 
@@ -213,7 +213,7 @@ test('schema 7 to 9 migrations preserve existing characters, gear, equipped slot
   db.exec("INSERT INTO combat_encounters(id,start_request_id,character_id,enemy_id,enemy_name,enemy_level,enemy_health,enemy_max_health,enemy_attack,enemy_defense,enemy_evasion,xp_reward,gold_reward,status,turn,last_events,route_node,area_id) VALUES ('active-fight','active-request','hero','mire_slime','Mire Slime',2,40,40,9,1,0.1,40,12,'active',0,'[]',NULL,NULL)");
   db.exec("INSERT INTO combat_request_receipts(request_id,account_id,payload_hash,status_code,response_json) VALUES ('receipt','legacy',printf('%064d',0),200,'{}')");
   db.close();db=openDatabase(path);
-  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);
+  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,46);
   assert.equal(db.prepare("SELECT name,level,xp,gold,health,mana FROM characters WHERE id='hero'").get().gold,1237);
   assert.equal(db.prepare("SELECT count(*) AS n FROM character_items WHERE id='item'").get().n,1);
   assert.equal(db.prepare("SELECT count(*) AS n FROM character_equipment WHERE character_id='hero' AND slot='weapon'").get().n,1);
@@ -323,27 +323,106 @@ test('Tower XP is first-victory only per character and floor, including legacy i
 }));
 
 
-test('Frontier enforces completion, level gates, sequence, ownership and permanent first-clear gear',()=>fixture(async({db,call,other})=>{
+test('Frontier enforces completion, level-independent sequence, ownership and permanent first-clear gear',()=>fixture(async({db,call,other})=>{
  const {frontierAreas}=await import('../src/frontier.mjs'),area=frontierAreas[0];
  const c=await makeCharacter(call,'FrontierHero');
  const start=async(i,token)=>call('/api/combat/start',{characterId:c.id,areaId:area.id,enemyId:area.enemies[i].id,requestId:rid()},token);
  assert.equal((await start(0)).status,409);
  await completePrologue(db,call,c);for(const a of expandedAreas)await clearArea(db,call,c,a);
  db.prepare('UPDATE characters SET level=21,xp=0,health=1000,mana=1000 WHERE id=?').run(c.id);
- assert.equal((await start(0)).status,409);assert.equal((await overview(call,c)).expanded.beyond.eligible,false);
- db.prepare('UPDATE characters SET level=22,xp=0 WHERE id=?').run(c.id);
  assert.equal((await overview(call,c)).expanded.beyond.eligible,true);assert.equal((await start(1)).status,409);assert.equal((await start(0,other)).status,404);
  for(let i=0;i<5;i++){
-  const enemy=area.enemies[i];db.prepare('UPDATE characters SET level=?,xp=0,health=1000,mana=1000 WHERE id=?').run(enemy.minLevel,c.id);
+  db.prepare('UPDATE characters SET level=?,xp=0,health=1000,mana=1000 WHERE id=?').run(21,c.id);
   const response=await start(i);assert.equal(response.status,201,await response.clone().text());
   const result=await winEncounter(db,call,c,(await response.json()).encounter);assert.equal(result.encounter.status,'victory');
   assert.equal(Boolean(result.frontierReward),i===2||i===4);
-  if(i<4){assert.equal((await start(i+1)).status,409);}
+  if(i<4){assert.equal((await overview(call,c)).expanded.beyond.areas[0].enemies[i+1].status,'available');if(i<3)assert.equal((await start(i+2)).status,409);}
  }
  let state=(await overview(call,c));assert.equal(state.expanded.beyond.completed,1);assert.equal(state.expanded.completed,5);
  const drop=state.equipment.inventory.find(x=>x.itemId==='frontier_regent_bulwark');assert.ok(drop);
  const sold=await call('/api/equipment/sell',{characterId:c.id,itemInstanceId:drop.instanceId,requestId:rid()});assert.equal(sold.status,200);
  const replay=await start(4);assert.equal(replay.status,201);const result=await winEncounter(db,call,c,(await replay.json()).encounter);assert.equal(result.frontierReward,undefined);
  state=await overview(call,c);assert.ok(!state.equipment.inventory.some(x=>x.itemId===drop.itemId));assert.ok(state.equipment.buyback.some(x=>x.itemId===drop.itemId));
+ assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
+}));
+
+// Stage 09.6B: real authenticated starts/actions, deterministic HP fixture for progression (not balance).
+test('Shattered Glacier gates, rewards, replay and character isolation',()=>fixture(async({db,call,other})=>{
+ const {frontierAreas}=await import('../src/frontier.mjs');const [pass,glacier]=frontierAreas;
+ const c=await makeCharacter(call,'GlacierHero');await completePrologue(db,call,c);
+ for(const a of expandedAreas)await clearArea(db,call,c,a);
+ db.prepare('UPDATE characters SET level=50,xp=0,health=5000,mana=3000 WHERE id=?').run(c.id);
+ const start=(i,session)=>call('/api/combat/start',{characterId:c.id,areaId:glacier.id,enemyId:glacier.enemies[i].id,requestId:rid()},session);
+ assert.equal((await start(0)).status,409);await clearArea(db,call,c,pass);
+ db.prepare('UPDATE characters SET level=31,xp=0,health=5000,mana=3000 WHERE id=?').run(c.id);assert.equal((await overview(call,c)).expanded.beyond.areas[1].status,'available');assert.equal((await start(1)).status,409);assert.equal((await start(0,other)).status,404);
+ for(let i=0;i<5;i++){
+  db.prepare('UPDATE characters SET level=?,xp=0,health=5000,mana=3000 WHERE id=?').run(31,c.id);
+  const r=await start(i);assert.equal(r.status,201,await r.clone().text());const e=(await r.json()).encounter;
+  const result=await winEncounter(db,call,c,e);assert.equal(result.encounter.status,'victory');assert.equal(Boolean(result.frontierReward),[2,4].includes(i));
+  if(i<4){assert.equal((await overview(call,c)).expanded.beyond.areas[1].enemies[i+1].status,'available');if(i<3)assert.equal((await start(i+2)).status,409);}
+ }
+ let state=await overview(call,c);assert.equal(state.expanded.beyond.completed,2);assert.equal(state.expanded.beyond.route[3].status,'available');assert.equal(state.expanded.beyond.route[2].playable,false);assert.equal(state.expanded.beyond.route.find(n=>n.id==='demon_trials').playable,false);
+ const drop=state.equipment.inventory.find(x=>x.itemId==='frontier_tyrant_edge');assert.ok(drop);
+ assert.equal((await call('/api/equipment/sell',{characterId:c.id,itemInstanceId:drop.instanceId,requestId:rid()})).status,200);
+ const replay=await start(4);assert.equal(replay.status,201);assert.equal((await winEncounter(db,call,c,(await replay.json()).encounter)).frontierReward,undefined);
+ const sibling=await makeCharacter(call,'GlacierSibling');assert.equal((await overview(call,sibling)).expanded.beyond.areas[1].completed,0);
+ assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
+}));
+
+test('Schema 25 upgrade retains active encounters, potion use, cooldowns, gear and history byte-for-value',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ashen-glacier-')),path=join(dir,'save.sqlite');let db;
+ try{db=new DatabaseSync(path);db.exec('PRAGMA foreign_keys=ON');for(const file of readdirSync(new URL('../migrations/',import.meta.url)).filter(f=>f.endsWith('.sql')&&Number(f.slice(0,3))<=25).sort())db.exec(readFileSync(new URL('../migrations/'+file,import.meta.url),'utf8'));
+ db.exec(`INSERT INTO accounts(id) VALUES('old'); INSERT INTO characters(id,account_id,name,class_id,level,health,mana,gold) VALUES('hero','old','Veteran','assassin',38,450,120,999); INSERT INTO combat_encounters(id,start_request_id,character_id,enemy_id,enemy_name,enemy_level,enemy_health,enemy_max_health,enemy_attack,enemy_defense,enemy_evasion,xp_reward,gold_reward,status,turn,area_id) VALUES('fight','req','hero','frostgate_regent','Regent',32,900,1450,94,31,.07,780,300,'active',3,'frostveil_pass'); INSERT INTO encounter_potion_usage VALUES('fight',1); INSERT INTO encounter_ability_cooldowns VALUES('fight','veil_cut',5); INSERT INTO character_items(id,character_id,item_id,item_name,slot,rarity,source,bonuses_json,enhancement_level) VALUES('item','hero','test_item','Old Weapon','weapon','rare','quest','{"weaponPower":6}',3);`);
+ const tables=db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name!='schema_migrations' ORDER BY name").all().map(r=>r.name);
+ const snapshot=()=>tables.map(t=>db.prepare('SELECT * FROM '+t+' ORDER BY 1').all().map(row=>['character_items','equipment_buyback'].includes(t)?Object.assign(Object.create(null),{ascension_stars:0},row):row));const before=snapshot();db.close();db=openDatabase(path);assert.deepEqual(snapshot(),before);assert.equal(db.prepare('SELECT max(version) v FROM schema_migrations').get().v,46);assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');assert.ok(db.prepare("SELECT name FROM sqlite_master WHERE name='journal_victories_by_day'").get());assert.throws(()=>db.exec("UPDATE combat_encounters SET area_id='glacial_basin' WHERE id='fight'"));db.close();db=openDatabase(path);assert.deepEqual(snapshot(),before);
+ }finally{try{db?.close()}catch{}rmSync(dir,{recursive:true,force:true});}
+});
+
+test('Winter Citadel victory gates, optional cave eligibility, reward replay and base class preservation',()=>fixture(async({db,call,other})=>{
+ const {frontierAreas}=await import('../src/frontier.mjs');const [pass,glacier,citadel]=frontierAreas;
+ const c=await makeCharacter(call,'CitadelHero');await completePrologue(db,call,c);for(const a of expandedAreas)await clearArea(db,call,c,a);
+ const start=(i,session)=>call('/api/combat/start',{characterId:c.id,areaId:citadel.id,enemyId:citadel.enemies[i].id,requestId:rid()},session);
+ assert.equal((await start(0)).status,409);await clearArea(db,call,c,pass);assert.equal((await start(0)).status,409);await clearArea(db,call,c,glacier);
+ assert.equal((await start(1)).status,409);assert.equal((await start(0,other)).status,404);
+ for(let i=0;i<5;i++){
+  db.prepare('UPDATE characters SET level=30,xp=0,health=5000,mana=3000 WHERE id=?').run(c.id);
+  const r=await start(i);assert.equal(r.status,201,await r.clone().text());const outcome=await winEncounter(db,call,c,(await r.json()).encounter);assert.equal(outcome.encounter.status,'victory');assert.equal(Boolean(outcome.frontierReward),[2,4].includes(i));if(i<4)assert.equal((await overview(call,c)).expanded.beyond.areas[2].enemies[i+1].status,'available');if(i<3)assert.equal((await start(i+2)).status,409);
+ }
+ let s=await overview(call,c);assert.equal(s.expanded.beyond.completed,3);assert.equal(s.character.classId,'assassin');assert.equal(s.expanded.beyond.route[2].midpointMet,true);assert.equal(s.expanded.beyond.route[2].levelMet,false);assert.equal(s.expanded.beyond.route[2].optional,true);assert.deepEqual(s.expanded.beyond.route[4].requires,['winter_citadel']);assert.equal(s.expanded.beyond.route[2].playable,false);
+ db.prepare('UPDATE characters SET level=50 WHERE id=?').run(c.id);s=await overview(call,c);assert.equal(s.expanded.beyond.route[2].levelMet,true);assert.equal(s.expanded.beyond.route[2].playable,false);
+ const item=s.equipment.inventory.find(x=>x.itemId==='frontier_winter_sovereign_signet');assert.ok(item);assert.equal((await call('/api/equipment/sell',{characterId:c.id,itemInstanceId:item.instanceId,requestId:rid()})).status,200);
+ const replay=await start(4);assert.equal(replay.status,201);assert.equal((await winEncounter(db,call,c,(await replay.json()).encounter)).frontierReward,undefined);
+ const sibling=await makeCharacter(call,'CitadelSibling');assert.equal((await overview(call,sibling)).expanded.beyond.route[2].midpointMet,false);assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
+}));
+
+test('Schema 26 to 27 preserves active Glacier combat and dependent records',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ashen-citadel-')),path=join(dir,'save.sqlite');let db;
+ try{db=new DatabaseSync(path);db.exec('PRAGMA foreign_keys=ON');for(const f of readdirSync(new URL('../migrations/',import.meta.url)).filter(f=>f.endsWith('.sql')&&Number(f.slice(0,3))<=26).sort())db.exec(readFileSync(new URL('../migrations/'+f,import.meta.url),'utf8'));
+ db.exec(`INSERT INTO accounts(id) VALUES('old'); INSERT INTO characters(id,account_id,name,class_id,level,health,mana,gold) VALUES('hero','old','Veteran','assassin',38,450,120,999); INSERT INTO combat_encounters(id,start_request_id,character_id,enemy_id,enemy_name,enemy_level,enemy_health,enemy_max_health,enemy_attack,enemy_defense,enemy_evasion,xp_reward,gold_reward,status,turn,area_id) VALUES('fight','req','hero','glacier_fang','Glacier Fang',34,900,1650,104,34,.12,860,330,'active',3,'glacial_basin'); INSERT INTO encounter_potion_usage VALUES('fight',1); INSERT INTO encounter_ability_cooldowns VALUES('fight','veil_cut',5);`);
+ const tables=db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name!='schema_migrations' ORDER BY name").all().map(r=>r.name);const snapshot=()=>tables.map(t=>db.prepare('SELECT * FROM '+t+' ORDER BY 1').all().map(row=>['character_items','equipment_buyback'].includes(t)?Object.assign(Object.create(null),{ascension_stars:0},row):row));const before=snapshot();db.close();db=openDatabase(path);assert.deepEqual(snapshot(),before);assert.equal(db.prepare('SELECT max(version) v FROM schema_migrations').get().v,46);assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');assert.throws(()=>db.exec("UPDATE combat_encounters SET area_id='winter_citadel' WHERE id='fight'"));
+ }finally{try{db?.close()}catch{}rmSync(dir,{recursive:true,force:true});}
+});
+
+// Stage 09.8G: full-schema authenticated campaign settlement, synthetic one-HP enemies (not balance).
+test('Region 03 discovery is independent of optional trials, promotion and stars; real trial victory and replay settle shards',()=>fixture(async({db,call})=>{
+ const {frontierAreas}=await import('../src/frontier.mjs');
+ const c=await makeCharacter(call,'OptionalTrialsHero');await completePrologue(db,call,c);
+ for(const a of expandedAreas)await clearArea(db,call,c,a);
+ for(const a of frontierAreas.slice(0,5))await clearArea(db,call,c,a);
+ const gate=frontierAreas[5],trials=frontierAreas[6];
+ const state=async()=> (await overview(call,c)).expanded.beyond;
+ const exit=s=>s.route.find(n=>n.id==='region03_exit');
+ assert.equal(exit(await state()).status,'locked');
+ const start=async(area,e)=>{
+  db.prepare('UPDATE characters SET health=5000,mana=3000 WHERE id=?').run(c.id);
+  const r=await call('/api/combat/start',{characterId:c.id,areaId:area.id,enemyId:e.id,requestId:rid()});
+  assert.equal(r.status,201,await r.clone().text());return (await r.json()).encounter;
+ };
+ const rejected=await call('/api/combat/start',{characterId:c.id,areaId:trials.id,enemyId:trials.enemies[0].id,requestId:rid()});assert.equal(rejected.status,409);
+ for(const e of gate.enemies){const r=await winEncounter(db,call,c,await start(gate,e));assert.equal(r.encounter.status,'victory');}
+ let s=await state();assert.equal(s.completed,6);assert.equal(s.total,6);assert.equal(exit(s).status,'discovered');assert.equal(exit(s).playable,false);assert.equal(s.areas[6].completed,0);assert.equal(s.areas[6].trialMaterials.earned,0);
+ assert.equal(db.prepare('SELECT class_id FROM characters WHERE id=?').get(c.id).class_id,'assassin');
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM equipment_star_debits WHERE character_id=?').get(c.id).n,0);
+ for(const earned of [3,4]){const r=await winEncounter(db,call,c,await start(trials,trials.enemies[0]));assert.equal(r.encounter.status,'victory');s=await state();assert.equal(s.areas[6].trialMaterials.earned,earned);assert.equal(exit(s).status,'discovered');assert.equal(s.completed,6);}
  assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
 }));

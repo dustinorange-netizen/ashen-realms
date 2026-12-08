@@ -1,0 +1,48 @@
+TAP version 13
+# (node:17424) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Fissures opens only after Citadel, progresses sequentially, and rewards once without promotion
+ok 1 - Fissures opens only after Citadel, progresses sequentially, and rewards once without promotion
+  ---
+  duration_ms: 139.859395
+  type: 'test'
+  ...
+# Subtest: Schema 41 to 42 preserves an active Citadel encounter and all existing tables, with idempotent reopen
+ok 2 - Schema 41 to 42 preserves an active Citadel encounter and all existing tables, with idempotent reopen
+  ---
+  duration_ms: 1465.028467
+  type: 'test'
+  ...
+# Subtest: Fissure armor exceeds earlier armor, ring is a deliberate defensive sidegrade, and map preserves real names and branch
+ok 3 - Fissure armor exceeds earlier armor, ring is a deliberate defensive sidegrade, and map preserves real names and branch
+  ---
+  duration_ms: 11.228839
+  type: 'test'
+  ...
+# Subtest: Fissures cards and environment are distinct canonical assets while unfinished battle sprites remain explicitly temporary
+ok 4 - Fissures cards and environment are distinct canonical assets while unfinished battle sprites remain explicitly temporary
+  ---
+  duration_ms: 11.00007
+  type: 'test'
+  ...
+# Subtest: Both Legendary Fissures item illustrations retain stable IDs and slot fallbacks
+ok 5 - Both Legendary Fissures item illustrations retain stable IDs and slot fallbacks
+  ---
+  duration_ms: 3.79139
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all eight Ashen Fissures assets with correct MIME and exact bytes
+ok 6 - Live HTTP serves all eight Ashen Fissures assets with correct MIME and exact bytes
+  ---
+  duration_ms: 1724.390637
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1856.768597

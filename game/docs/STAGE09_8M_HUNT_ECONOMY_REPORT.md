@@ -1,0 +1,16 @@
+# Stage 09.8M — Scaled Hunt XP and sustainable farming
+2026-12-08 · 0.9.5-map.60 · schema 46
+
+## Implementation
+The five Stage 09.8L Tower titles (Frostbreaker, Bastionbreaker, Throne of Cinders, Astral Vanquisher, Monarchslayer) and their emblems remain unchanged. The only gameplay source change is `src/hunts.mjs`. For scaled hunts, the hero-level ramp is clamp((level−20)/40,0,1). XP rises from 30+26×enemy level to 30+70×enemy level at full ramp. Gold interpolates the old reward (10+7×enemy level) toward a floor of 90+20×hero level at full ramp. Existing difficulty multipliers 1/1.10/1.25, integer rounding, native enemy minimum rewards, and all enemy combat stats are retained. At levels 60–100 each normal hunt victory funds two purchased same-level HP potions with at least 4×level gold left over. No guarantee for unsuccessful runs, low-level hunt profitability, recovery fees or equipment costs. Starter behavior through level 20 is identical. No changes to main-route rewards, XP thresholds, potion prices, trial payouts, stars, advancement, Tower stats or unlock rules. Existing active hunts retain the reward snapshot recorded at start; no retroactive adjustments to earned gold or XP. No migration.
+
+## Quantitative model
+See `STAGE09_8M_HUNT_PROJECTION.mjs` and `.json`. Level 95 normal: 2370 → 6330 XP, 640 → 1990 gold, net after one HP and one MP potion −770 → +580. Model from first-clear total 117349 XP (level 48) to 95 using normal hunts only: 188 → 73 victories, gross gold 89016 → 107002. Assumes every hunt wins and excludes other XP/rewards and expenses. Not a natural playthrough or evidence that all classes can afford equipment, or can win the required fights at each level. Level 100 still caps XP as before.
+
+## Verification and release status
+New tests cover 1500 contract/level/tier combinations, native and early rewards, unchanged combat stats, monotonic tier rewards, and 205 high-level normal reward checks. Authenticated real combat-handler fixture verifies preview and settlement, duplicate requests, and fleeing; enemy HP is reduced to exercise settlement, not difficulty. Three new tests passed. The first full run: 521/533, eleven stale release version assertions and one probabilistic Vault test failure (second encounter could miss). Corrected version/cache strings to map.60 and bounded the second Vault fixture's attempts to six, as for its first encounter. No Vault mechanic changed. All 620 existing art files (including 8L's five title emblems) and 46 migrations are byte-identical to the exact 8L archive. No player save accessed or packaged.
+
+## Next
+Review early and midgame farming sustainability and natural campaign XP/affordability, enhancement costs and transfers. Simulate actual hunt difficulty by class and gear; ensure baseline progression can reach the Gatekeeper without mandatory optional content. Main route remains independent of Demon Trials, class advancement, Tower and stars; Gatekeeper alone reveals Region 03. Complete equipment star/enhancement transfer verification, final regression and Windows playtest. This full source checkpoint is not an installer.
+
+Final full regression: **533/533 passed** across all 122 test files, three nonoverlapping batches (204 + 173 + 156); zero failures, skipped or cancelled. Raw reports retained.

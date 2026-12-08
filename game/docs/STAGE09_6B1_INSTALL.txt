@@ -1,0 +1,2 @@
+INTERMEDIATE DEVELOPMENT CHECKPOINT — NO INSTALL REQUESTED.
+When the batch is approved, stop the server, back up game/data, overlay the cumulative ZIP at the repository root, run npm.cmd test in game, and start only after a pass. Never run db:init. Schema 26 (no new migration in this correction). Expected footer 0.9.5-map.3. Premium Glacier art and Windows verification remain pending.

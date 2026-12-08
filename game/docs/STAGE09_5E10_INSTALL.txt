@@ -1,0 +1,5 @@
+Stage 09.5e.10 — 0.9.5-skills.10 cumulative from skills.5 (E6–E10 plus CRLF hotfix). Assassin, Warrior, Mage artwork.
+User holding installation for subsequent milestones.
+When ready stop server, back up current game/data privately, extract at repo root with Expand-Archive -Force.
+cd game; node -p "require('./package.json').version"; npm.cmd test (303 expected); npm.cmd start; Ctrl+F5.
+No data, migrations, dependencies or prior art replacements. Never db:init.

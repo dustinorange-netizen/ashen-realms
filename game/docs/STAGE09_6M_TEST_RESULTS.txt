@@ -1,0 +1,2 @@
+Node 22.16.0
+Reconstructed full regression 371/371 passed, 0 failed/skipped. Focused subset 8/8. Sprite alpha format check passed separately. 60/60 floor 30 no-gem simulated victories; see sample JSON and script. Windows and three historical tests pending.

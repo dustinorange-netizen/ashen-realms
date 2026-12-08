@@ -1,0 +1,627 @@
+[
+  {
+    "floor": 1,
+    "promoted": false,
+    "level": 65,
+    "cls": "assassin",
+    "wins": 2,
+    "remaining": [
+      997,
+      1124
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 1,
+    "promoted": false,
+    "level": 65,
+    "cls": "warrior",
+    "wins": 2,
+    "remaining": [
+      993,
+      1362
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 1,
+    "promoted": false,
+    "level": 65,
+    "cls": "mage",
+    "wins": 2,
+    "remaining": [
+      1189,
+      1002
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 1,
+    "promoted": false,
+    "level": 65,
+    "cls": "ranger",
+    "wins": 2,
+    "remaining": [
+      1198,
+      1322
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 1,
+    "promoted": false,
+    "level": 65,
+    "cls": "necromancer",
+    "wins": 2,
+    "remaining": [
+      1202,
+      1459
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 1,
+    "promoted": false,
+    "level": 65,
+    "cls": "paladin",
+    "wins": 2,
+    "remaining": [
+      1409,
+      1652
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 1,
+    "promoted": false,
+    "level": 75,
+    "cls": "assassin",
+    "wins": 2,
+    "remaining": [
+      1330,
+      1334
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 1,
+    "promoted": false,
+    "level": 75,
+    "cls": "warrior",
+    "wins": 2,
+    "remaining": [
+      1257,
+      1260
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 1,
+    "promoted": false,
+    "level": 75,
+    "cls": "mage",
+    "wins": 2,
+    "remaining": [
+      1211,
+      1334
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 1,
+    "promoted": false,
+    "level": 75,
+    "cls": "ranger",
+    "wins": 2,
+    "remaining": [
+      1219,
+      1344
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 1,
+    "promoted": false,
+    "level": 75,
+    "cls": "necromancer",
+    "wins": 2,
+    "remaining": [
+      1693,
+      1694
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 1,
+    "promoted": false,
+    "level": 75,
+    "cls": "paladin",
+    "wins": 2,
+    "remaining": [
+      1786,
+      1752
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 1,
+    "promoted": true,
+    "level": 65,
+    "cls": "assassin",
+    "wins": 2,
+    "remaining": [
+      1368,
+      1372
+    ],
+    "losses": [],
+    "casts": 4
+  },
+  {
+    "floor": 1,
+    "promoted": true,
+    "level": 65,
+    "cls": "warrior",
+    "wins": 2,
+    "remaining": [
+      1290,
+      1233
+    ],
+    "losses": [],
+    "casts": 6
+  },
+  {
+    "floor": 1,
+    "promoted": true,
+    "level": 65,
+    "cls": "mage",
+    "wins": 2,
+    "remaining": [
+      1245,
+      1370
+    ],
+    "losses": [],
+    "casts": 4
+  },
+  {
+    "floor": 1,
+    "promoted": true,
+    "level": 65,
+    "cls": "ranger",
+    "wins": 2,
+    "remaining": [
+      1133,
+      1382
+    ],
+    "losses": [],
+    "casts": 5
+  },
+  {
+    "floor": 1,
+    "promoted": true,
+    "level": 65,
+    "cls": "necromancer",
+    "wins": 2,
+    "remaining": [
+      1801,
+      1776
+    ],
+    "losses": [],
+    "casts": 5
+  },
+  {
+    "floor": 1,
+    "promoted": true,
+    "level": 65,
+    "cls": "paladin",
+    "wins": 2,
+    "remaining": [
+      1794,
+      1664
+    ],
+    "losses": [],
+    "casts": 4
+  },
+  {
+    "floor": 1,
+    "promoted": true,
+    "level": 75,
+    "cls": "assassin",
+    "wins": 2,
+    "remaining": [
+      1701,
+      1702
+    ],
+    "losses": [],
+    "casts": 4
+  },
+  {
+    "floor": 1,
+    "promoted": true,
+    "level": 75,
+    "cls": "warrior",
+    "wins": 2,
+    "remaining": [
+      1500,
+      1680
+    ],
+    "losses": [],
+    "casts": 5
+  },
+  {
+    "floor": 1,
+    "promoted": true,
+    "level": 75,
+    "cls": "mage",
+    "wins": 2,
+    "remaining": [
+      1578,
+      1698
+    ],
+    "losses": [],
+    "casts": 4
+  },
+  {
+    "floor": 1,
+    "promoted": true,
+    "level": 75,
+    "cls": "ranger",
+    "wins": 2,
+    "remaining": [
+      1470,
+      1712
+    ],
+    "losses": [],
+    "casts": 4
+  },
+  {
+    "floor": 1,
+    "promoted": true,
+    "level": 75,
+    "cls": "necromancer",
+    "wins": 2,
+    "remaining": [
+      2070,
+      1954
+    ],
+    "losses": [],
+    "casts": 4
+  },
+  {
+    "floor": 1,
+    "promoted": true,
+    "level": 75,
+    "cls": "paladin",
+    "wins": 2,
+    "remaining": [
+      1999,
+      1974
+    ],
+    "losses": [],
+    "casts": 4
+  },
+  {
+    "floor": 5,
+    "promoted": false,
+    "level": 65,
+    "cls": "assassin",
+    "wins": 2,
+    "remaining": [
+      363,
+      844
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 5,
+    "promoted": false,
+    "level": 65,
+    "cls": "warrior",
+    "wins": 0,
+    "remaining": [],
+    "losses": [
+      409,
+      259
+    ],
+    "casts": 0
+  },
+  {
+    "floor": 5,
+    "promoted": false,
+    "level": 65,
+    "cls": "mage",
+    "wins": 2,
+    "remaining": [
+      547,
+      1177
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 5,
+    "promoted": false,
+    "level": 65,
+    "cls": "ranger",
+    "wins": 1,
+    "remaining": [
+      58
+    ],
+    "losses": [
+      344
+    ],
+    "casts": 0
+  },
+  {
+    "floor": 5,
+    "promoted": false,
+    "level": 65,
+    "cls": "necromancer",
+    "wins": 2,
+    "remaining": [
+      761,
+      1184
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 5,
+    "promoted": false,
+    "level": 65,
+    "cls": "paladin",
+    "wins": 2,
+    "remaining": [
+      750,
+      1026
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 5,
+    "promoted": false,
+    "level": 75,
+    "cls": "assassin",
+    "wins": 2,
+    "remaining": [
+      1480,
+      1314
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 5,
+    "promoted": false,
+    "level": 75,
+    "cls": "warrior",
+    "wins": 2,
+    "remaining": [
+      636,
+      1256
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 5,
+    "promoted": false,
+    "level": 75,
+    "cls": "mage",
+    "wins": 2,
+    "remaining": [
+      1338,
+      1324
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 5,
+    "promoted": false,
+    "level": 75,
+    "cls": "ranger",
+    "wins": 2,
+    "remaining": [
+      706,
+      1181
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 5,
+    "promoted": false,
+    "level": 75,
+    "cls": "necromancer",
+    "wins": 2,
+    "remaining": [
+      1359,
+      1547
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 5,
+    "promoted": false,
+    "level": 75,
+    "cls": "paladin",
+    "wins": 2,
+    "remaining": [
+      1294,
+      1537
+    ],
+    "losses": [],
+    "casts": 0
+  },
+  {
+    "floor": 5,
+    "promoted": true,
+    "level": 65,
+    "cls": "assassin",
+    "wins": 2,
+    "remaining": [
+      1351,
+      1368
+    ],
+    "losses": [],
+    "casts": 5
+  },
+  {
+    "floor": 5,
+    "promoted": true,
+    "level": 65,
+    "cls": "warrior",
+    "wins": 2,
+    "remaining": [
+      810,
+      1358
+    ],
+    "losses": [],
+    "casts": 6
+  },
+  {
+    "floor": 5,
+    "promoted": true,
+    "level": 65,
+    "cls": "mage",
+    "wins": 2,
+    "remaining": [
+      1364,
+      1217
+    ],
+    "losses": [],
+    "casts": 6
+  },
+  {
+    "floor": 5,
+    "promoted": true,
+    "level": 65,
+    "cls": "ranger",
+    "wins": 2,
+    "remaining": [
+      730,
+      1059
+    ],
+    "losses": [],
+    "casts": 6
+  },
+  {
+    "floor": 5,
+    "promoted": true,
+    "level": 65,
+    "cls": "necromancer",
+    "wins": 2,
+    "remaining": [
+      1242,
+      1624
+    ],
+    "losses": [],
+    "casts": 8
+  },
+  {
+    "floor": 5,
+    "promoted": true,
+    "level": 65,
+    "cls": "paladin",
+    "wins": 2,
+    "remaining": [
+      1379,
+      1693
+    ],
+    "losses": [],
+    "casts": 7
+  },
+  {
+    "floor": 5,
+    "promoted": true,
+    "level": 75,
+    "cls": "assassin",
+    "wins": 2,
+    "remaining": [
+      1634,
+      1279
+    ],
+    "losses": [],
+    "casts": 4
+  },
+  {
+    "floor": 5,
+    "promoted": true,
+    "level": 75,
+    "cls": "warrior",
+    "wins": 2,
+    "remaining": [
+      1443,
+      1246
+    ],
+    "losses": [],
+    "casts": 6
+  },
+  {
+    "floor": 5,
+    "promoted": true,
+    "level": 75,
+    "cls": "mage",
+    "wins": 2,
+    "remaining": [
+      1486,
+      1130
+    ],
+    "losses": [],
+    "casts": 5
+  },
+  {
+    "floor": 5,
+    "promoted": true,
+    "level": 75,
+    "cls": "ranger",
+    "wins": 2,
+    "remaining": [
+      1379,
+      1649
+    ],
+    "losses": [],
+    "casts": 6
+  },
+  {
+    "floor": 5,
+    "promoted": true,
+    "level": 75,
+    "cls": "necromancer",
+    "wins": 2,
+    "remaining": [
+      1719,
+      1863
+    ],
+    "losses": [],
+    "casts": 6
+  },
+  {
+    "floor": 5,
+    "promoted": true,
+    "level": 75,
+    "cls": "paladin",
+    "wins": 2,
+    "remaining": [
+      1975,
+      2090
+    ],
+    "losses": [],
+    "casts": 6
+  }
+]

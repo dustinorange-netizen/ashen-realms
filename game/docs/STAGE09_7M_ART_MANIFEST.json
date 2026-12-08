@@ -1,0 +1,22 @@
+{
+  "base_archive": "Ashen_Realms_STAGE09_7L_CUMULATIVE_ABYSSAL_GATE_PATCH.zip",
+  "previous_art_preserved": 219,
+  "previous_migrations_preserved": 23,
+  "new_assets": {
+    "game/public/art/card-abyssal_gatehound-collector.webp": "3cc4f592b60e2e5c5634c2745e389372236c670894c7d5ebd131ad62d22b894a",
+    "game/public/art/card-abyssal_gatekeeper-collector.webp": "ddbb4d6985d9f4f342dd6e37854a702a13820d288e191d960d4b89b8d64c3580",
+    "game/public/art/card-abyssal_hexweaver-collector.webp": "615957acade636a87f675b09a6f6a356acb7fef781b23a7bd3998aaeae967442",
+    "game/public/art/card-gatebound_behemoth-collector.webp": "c7b11f379498ae0c5a6c719da65d9cb0754af2579d0e68541782aeac03ef0181",
+    "game/public/art/card-riftseal_knight-collector.webp": "9488405c3dcc740778786941869ed7acaa74bcb8904763f52f2ec13efc24c82e",
+    "game/public/art/gear-gatekeepers-crown.webp": "a266c87281b3a343650e0f75e41c8a5b5858862a23c5f5c098e396aaba363e67",
+    "game/public/art/gear-riftseal-band.webp": "a6a0c1a6a027ddff9b4d73808dee7a1611767a34c7734be96a6464500fe5ad19",
+    "game/public/art/mob-abyssal_gatehound-premium.webp": "52bef074e7684388261e6ed503194398ced227e19f31410ced376819f09b0039",
+    "game/public/art/mob-abyssal_gatekeeper-premium.webp": "b8d104241675b7002e5ea49be742ac2c74696c7371ac5b03267c91ab96956436",
+    "game/public/art/mob-abyssal_hexweaver-premium.webp": "0d0b8f6b033e17f6c60e30f344a04dee1b29a741cc51819f527fed2e743a1d0e",
+    "game/public/art/mob-gatebound_behemoth-premium.webp": "2ed5fdf8faea5ff0cddd542a0777b0a7aad098322dc63411b12b6362fcf8c982",
+    "game/public/art/mob-riftseal_knight-premium.webp": "70fb897d79c003d533ab1273e5f67d63f59b41ce7115dfb5fa372e07d3b2556c"
+  },
+  "battlefield": "interim SVG",
+  "schema": 44,
+  "version": "0.9.5-map.48"
+}

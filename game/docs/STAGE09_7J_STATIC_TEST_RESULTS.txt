@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: Fissures sprites route to five distinct alpha WebPs with original SVG fallbacks
+ok 1 - Fissures sprites route to five distinct alpha WebPs with original SVG fallbacks
+  ---
+  duration_ms: 9.103394
+  type: 'test'
+  ...
+# Subtest: Descent cards and environment are distinct canonical assets with matching premium battle sprites
+ok 2 - Descent cards and environment are distinct canonical assets with matching premium battle sprites
+  ---
+  duration_ms: 9.734354
+  type: 'test'
+  ...
+# Subtest: Both Legendary Descent item illustrations retain stable IDs and slot fallbacks
+ok 3 - Both Legendary Descent item illustrations retain stable IDs and slot fallbacks
+  ---
+  duration_ms: 2.06175
+  type: 'test'
+  ...
+# Subtest: Obsidian Stalker: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 4 - Obsidian Stalker: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.980055
+  type: 'test'
+  ...
+# Subtest: Riftbound Executioner: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 5 - Riftbound Executioner: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.240364
+  type: 'test'
+  ...
+# Subtest: Voidglass Matriarch: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 6 - Voidglass Matriarch: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.239073
+  type: 'test'
+  ...
+# Subtest: Hollowflame Oracle: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 7 - Hollowflame Oracle: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.442022
+  type: 'test'
+  ...
+# Subtest: The Obsidian Archon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 8 - The Obsidian Archon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 1.560111
+  type: 'test'
+  ...
+# Subtest: All five sprites and matching collector cards are distinct
+ok 9 - All five sprites and matching collector cards are distinct
+  ---
+  duration_ms: 4.310747
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92.343975

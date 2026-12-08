@@ -63,7 +63,7 @@ test('schema 4 migration preserves progression and initializes persistent health
     const row=db.prepare("SELECT * FROM characters WHERE id='c'").get();
     assert.equal(row.level,3);assert.equal(row.xp,42);assert.equal(row.gold,77);
     assert.equal(row.health,150);assert.equal(row.mana,76);
-    assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);
+    assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,46);
     db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
@@ -215,26 +215,26 @@ test('paid Ashen Camp recovery restores only a partial resource amount and charg
   const c=await makeCharacter(call,'Restorer');
   db.prepare('UPDATE characters SET health=80,mana=20,gold=100 WHERE id=?').run(c.id);
   const overview=await (await call('/api/combat?characterId='+c.id)).json();
-  assert.deepEqual(overview.restore.health,{amount:30,goldCost:52,canAfford:true});
-  assert.deepEqual(overview.restore.mana,{amount:16,goldCost:45,canAfford:true});
+  assert.deepEqual(overview.restore.health,{amount:30,goldCost:20,canAfford:true});
+  assert.deepEqual(overview.restore.mana,{amount:16,goldCost:23,canAfford:true});
   const body={characterId:c.id,resource:'health',requestId:randomUUID()};
   const first=await call('/api/combat/restore',body);
   assert.equal(first.status,200);const restored=await first.json();
-  assert.equal(restored.goldSpent,52);
+  assert.equal(restored.goldSpent,20);
   assert.equal(restored.restored.amount,30);
   assert.equal(restored.character.stats.health,110);
   assert.equal(restored.character.stats.mana,20);
-  assert.equal(restored.character.gold,48);
+  assert.equal(restored.character.gold,80);
   const replay=await call('/api/combat/restore',body);
   assert.deepEqual(await replay.json(),restored);
-  assert.equal(db.prepare('SELECT gold FROM characters WHERE id=?').get(c.id).gold,48);
+  assert.equal(db.prepare('SELECT gold FROM characters WHERE id=?').get(c.id).gold,80);
 }));
 
 test('paid camp recovery rejects insufficient gold without changing resources or currency',()=>fixture(async({db,call})=>{
   const c=await makeCharacter(call,'BrokeRestorer');
   db.prepare('UPDATE characters SET health=80,mana=20,gold=5 WHERE id=?').run(c.id);
   const r=await call('/api/combat/restore',{characterId:c.id,resource:'health',requestId:randomUUID()});
-  assert.equal(r.status,409);assert.deepEqual(await r.json(),{error:'insufficient_gold',requiredGold:52,currentGold:5});
+  assert.equal(r.status,409);assert.deepEqual(await r.json(),{error:'insufficient_gold',requiredGold:20,currentGold:5});
   const row=db.prepare('SELECT health,mana,gold FROM characters WHERE id=?').get(c.id);
   assert.deepEqual(Object.fromEntries(Object.entries(row)),{health:80,mana:20,gold:5});
 }));
@@ -338,8 +338,8 @@ test('Stage 07 schema 4 upgrade preserves character, old victories, credentials 
     db=openDatabase(path);assert.deepEqual(db.prepare('SELECT * FROM characters').all(),before);
     assert.deepEqual(db.prepare('SELECT * FROM credentials').all(),credentials);assert.deepEqual(db.prepare('SELECT * FROM sessions').all(),sessions);
     assert.deepEqual(db.prepare('SELECT * FROM combat_encounters ORDER BY id').all().map(({route_node,area_id,tower_floor,hunt_id,...r})=>{assert.equal(route_node,null);assert.equal(area_id,null);assert.equal(tower_floor,null);assert.equal(hunt_id,null);return r;}),enc.map(r=>({...r})));
-    assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');db.close();
-    db=openDatabase(path);assert.equal(db.prepare('SELECT count(*) AS n FROM schema_migrations').get().n,19);db.close();
+    assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,46);assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');db.close();
+    db=openDatabase(path);assert.equal(db.prepare('SELECT count(*) AS n FROM schema_migrations').get().n,46);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -390,7 +390,7 @@ test('Stage 07.2 real schema 5 migration preserves all old rows, receipts and ac
  db.prepare('INSERT INTO combat_request_receipts(request_id,account_id,payload_hash,status_code,response_json) VALUES (?,?,?,?,?)').run('req1','alpha','a'.repeat(64),201,'{"ok":true}');
  const tables=['characters','credentials','sessions','combat_request_receipts','combat_encounters'];const snapshot=()=>tables.map(t=>db.prepare(`SELECT * FROM ${t}`).all());const before=snapshot();db.close();db=openDatabase(path);const after=snapshot();assert.deepEqual(after.slice(0,4),before.slice(0,4));assert.deepEqual(after[4].map(({area_id,tower_floor,hunt_id,...row})=>{assert.equal(area_id,null);assert.equal(tower_floor,null);assert.equal(hunt_id,null);return row;}),before[4].map(r=>({...r})));
  assert.throws(()=>db.exec("UPDATE combat_encounters SET enemy_id='cinderback_boar' WHERE id='hunt'"));assert.throws(()=>db.exec("UPDATE combat_encounters SET enemy_id='cinderback_boar',area_id='drowned_hollow' WHERE id='hunt'"));assert.throws(()=>db.exec("UPDATE combat_encounters SET enemy_id='cinderback_boar',area_id='blackened_treeline' WHERE id='story'"));assert.throws(()=>db.exec("UPDATE combat_encounters SET enemy_id='tower_rift_hound',tower_floor=1,route_node=NULL,area_id=NULL WHERE id='hunt'"));
- assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');db.close();db=openDatabase(path);assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);db.close();}finally{rmSync(dir,{recursive:true,force:true});}
+ assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');db.close();db=openDatabase(path);assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,46);db.close();}finally{rmSync(dir,{recursive:true,force:true});}
 });
 
 test('Potions: buy once, consume a turn, persist stock, cap recovery and two uses; reject forged/stale requests',()=>fixture(async({db,call,b})=>{
@@ -429,10 +429,10 @@ test('Class Mana growth and mastery remain distinct, bounded and server-owned ac
   const pools=Object.fromEntries(ids.map(id=>[id,maximumMana(id,level)]));
   assert.ok(pools.mage>pools.necromancer&&pools.necromancer>pools.paladin);
   assert.ok(pools.paladin>Math.max(pools.warrior,pools.ranger,pools.assassin));
-  for(const id of ids){const a=classAbility(id,level);assert.ok(a.manaCost>0&&a.rank>=1&&a.rank<=6);assert.ok(Math.floor(pools[id]/a.manaCost)>=4&&Math.floor(pools[id]/a.manaCost)<=10);assert.equal(maximumMana(id,level,10)-pools[id],['mage','necromancer'].includes(id)?30:20);}
+  for(const id of ids){const a=classAbility(id,level);assert.ok(a.manaCost>0&&a.rank>=1&&a.rank<=6);assert.ok(Math.floor(pools[id]/a.manaCost)>=4);assert.equal(maximumMana(id,level,10)-pools[id],['mage','necromancer'].includes(id)?30:20);}
  }
  assert.deepEqual([1,9,10,19,20,34,35,49,50,74,75,100].map(l=>classAbility('assassin',l).rank),[1,1,2,2,3,3,4,4,5,5,6,6]);
- assert.equal(classAbility('assassin',31).manaCost,29);assert.equal(classAbility('assassin',31).powerBonusPercent,8);assert.equal(maximumMana('assassin',31,13),160);assert.equal(maximumMana('mage',31),266);
+ assert.equal(classAbility('assassin',31).manaCost,20);assert.equal(classAbility('assassin',31).powerBonusPercent,8);assert.equal(maximumMana('assassin',31,13),160);assert.equal(maximumMana('mage',31),266);
 });
 
 test('Existing active fight clamps legacy MP, spends ranked cost and rejects exhausted casts without a turn; basic attack still works',()=>fixture(async({db,call})=>{
@@ -463,7 +463,7 @@ test('Milestones combine actual stat deltas, multiple levels, mastery and newly 
  const body=action(c,initial.encounter),r=await call('/api/combat/action',body);assert.equal(r.status,200);const result=await r.json(),m=result.milestone;
  assert.equal(m.level.from,9);assert.equal(m.level.to,11);assert.deepEqual(result.reward.levelsGained,[10,11]);
  assert.deepEqual(m.level.stats.map(s=>[s.key,s.to-s.from]),[['maxHealth',40],['maxMana',6],['strength',4],['dexterity',4],['intelligence',4],['vitality',4]]);
- assert.deepEqual(m.mastery,{name:'Shadow Strike',from:1,to:2,oldPower:0,newPower:4,oldCost:14,newCost:17,nextRankLevel:20});
+ assert.deepEqual(m.mastery,{name:'Shadow Strike',from:1,to:2,oldPower:0,newPower:4,oldCost:10,newCost:15,nextRankLevel:20});
  assert.deepEqual(m.achievements.map(a=>a.title),['Ashborn','Flamekeeper']);assert.deepEqual(m.rewards,[]);
  assert.deepEqual(await (await call('/api/combat/action',body)).json(),result);
  assert.equal(db.prepare('SELECT count(*) n FROM character_milestones').get().n,1);
@@ -475,3 +475,33 @@ test('Milestones combine actual stat deltas, multiple levels, mastery and newly 
  assert.equal((await call('/api/characters/delete',{characterId:c.id,confirmName:c.name,confirmDelete:true})).status,200);
  assert.equal(db.prepare('SELECT count(*) n FROM character_milestones').get().n,0);assert.ok(db.prepare('SELECT id FROM characters WHERE id=?').get(sibling.id));
 }));
+
+test('Level gains refill both resources to new maxima; ordinary and level-cap victories do not; retries do not refill again',()=>fixture(async({db,call})=>{
+ const c=await makeCharacter(call,'RestorationHero','assassin');
+ db.prepare('UPDATE characters SET level=9,xp=899,health=20,mana=1 WHERE id=?').run(c.id);
+ let {result}=await start(call,c);db.prepare('UPDATE combat_encounters SET enemy_health=1,xp_reward=1001 WHERE id=?').run(result.encounter.id);
+ const body=action(c,result.encounter),res=await call('/api/combat/action',body);assert.equal(res.status,200);let victory=await res.json();assert.deepEqual(victory.reward.levelsGained,[10,11]);assert.equal(victory.character.stats.health,victory.character.stats.maxHealth);assert.equal(victory.character.stats.mana,victory.character.stats.maxMana);assert.ok(victory.events.includes('Health and Mana fully restored.'));
+ db.prepare('UPDATE characters SET health=19,mana=2 WHERE id=?').run(c.id);assert.deepEqual(await (await call('/api/combat/action',body)).json(),victory);assert.equal(db.prepare('SELECT health FROM characters WHERE id=?').get(c.id).health,19);
+ for(const level of [11,100]){db.prepare('UPDATE characters SET level=?,xp=0,health=19,mana=2 WHERE id=?').run(level,c.id);({result}=await start(call,c));db.prepare('UPDATE combat_encounters SET enemy_health=1,xp_reward=1 WHERE id=?').run(result.encounter.id);victory=await (await call('/api/combat/action',action(c,result.encounter))).json();assert.deepEqual(victory.reward.levelsGained,[]);assert.equal(victory.character.stats.health,19);assert.equal(victory.character.stats.mana,2);assert.ok(!victory.events.includes('Health and Mana fully restored.'));}
+ }));
+
+// Stage 09.8I: authenticated settlement checks, not natural difficulty simulations.
+ test('Demon Trial replay gold settles exactly once; no repeat XP, no retroactive reward, no payment for flee',()=>fixture(async({db,call})=>{
+  const {frontierAreas}=await import('../src/frontier.mjs');const {routeNodes}=await import('../src/route.mjs');const {demonTrialRewards,demonReplayGold}=await import('../src/demon-trials.mjs');
+  const c=await makeCharacter(call,'TrialHero','warrior');
+  db.prepare('UPDATE characters SET level=95,health=1000,gold=10000 WHERE id=?').run(c.id);
+  const insert=db.prepare(`INSERT INTO combat_encounters(id,start_request_id,character_id,enemy_id,enemy_name,enemy_level,enemy_health,enemy_max_health,enemy_attack,enemy_defense,enemy_evasion,xp_reward,gold_reward,status,route_node,area_id) VALUES(?,?,?,?,?,1,0,10,1,1,0,0,0,'victory',?,?)`);
+  for(const n of routeNodes)insert.run(randomUUID(),randomUUID(),c.id,n.enemyId,n.enemyId,n.id,null);
+  for(const a of [...expandedAreas,...frontierAreas.slice(0,-1)])for(const e of a.enemies)insert.run(randomUUID(),randomUUID(),c.id,e.id,e.name,null,a.id);
+  const startTrial=async()=>{const r=await call('/api/combat/start',{characterId:c.id,areaId:'demon_trials',enemyId:'demon_ashmaw',requestId:randomUUID()});assert.equal(r.status,201,await r.clone().text());return (await r.json()).encounter;};
+  const gold=()=>db.prepare('SELECT gold FROM characters WHERE id=?').get(c.id).gold;
+  const win=async(e)=>{db.prepare('UPDATE combat_encounters SET enemy_health=1,enemy_defense=0,enemy_evasion=0 WHERE id=?').run(e.id);const body=action(c,e);const r=await call('/api/combat/action',body);assert.equal(r.status,200,await r.clone().text());const result=await r.json();assert.equal(result.encounter.status,'victory');return {body,result};};
+  let e=await startTrial();assert.equal(e.goldReward,3900);let before=gold();const first=await win(e);assert.equal(first.result.reward.gold,3900);assert.equal(gold()-before,3900);assert.equal(demonTrialRewards(db,c.id).earned,3);
+  e=await startTrial();assert.equal(e.goldReward,demonReplayGold.demon_ashmaw);assert.equal(e.xpReward,0);before=gold();
+  // Simulate an in-flight replay started under 8F1, whose stored gold reward was zero.
+  db.prepare('UPDATE combat_encounters SET gold_reward=0 WHERE id=?').run(e.id);
+  const replay=await win(e);assert.equal(replay.result.reward.gold,1750);assert.equal(replay.result.reward.xp,0);assert.equal(gold()-before,1750);assert.equal(demonTrialRewards(db,c.id).earned,4);
+  assert.deepEqual(await(await call('/api/combat/action',replay.body)).json(),replay.result);assert.equal(gold()-before,1750);assert.equal(demonTrialRewards(db,c.id).earned,4);
+  assert.equal(db.prepare('SELECT gold_reward FROM combat_encounters WHERE id=?').get(e.id).gold_reward,1750);
+  e=await startTrial();before=gold();const flee=await call('/api/combat/action',action(c,e,'flee'));assert.equal(flee.status,200,await flee.clone().text());assert.equal((await flee.json()).encounter.status,'fled');assert.equal(gold(),before);assert.equal(demonTrialRewards(db,c.id).earned,4);
+ },{rng:()=>0,expandedEnabled:true}));

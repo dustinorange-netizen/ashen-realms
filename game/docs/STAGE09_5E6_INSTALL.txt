@@ -1,0 +1,5 @@
+Stage 09.5e.6 — skills.6
+Base: skills.5, includes Windows CRLF hotfix.
+Stop server. Back up current game/data separately. Extract at repository root with Expand-Archive -Force.
+cd game; node -p "require('./package.json').version"; npm.cmd test (301 expected); npm.cmd start; Ctrl+F5.
+Never db:init. No data or migration included.

@@ -1,0 +1,310 @@
+[
+  {
+    "tier": "ascension",
+    "level": 50,
+    "cls": "assassin",
+    "wins": 8,
+    "remaining": [
+      194,
+      890,
+      146,
+      217,
+      168,
+      447,
+      632,
+      366
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 50,
+    "cls": "warrior",
+    "wins": 5,
+    "remaining": [
+      41,
+      106,
+      20,
+      295,
+      174
+    ],
+    "losses": [
+      16,
+      60,
+      275
+    ]
+  },
+  {
+    "tier": "ascension",
+    "level": 50,
+    "cls": "mage",
+    "wins": 8,
+    "remaining": [
+      882,
+      1019,
+      667,
+      571,
+      815,
+      860,
+      1039,
+      651
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 50,
+    "cls": "ranger",
+    "wins": 6,
+    "remaining": [
+      225,
+      3,
+      162,
+      63,
+      328,
+      527
+    ],
+    "losses": [
+      90,
+      42
+    ]
+  },
+  {
+    "tier": "ascension",
+    "level": 50,
+    "cls": "necromancer",
+    "wins": 8,
+    "remaining": [
+      429,
+      669,
+      292,
+      518,
+      692,
+      964,
+      366,
+      254
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 50,
+    "cls": "paladin",
+    "wins": 8,
+    "remaining": [
+      556,
+      770,
+      442,
+      666,
+      734,
+      845,
+      787,
+      547
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 55,
+    "cls": "assassin",
+    "wins": 8,
+    "remaining": [
+      612,
+      783,
+      544,
+      765,
+      567,
+      728,
+      809,
+      779
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 55,
+    "cls": "warrior",
+    "wins": 8,
+    "remaining": [
+      447,
+      601,
+      385,
+      295,
+      175,
+      694,
+      832,
+      632
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 55,
+    "cls": "mage",
+    "wins": 8,
+    "remaining": [
+      1016,
+      824,
+      828,
+      1010,
+      975,
+      835,
+      804,
+      929
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 55,
+    "cls": "ranger",
+    "wins": 8,
+    "remaining": [
+      373,
+      549,
+      315,
+      366,
+      361,
+      771,
+      1058,
+      548
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 55,
+    "cls": "necromancer",
+    "wins": 8,
+    "remaining": [
+      875,
+      807,
+      878,
+      987,
+      883,
+      1084,
+      816,
+      980
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 55,
+    "cls": "paladin",
+    "wins": 8,
+    "remaining": [
+      735,
+      1016,
+      1029,
+      962,
+      948,
+      1135,
+      1165,
+      1124
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 64,
+    "cls": "assassin",
+    "wins": 8,
+    "remaining": [
+      1025,
+      884,
+      1059,
+      1113,
+      1079,
+      1142,
+      1242,
+      1052
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 64,
+    "cls": "warrior",
+    "wins": 8,
+    "remaining": [
+      723,
+      1115,
+      937,
+      1059,
+      1062,
+      1067,
+      1051,
+      1141
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 64,
+    "cls": "mage",
+    "wins": 8,
+    "remaining": [
+      908,
+      908,
+      936,
+      998,
+      1212,
+      1013,
+      1249,
+      1183
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 64,
+    "cls": "ranger",
+    "wins": 8,
+    "remaining": [
+      928,
+      1078,
+      982,
+      1018,
+      1019,
+      1022,
+      1009,
+      1219
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 64,
+    "cls": "necromancer",
+    "wins": 8,
+    "remaining": [
+      928,
+      1299,
+      1127,
+      1320,
+      1143,
+      1555,
+      1170,
+      1039
+    ],
+    "losses": []
+  },
+  {
+    "tier": "ascension",
+    "level": 64,
+    "cls": "paladin",
+    "wins": 8,
+    "remaining": [
+      1025,
+      1453,
+      1126,
+      1085,
+      898,
+      1471,
+      1367,
+      1029
+    ],
+    "losses": []
+  }
+]

@@ -1,0 +1,1 @@
+INTERMEDIATE CHECKPOINT. No separate install requested. When ready, stop server, back up game/data, overlay ZIP at repo root, npm.cmd test, start only on green. Schema 31. Never db:init. Original repository still required.

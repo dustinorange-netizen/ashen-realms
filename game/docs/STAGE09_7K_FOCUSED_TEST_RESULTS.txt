@@ -1,0 +1,128 @@
+TAP version 13
+# Subtest: Fissures sprites route to five distinct alpha WebPs with original SVG fallbacks
+ok 1 - Fissures sprites route to five distinct alpha WebPs with original SVG fallbacks
+  ---
+  duration_ms: 16.7514
+  type: 'test'
+  ...
+# Subtest: Descent cards and environment are distinct canonical assets with matching premium battle sprites
+ok 2 - Descent cards and environment are distinct canonical assets with matching premium battle sprites
+  ---
+  duration_ms: 10.816239
+  type: 'test'
+  ...
+# Subtest: Both Legendary Descent item illustrations retain stable IDs and slot fallbacks
+ok 3 - Both Legendary Descent item illustrations retain stable IDs and slot fallbacks
+  ---
+  duration_ms: 3.823197
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all thirteen Obsidian Descent assets with correct MIME and exact bytes
+not ok 4 - Live HTTP serves all thirteen Obsidian Descent assets with correct MIME and exact bytes
+  ---
+  duration_ms: 321.643864
+  type: 'test'
+  location: '/mnt/data/ashen7k/game/test/stage097i_descent_art.test.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/modules/esm/resolve:275
+        throw new ERR_MODULE_NOT_FOUND(
+              ^
+    
+    Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/ashen-ember-art-0xtjNv/src/auth.mjs' imported from /tmp/ashen-ember-art-0xtjNv/src/server.mjs
+        at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+        at moduleResolve (node:internal/modules/esm/resolve:860:10)
+        at defaultResolve (node:internal/modules/esm/resolve:984:11)
+        at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+        at #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+        at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+        at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+        at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+      code: 'ERR_MODULE_NOT_FOUND',
+      url: 'file:///tmp/ashen-ember-art-0xtjNv/src/auth.mjs'
+    }
+    
+    Node.js v22.16.0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    moduleResolve (node:internal/modules/esm/resolve:860:10)
+    defaultResolve (node:internal/modules/esm/resolve:984:11)
+    ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+    ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+    TestContext.<anonymous> (file:///mnt/data/ashen7k/game/test/stage097i_descent_art.test.mjs:33:200)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Obsidian Stalker: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 5 - Obsidian Stalker: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.993505
+  type: 'test'
+  ...
+# Subtest: Riftbound Executioner: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 6 - Riftbound Executioner: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.291319
+  type: 'test'
+  ...
+# Subtest: Voidglass Matriarch: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 7 - Voidglass Matriarch: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.326732
+  type: 'test'
+  ...
+# Subtest: Hollowflame Oracle: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 8 - Hollowflame Oracle: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 1.170145
+  type: 'test'
+  ...
+# Subtest: The Obsidian Archon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 9 - The Obsidian Archon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 1.320637
+  type: 'test'
+  ...
+# Subtest: All five sprites and matching collector cards are distinct
+ok 10 - All five sprites and matching collector cards are distinct
+  ---
+  duration_ms: 5.253256
+  type: 'test'
+  ...
+# Subtest: Descent dedicated landscape is opaque, high-resolution and approximately 16:9
+ok 11 - Descent dedicated landscape is opaque, high-resolution and approximately 16:9
+  ---
+  duration_ms: 2.124593
+  type: 'test'
+  ...
+# Subtest: Descent art is shared by battle, board and map destination, with original fallback
+ok 12 - Descent art is shared by battle, board and map destination, with original fallback
+  ---
+  duration_ms: 5.863415
+  type: 'test'
+  ...
+# Subtest: Release footer and both client cache keys agree with package version
+ok 13 - Release footer and both client cache keys agree with package version
+  ---
+  duration_ms: 0.7187
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 12
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 436.142068

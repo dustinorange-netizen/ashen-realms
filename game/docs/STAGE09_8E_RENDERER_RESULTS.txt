@@ -1,0 +1,4 @@
+1200 {'exitWithinMap': True, 'overlapsTrial': False, 'exitRect': [737.015625, 217.015625, 127.71875, 77.46875], 'mapRect': [41, 167, 1118, 628.875]}
+768 {'exitWithinMap': True, 'overlapsTrial': False, 'exitRect': [457.5703125, 208.953125, 99.078125, 65.5625], 'mapRect': [41, 187, 686, 385.875]}
+390 {'exitWithinMap': True, 'overlapsTrial': False, 'exitRect': [223.3828125, 207.71875, 63.453125, 60.5625], 'mapRect': [27, 203, 336, 189]}
+320 {'exitWithinMap': True, 'overlapsTrial': False, 'exitRect': [182.4375, 227.71875, 50.15625, 60.5625], 'mapRect': [27, 223, 266, 149.625]}

@@ -1,0 +1,30 @@
+TAP version 13
+# (node:15196) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Fissures opens only after Citadel, progresses sequentially, and rewards once without promotion
+ok 1 - Fissures opens only after Citadel, progresses sequentially, and rewards once without promotion
+  ---
+  duration_ms: 104.767245
+  type: 'test'
+  ...
+# Subtest: Schema 41 to 42 preserves an active Citadel encounter and all existing tables, with idempotent reopen
+ok 2 - Schema 41 to 42 preserves an active Citadel encounter and all existing tables, with idempotent reopen
+  ---
+  duration_ms: 1068.956189
+  type: 'test'
+  ...
+# Subtest: Fissure armor exceeds earlier armor, ring is a deliberate defensive sidegrade, and map preserves real names and branch
+ok 3 - Fissure armor exceeds earlier armor, ring is a deliberate defensive sidegrade, and map preserves real names and branch
+  ---
+  duration_ms: 11.691824
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1312.393103

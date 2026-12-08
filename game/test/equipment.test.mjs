@@ -34,7 +34,7 @@ test('Stage 08 migration 007 preserves schema-6 character, combat, route and rec
   db.exec("INSERT INTO combat_encounters(id,start_request_id,character_id,enemy_id,enemy_name,enemy_level,enemy_health,enemy_max_health,enemy_attack,enemy_defense,enemy_evasion,xp_reward,gold_reward,status,turn,last_events,route_node,area_id) VALUES ('fight','request','hero','ash_wolf','Ash Wolf',1,20,44,8,1,0.08,34,11,'victory',1,'[]',1,NULL)");
   db.exec("INSERT INTO combat_request_receipts(request_id,account_id,payload_hash,status_code,response_json) VALUES ('receipt','legacy',printf('%064d',0),200,'{}')");db.close();
   db=openDatabase(path);
-  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,19);
+  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v,46);
   const c=db.prepare("SELECT name,level,xp,gold,health,mana FROM characters WHERE id='hero'").get();
   assert.deepEqual({...c},{name:'OldHero',level:7,xp:50,gold:388,health:68,mana:28});
   assert.equal(db.prepare("SELECT count(*) AS n FROM combat_encounters WHERE id='fight' AND area_id IS NULL AND route_node=1 AND tower_floor IS NULL").get().n,1);
@@ -222,3 +222,32 @@ test('Blacksmith failure spends gold but never destroys the item or lowers its e
   assert.equal(after.enhancementLevel,12);assert.deepEqual(after.bonuses,before.bonuses);assert.ok(afterGold<beforeGold);assert.ok(after.name.startsWith('+12 '));
  },{rng:()=>++rolls<=12?0:.99});
 });
+
+// Regression: authoritative promoted caps, with unchanged no-free-heal behavior.
+for(const cls of ['warrior','mage','ranger','assassin','necromancer','paladin']){
+ test(`Equipment mutations preserve legitimate ${cls} resources before and after advancement`,async()=>{
+  let roll=0;
+  await fixture(async({db,call})=>{
+   const c=await makeCharacter(call,'CapsHero',cls);
+   db.prepare('UPDATE characters SET level=50,gold=100000 WHERE id=?').run(c.id);
+   const state=async()=> (await (await call('/api/characters')).json()).characters.find(h=>h.id===c.id).stats;
+   const getRaw=()=>db.prepare('SELECT health,mana FROM characters WHERE id=?').get(c.id);
+   const full=async()=>{const s=await state();db.prepare('UPDATE characters SET health=?,mana=? WHERE id=?').run(s.maxHealth,s.maxMana,c.id);return getRaw();};
+   const mutate=async(action,payload)=>{const req={characterId:c.id,requestId:reqId(),...payload};const r=await call('/api/equipment/'+action,req);assert.equal(r.status,200,await r.clone().text());const result=await r.json();assert.deepEqual(await (await call('/api/equipment/'+action,req)).json(),result);return result;};
+   for(const promoted of [false,true]){
+    if(promoted){db.prepare('INSERT INTO character_ascension_quests(character_id,base_class_id) VALUES (?,?)').run(c.id,cls);db.prepare('INSERT INTO character_class_advancements(character_id) VALUES (?)').run(c.id);}
+    const weapon=(await buy(call,c,'camp_iron_weapon')).result.equipment.inventory.find(i=>i.itemId==='camp_iron_weapon');
+    const initial=await full();
+    const equip=await mutate('equip',{itemInstanceId:weapon.instanceId});assert.equal(equip.resourceCaps.health,initial.health);assert.equal(equip.resourceCaps.mana,initial.mana);assert.deepEqual(getRaw(),initial);
+    roll=0;assert.equal((await mutate('enhance',{itemInstanceId:weapon.instanceId})).success,true);assert.deepEqual(getRaw(),initial);
+    roll=.999;assert.equal((await mutate('enhance',{itemInstanceId:weapon.instanceId})).success,false);assert.deepEqual(getRaw(),initial);
+    await mutate('unequip',{slot:'weapon'});assert.deepEqual(getRaw(),initial);
+    await mutate('sell',{itemInstanceId:weapon.instanceId});assert.deepEqual(getRaw(),initial);
+    db.prepare('DELETE FROM equipment_buyback WHERE character_id=?').run(c.id);
+   }
+   const old=await full();const pendant=(await buy(call,c,'camp_amber_pendant')).result.equipment.inventory.find(i=>i.itemId==='camp_amber_pendant');
+   await mutate('equip',{itemInstanceId:pendant.instanceId});assert.deepEqual(getRaw(),old);const higher=await full();assert.ok(higher.mana>old.mana);
+   await mutate('unequip',{slot:'necklace'});assert.deepEqual(getRaw(),old);
+  },{rng:()=>roll});
+ });
+}

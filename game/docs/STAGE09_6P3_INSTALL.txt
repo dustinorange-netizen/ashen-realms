@@ -1,0 +1,1 @@
+Intermediate cumulative development checkpoint. Requires original game source and earlier base artwork. No installation requested. For eventual Windows verification, stop server, back up game/data, overlay at repository root, npm.cmd test; start only on success. Schema remains 35. Never db:init or overwrite game/data. Unique Vault battle sprites remain pending.

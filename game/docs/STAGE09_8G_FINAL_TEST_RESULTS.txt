@@ -1,0 +1,3288 @@
+TAP version 13
+# (node:14208) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Quest acceptance requires BOTH midpoint and level 50; ownership, exact payload, active combat, replay and optional route remain enforced
+ok 1 - Quest acceptance requires BOTH midpoint and level 50; ownership, exact payload, active combat, replay and optional route remain enforced
+  ---
+  duration_ms: 234.801152
+  type: 'test'
+  ...
+# Subtest: Real schema 27 upgrades additively; acceptance survives reopen and deletion cascades
+ok 2 - Real schema 27 upgrades additively; acceptance survives reopen and deletion cascades
+  ---
+  duration_ms: 383.528916
+  type: 'test'
+  ...
+# Subtest: Guardian phase boundaries and telegraph schedule; six distinct class-bound relics
+ok 3 - Guardian phase boundaries and telegraph schedule; six distinct class-bound relics
+  ---
+  duration_ms: 0.649728
+  type: 'test'
+  ...
+# Subtest: Guardian eligibility, real action phase damage, fleeing/defeat, one-time class relic, receipt replay and isolation
+ok 4 - Guardian eligibility, real action phase damage, fleeing/defeat, one-time class relic, receipt replay and isolation
+  ---
+  duration_ms: 232.342687
+  type: 'test'
+  ...
+# Subtest: Schema 28 upgrade retains accepted quests, active encounters, potion usage and cooldowns
+ok 5 - Schema 28 upgrade retains accepted quests, active encounters, potion usage and cooldowns
+  ---
+  duration_ms: 337.785327
+  type: 'test'
+  ...
+# Subtest: Live HTTP accepts quest, starts Guardian, serves artwork and restores active encounter
+ok 6 - Live HTTP accepts quest, starts Guardian, serves artwork and restores active encounter
+  ---
+  duration_ms: 1299.067839
+  type: 'test'
+  ...
+# Subtest: All six promotions consume the correct quest entitlement once and preserve character progression
+ok 7 - All six promotions consume the correct quest entitlement once and preserve character progression
+  ---
+  duration_ms: 370.604925
+  type: 'test'
+  ...
+# Subtest: Schema 29 promotion migration preserves earned quest, victory, and old character rows; cascade and reopen
+ok 8 - Schema 29 promotion migration preserves earned quest, victory, and old character rows; cascade and reopen
+  ---
+  duration_ms: 808.112768
+  type: 'test'
+  ...
+# Subtest: Glacier victory at level 50 unlocks optional Ascension before any Citadel victories; no existing progress changes
+ok 9 - Glacier victory at level 50 unlocks optional Ascension before any Citadel victories; no existing progress changes
+  ---
+  duration_ms: 139.918865
+  type: 'test'
+  ...
+# Subtest: Scaled hunt tiers are server-owned, preview matches encounter, and level 100 stays in schema bounds
+ok 10 - Scaled hunt tiers are server-owned, preview matches encounter, and level 100 stays in schema bounds
+  ---
+  duration_ms: 149.267263
+  type: 'test'
+  ...
+# Subtest: Historical promotion appears once without guessing its level or changing saved attributes
+ok 11 - Historical promotion appears once without guessing its level or changing saved attributes
+  ---
+  duration_ms: 99.579931
+  type: 'test'
+  ...
+# (node:14209) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registration hashes password, preserves case-insensitive unique accounts, no auto login
+ok 12 - registration hashes password, preserves case-insensitive unique accounts, no auto login
+  ---
+  duration_ms: 776.998238
+  type: 'test'
+  ...
+# Subtest: valid login issues opaque cookie and me returns only own account
+ok 13 - valid login issues opaque cookie and me returns only own account
+  ---
+  duration_ms: 705.479069
+  type: 'test'
+  ...
+# Subtest: unknown account and wrong password return same failure
+ok 14 - unknown account and wrong password return same failure
+  ---
+  duration_ms: 852.362609
+  type: 'test'
+  ...
+# Subtest: logout revokes session server side and clears cookie
+ok 15 - logout revokes session server side and clears cookie
+  ---
+  duration_ms: 664.260979
+  type: 'test'
+  ...
+# Subtest: expired sessions cannot authenticate
+ok 16 - expired sessions cannot authenticate
+  ---
+  duration_ms: 697.229762
+  type: 'test'
+  ...
+# Subtest: login rotates prior browser session
+ok 17 - login rotates prior browser session
+  ---
+  duration_ms: 911.523331
+  type: 'test'
+  ...
+# Subtest: foreign or missing origin rejected and non JSON rejected
+ok 18 - foreign or missing origin rejected and non JSON rejected
+  ---
+  duration_ms: 220.987981
+  type: 'test'
+  ...
+# Subtest: malformed data and client supplied economy fields rejected
+ok 19 - malformed data and client supplied economy fields rejected
+  ---
+  duration_ms: 88.830811
+  type: 'test'
+  ...
+# Subtest: auth throttles concurrent expensive requests and resets fixed window
+ok 20 - auth throttles concurrent expensive requests and resets fixed window
+  ---
+  duration_ms: 5473.224309
+  type: 'test'
+  ...
+# Subtest: migration upgrades real schema 1 without dropping character progression
+ok 21 - migration upgrades real schema 1 without dropping character progression
+  ---
+  duration_ms: 99.364514
+  type: 'test'
+  ...
+# (node:14210) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: authenticated roster offers exactly six classes and three slots
+ok 22 - authenticated roster offers exactly six classes and three slots
+  ---
+  duration_ms: 136.828903
+  type: 'test'
+  ...
+# Subtest: anonymous, forged, and expired sessions cannot read or create characters
+ok 23 - anonymous, forged, and expired sessions cannot read or create characters
+  ---
+  duration_ms: 96.383626
+  type: 'test'
+  ...
+# Subtest: server assigns character ownership, level, experience, gold and class attributes
+ok 24 - server assigns character ownership, level, experience, gold and class attributes
+  ---
+  duration_ms: 124.9581
+  type: 'test'
+  ...
+# Subtest: all six classes have server-defined, distinct starting attributes
+ok 25 - all six classes have server-defined, distinct starting attributes
+  ---
+  duration_ms: 109.51536
+  type: 'test'
+  ...
+# Subtest: account isolation: no other roster or client-specified owner
+ok 26 - account isolation: no other roster or client-specified owner
+  ---
+  duration_ms: 128.331924
+  type: 'test'
+  ...
+# Subtest: reject forged stats, invalid names, class prototype keys and malformed inputs
+ok 27 - reject forged stats, invalid names, class prototype keys and malformed inputs
+  ---
+  duration_ms: 100.365618
+  type: 'test'
+  ...
+# Subtest: case-insensitive character names are globally unique
+ok 28 - case-insensitive character names are globally unique
+  ---
+  duration_ms: 95.609896
+  type: 'test'
+  ...
+# Subtest: parallel requests cannot exceed three slots or duplicate names
+ok 29 - parallel requests cannot exceed three slots or duplicate names
+  ---
+  duration_ms: 107.49754
+  type: 'test'
+  ...
+# Subtest: foreign or absent Origin, non-JSON and mutation methods are denied
+ok 30 - foreign or absent Origin, non-JSON and mutation methods are denied
+  ---
+  duration_ms: 213.083871
+  type: 'test'
+  ...
+# Subtest: logout invalidates access to character roster and creation
+ok 31 - logout invalidates access to character roster and creation
+  ---
+  duration_ms: 107.881971
+  type: 'test'
+  ...
+# Subtest: schema 2 migration preserves credentials, sessions and existing progression; persists class
+ok 32 - schema 2 migration preserves credentials, sessions and existing progression; persists class
+  ---
+  duration_ms: 144.730945
+  type: 'test'
+  ...
+# (node:14252) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: schema 4 migration preserves progression and initializes persistent health and mana
+ok 33 - schema 4 migration preserves progression and initializes persistent health and mana
+  ---
+  duration_ms: 123.653787
+  type: 'test'
+  ...
+# Subtest: authenticated combat overview returns owned character, five enemies and class ability
+ok 34 - authenticated combat overview returns owned character, five enemies and class ability
+  ---
+  duration_ms: 125.75081
+  type: 'test'
+  ...
+# Subtest: combat overview and actions reject anonymous, foreign and unknown characters
+ok 35 - combat overview and actions reject anonymous, foreign and unknown characters
+  ---
+  duration_ms: 99.589525
+  type: 'test'
+  ...
+# Subtest: starting an encounter is server-defined, persistent and limited to one active fight
+ok 36 - starting an encounter is server-defined, persistent and limited to one active fight
+  ---
+  duration_ms: 101.429948
+  type: 'test'
+  ...
+# Subtest: start request idempotency returns the same encounter and rejects changed payload
+ok 37 - start request idempotency returns the same encounter and rejects changed payload
+  ---
+  duration_ms: 93.097241
+  type: 'test'
+  ...
+# Subtest: expired start receipt cannot be replayed as a new encounter
+ok 38 - expired start receipt cannot be replayed as a new encounter
+  ---
+  duration_ms: 92.68911
+  type: 'test'
+  ...
+# Subtest: basic attack damages enemy, enemy retaliates and turn is persisted
+ok 39 - basic attack damages enemy, enemy retaliates and turn is persisted
+  ---
+  duration_ms: 92.44555
+  type: 'test'
+  ...
+# Subtest: action request idempotency prevents duplicate damage, turns and rewards
+ok 40 - action request idempotency prevents duplicate damage, turns and rewards
+  ---
+  duration_ms: 97.382691
+  type: 'test'
+  ...
+# Subtest: all six classes receive their own server-defined combat ability
+ok 41 - all six classes receive their own server-defined combat ability
+  ---
+  duration_ms: 117.726267
+  type: 'test'
+  ...
+# Subtest: class ability spends mana and returns class-specific combat feedback
+ok 42 - class ability spends mana and returns class-specific combat feedback
+  ---
+  duration_ms: 108.364163
+  type: 'test'
+  ...
+# Subtest: invalid abilities and insufficient mana do not consume a turn or mana
+ok 43 - invalid abilities and insufficient mana do not consume a turn or mana
+  ---
+  duration_ms: 112.83919
+  type: 'test'
+  ...
+# Subtest: successful flee ends encounter without enemy retaliation
+ok 44 - successful flee ends encounter without enemy retaliation
+  ---
+  duration_ms: 100.234786
+  type: 'test'
+  ...
+# Subtest: victory grants server-side XP and gold and levels up with derived stat growth
+ok 45 - victory grants server-side XP and gold and levels up with derived stat growth
+  ---
+  duration_ms: 106.554674
+  type: 'test'
+  ...
+# Subtest: defeat persists zero health and recovery restores a safe partial reserve
+ok 46 - defeat persists zero health and recovery restores a safe partial reserve
+  ---
+  duration_ms: 129.026499
+  type: 'test'
+  ...
+# Subtest: paid Ashen Camp recovery restores only a partial resource amount and charges server-calculated gold once
+ok 47 - paid Ashen Camp recovery restores only a partial resource amount and charges server-calculated gold once
+  ---
+  duration_ms: 112.151366
+  type: 'test'
+  ...
+# Subtest: paid camp recovery rejects insufficient gold without changing resources or currency
+ok 48 - paid camp recovery rejects insufficient gold without changing resources or currency
+  ---
+  duration_ms: 118.4877
+  type: 'test'
+  ...
+# Subtest: paid camp recovery is blocked during an active encounter and when selected resource is already full
+ok 49 - paid camp recovery is blocked during an active encounter and when selected resource is already full
+  ---
+  duration_ms: 147.782429
+  type: 'test'
+  ...
+# Subtest: foreign origin, methods, forged inputs and body limits are rejected
+ok 50 - foreign origin, methods, forged inputs and body limits are rejected
+  ---
+  duration_ms: 99.796129
+  type: 'test'
+  ...
+# Subtest: account cannot act on another account character or encounter
+ok 51 - account cannot act on another account character or encounter
+  ---
+  duration_ms: 99.35581
+  type: 'test'
+  ...
+# Subtest: stale turn and reused request id with altered payload are rejected
+ok 52 - stale turn and reused request id with altered payload are rejected
+  ---
+  duration_ms: 103.973519
+  type: 'test'
+  ...
+# Subtest: Stage 07 route unlocks only through owned story victories; full route and replay
+ok 53 - Stage 07 route unlocks only through owned story victories; full route and replay
+  ---
+  duration_ms: 186.009771
+  type: 'test'
+  ...
+# Subtest: Stage 07 fleeing and defeat leave story progress locked; duplicate starts are idempotent
+ok 54 - Stage 07 fleeing and defeat leave story progress locked; duplicate starts are idempotent
+  ---
+  duration_ms: 128.824321
+  type: 'test'
+  ...
+# Subtest: Stage 07 schema 4 upgrade preserves character, old victories, credentials and active fights
+ok 55 - Stage 07 schema 4 upgrade preserves character, old victories, credentials and active fights
+  ---
+  duration_ms: 276.713673
+  type: 'test'
+  ...
+# Subtest: Stage 07.2 catalog has 25 unique stronger enemies and one guardian per area
+ok 56 - Stage 07.2 catalog has 25 unique stronger enemies and one guardian per area
+  ---
+  duration_ms: 0.338329
+  type: 'test'
+  ...
+# Subtest: Stage 07.2 combat factory remains opt-in by default; local server enables the approved placeholder build
+ok 57 - Stage 07.2 combat factory remains opt-in by default; local server enables the approved placeholder build
+  ---
+  duration_ms: 124.850801
+  type: 'test'
+  ...
+# Subtest: Stage 07.2 all 25 victories, guardian gates, replay, ownership, tower side branch and prologue isolation
+ok 58 - Stage 07.2 all 25 victories, guardian gates, replay, ownership, tower side branch and prologue isolation
+  ---
+  duration_ms: 310.496145
+  type: 'test'
+  ...
+# Subtest: Stage 07.2 real schema 5 migration preserves all old rows, receipts and active battles; enforces area provenance
+ok 59 - Stage 07.2 real schema 5 migration preserves all old rows, receipts and active battles; enforces area provenance
+  ---
+  duration_ms: 166.160448
+  type: 'test'
+  ...
+# Subtest: Potions: buy once, consume a turn, persist stock, cap recovery and two uses; reject forged/stale requests
+ok 60 - Potions: buy once, consume a turn, persist stock, cap recovery and two uses; reject forged/stale requests
+  ---
+  duration_ms: 110.915604
+  type: 'test'
+  ...
+# Subtest: Potions: full resource and empty stock do not consume a turn; restoration is capped at maximum
+ok 61 - Potions: full resource and empty stock do not consume a turn; restoration is capped at maximum
+  ---
+  duration_ms: 117.143914
+  type: 'test'
+  ...
+# Subtest: Class Mana growth and mastery remain distinct, bounded and server-owned across levels
+ok 62 - Class Mana growth and mastery remain distinct, bounded and server-owned across levels
+  ---
+  duration_ms: 0.701534
+  type: 'test'
+  ...
+# Subtest: Existing active fight clamps legacy MP, spends ranked cost and rejects exhausted casts without a turn; basic attack still works
+ok 63 - Existing active fight clamps legacy MP, spends ranked cost and rejects exhausted casts without a turn; basic attack still works
+  ---
+  duration_ms: 135.863019
+  type: 'test'
+  ...
+# Subtest: Milestones combine actual stat deltas, multiple levels, mastery and newly earned titles; receipt replay is atomic and history is hero-scoped
+ok 64 - Milestones combine actual stat deltas, multiple levels, mastery and newly earned titles; receipt replay is atomic and history is hero-scoped
+  ---
+  duration_ms: 142.179113
+  type: 'test'
+  ...
+# Subtest: Level gains refill both resources to new maxima; ordinary and level-cap victories do not; retries do not refill again
+ok 65 - Level gains refill both resources to new maxima; ordinary and level-cap victories do not; retries do not refill again
+  ---
+  duration_ms: 111.551462
+  type: 'test'
+  ...
+# (node:14274) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Stage 08 migration 007 preserves schema-6 character, combat, route and receipt data
+ok 66 - Stage 08 migration 007 preserves schema-6 character, combat, route and receipt data
+  ---
+  duration_ms: 157.001703
+  type: 'test'
+  ...
+# Subtest: Ashen Camp offers six common equipment slots including Ring and Necklace, without wings or aura
+ok 67 - Ashen Camp offers six common equipment slots including Ring and Necklace, without wings or aura
+  ---
+  duration_ms: 124.714306
+  type: 'test'
+  ...
+# Subtest: shop purchase charges server-owned price once, stores common item and is idempotent
+ok 68 - shop purchase charges server-owned price once, stores common item and is idempotent
+  ---
+  duration_ms: 109.383866
+  type: 'test'
+  ...
+# Subtest: store prevents duplicate ownership and insufficient gold without changing currency
+ok 69 - store prevents duplicate ownership and insufficient gold without changing currency
+  ---
+  duration_ms: 113.126053
+  type: 'test'
+  ...
+# Subtest: equipping weapon, helmet, armor and boots applies server-owned stats and updates character roster
+ok 70 - equipping weapon, helmet, armor and boots applies server-owned stats and updates character roster
+  ---
+  duration_ms: 140.08582
+  type: 'test'
+  ...
+# Subtest: weapon improves damage and armor reduces incoming damage in server combat
+ok 71 - weapon improves damage and armor reduces incoming damage in server combat
+  ---
+  duration_ms: 100.905145
+  type: 'test'
+  ...
+# Subtest: buy and equip are blocked during an active encounter
+ok 72 - buy and equip are blocked during an active encounter
+  ---
+  duration_ms: 97.938199
+  type: 'test'
+  ...
+# Subtest: equipment endpoints enforce authentication, ownership, origin, method and exact payloads
+ok 73 - equipment endpoints enforce authentication, ownership, origin, method and exact payloads
+  ---
+  duration_ms: 117.676343
+  type: 'test'
+  ...
+# Subtest: Ring and Necklace bonuses are server-applied to character stats and maximum Mana
+ok 74 - Ring and Necklace bonuses are server-applied to character stats and maximum Mana
+  ---
+  duration_ms: 116.875672
+  type: 'test'
+  ...
+# Subtest: equipped gear cannot be sold; explicit unequip then sale credits Gold once and stores expensive camp buyback
+ok 75 - equipped gear cannot be sold; explicit unequip then sale credits Gold once and stores expensive camp buyback
+  ---
+  duration_ms: 124.285659
+  type: 'test'
+  ...
+# Subtest: selling and repurchasing enforce ownership, active combat, payload shape and buyback idempotency
+ok 76 - selling and repurchasing enforce ownership, active combat, payload shape and buyback idempotency
+  ---
+  duration_ms: 114.18806
+  type: 'test'
+  ...
+# Subtest: Blacksmith enhancement upgrades stats, renames the item, and persists through sell and repurchase
+ok 77 - Blacksmith enhancement upgrades stats, renames the item, and persists through sell and repurchase
+  ---
+  duration_ms: 106.541615
+  type: 'test'
+  ...
+# Subtest: Blacksmith failure spends gold but never destroys the item or lowers its enhancement level
+ok 78 - Blacksmith failure spends gold but never destroys the item or lowers its enhancement level
+  ---
+  duration_ms: 130.378628
+  type: 'test'
+  ...
+# Subtest: Equipment mutations preserve legitimate warrior resources before and after advancement
+ok 79 - Equipment mutations preserve legitimate warrior resources before and after advancement
+  ---
+  duration_ms: 127.4338
+  type: 'test'
+  ...
+# Subtest: Equipment mutations preserve legitimate mage resources before and after advancement
+ok 80 - Equipment mutations preserve legitimate mage resources before and after advancement
+  ---
+  duration_ms: 139.987581
+  type: 'test'
+  ...
+# Subtest: Equipment mutations preserve legitimate ranger resources before and after advancement
+ok 81 - Equipment mutations preserve legitimate ranger resources before and after advancement
+  ---
+  duration_ms: 130.59543
+  type: 'test'
+  ...
+# Subtest: Equipment mutations preserve legitimate assassin resources before and after advancement
+ok 82 - Equipment mutations preserve legitimate assassin resources before and after advancement
+  ---
+  duration_ms: 126.057736
+  type: 'test'
+  ...
+# Subtest: Equipment mutations preserve legitimate necromancer resources before and after advancement
+ok 83 - Equipment mutations preserve legitimate necromancer resources before and after advancement
+  ---
+  duration_ms: 147.511915
+  type: 'test'
+  ...
+# Subtest: Equipment mutations preserve legitimate paladin resources before and after advancement
+ok 84 - Equipment mutations preserve legitimate paladin resources before and after advancement
+  ---
+  duration_ms: 143.929042
+  type: 'test'
+  ...
+# LOCAL_API_ERROR GET /api/health Error
+# (node:14285) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: health is minimal and read-only
+ok 85 - health is minimal and read-only
+  ---
+  duration_ms: 22.788762
+  type: 'test'
+  ...
+# Subtest: database unavailable fails closed
+ok 86 - database unavailable fails closed
+  ---
+  duration_ms: 0.430615
+  type: 'test'
+  ...
+# Subtest: database errors do not expose internals
+ok 87 - database errors do not expose internals
+  ---
+  duration_ms: 1.056298
+  type: 'test'
+  ...
+# Subtest: all mutation methods refused
+ok 88 - all mutation methods refused
+  ---
+  duration_ms: 1.753806
+  type: 'test'
+  ...
+# Subtest: unimplemented economy and player routes not exposed
+ok 89 - unimplemented economy and player routes not exposed
+  ---
+  duration_ms: 1.143516
+  type: 'test'
+  ...
+# Subtest: foreign browser origin denied
+ok 90 - foreign browser origin denied
+  ---
+  duration_ms: 0.457144
+  type: 'test'
+  ...
+# Subtest: unexpected request origin denied
+ok 91 - unexpected request origin denied
+  ---
+  duration_ms: 0.202128
+  type: 'test'
+  ...
+# Subtest: no permissive CORS or caching; security headers
+ok 92 - no permissive CORS or caching; security headers
+  ---
+  duration_ms: 0.322626
+  type: 'test'
+  ...
+# Subtest: private files and traversal do not resolve
+ok 93 - private files and traversal do not resolve
+  ---
+  duration_ms: 1.022348
+  type: 'test'
+  ...
+# Subtest: database foreign keys reject orphan characters
+ok 94 - database foreign keys reject orphan characters
+  ---
+  duration_ms: 112.593388
+  type: 'test'
+  ...
+# Subtest: database rejects negative economy values and invalid levels
+ok 95 - database rejects negative economy values and invalid levels
+  ---
+  duration_ms: 108.406245
+  type: 'test'
+  ...
+# Subtest: database rejects duplicate IDs and case-insensitive names
+ok 96 - database rejects duplicate IDs and case-insensitive names
+  ---
+  duration_ms: 103.756453
+  type: 'test'
+  ...
+# Subtest: parameterized SQL treats hostile text as data
+ok 97 - parameterized SQL treats hostile text as data
+  ---
+  duration_ms: 110.730761
+  type: 'test'
+  ...
+# Subtest: local database persists and migrations are idempotent
+ok 98 - local database persists and migrations are idempotent
+  ---
+  duration_ms: 120.914981
+  type: 'test'
+  ...
+# Subtest: same-origin visual artwork is served as SVG without opening private paths
+ok 99 - same-origin visual artwork is served as SVG without opening private paths
+  ---
+  duration_ms: 4.836071
+  type: 'test'
+  ...
+# Subtest: same-origin WebP environment artwork is served without exposing private paths
+ok 100 - same-origin WebP environment artwork is served without exposing private paths
+  ---
+  duration_ms: 0.908069
+  type: 'test'
+  ...
+# (node:14296) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Second map separates two territories before the optional advancement milestone; Demon Trials followed by the future passage
+ok 101 - Second map separates two territories before the optional advancement milestone; Demon Trials followed by the future passage
+  ---
+  duration_ms: 1.185378
+  type: 'test'
+  ...
+# Subtest: Sequential gates preserved; level 50 alone never unlocks a planned feature
+ok 102 - Sequential gates preserved; level 50 alone never unlocks a planned feature
+  ---
+  duration_ms: 109.85359
+  type: 'test'
+  ...
+# Subtest: Illustrated map renders nine landmarks with live travel and nonplayable previews
+ok 103 - Illustrated map renders nine landmarks with live travel and nonplayable previews
+  ---
+  duration_ms: 92.700733
+  type: 'test'
+  ...
+# Subtest: Stage 06.10 retains schema 4 without introducing a migration
+ok 104 - Stage 06.10 retains schema 4 without introducing a migration
+  ---
+  duration_ms: 0.803815
+  type: 'test'
+  ...
+# Subtest: Ashen Camp HP and Mana restore actions share a two-column row
+ok 105 - Ashen Camp HP and Mana restore actions share a two-column row
+  ---
+  duration_ms: 1.21465
+  type: 'test'
+  ...
+# Subtest: Ashen Camp layout-only update preserves partial recovery independent of later release versions
+ok 106 - Ashen Camp layout-only update preserves partial recovery independent of later release versions
+  ---
+  duration_ms: 1.638846
+  type: 'test'
+  ...
+# Subtest: Stage 06.11 integrates the full-body transparent Hollow Bandit asset
+ok 107 - Stage 06.11 integrates the full-body transparent Hollow Bandit asset
+  ---
+  duration_ms: 2.978862
+  type: 'test'
+  ...
+# Subtest: Stage 06.11 integrates the full-body transparent Thorn Stalker battlefield asset
+ok 108 - Stage 06.11 integrates the full-body transparent Thorn Stalker battlefield asset
+  ---
+  duration_ms: 1.561392
+  type: 'test'
+  ...
+# Subtest: Stage 06.11 presentation assets and original schema prefix remain intact
+ok 109 - Stage 06.11 presentation assets and original schema prefix remain intact
+  ---
+  duration_ms: 2.917282
+  type: 'test'
+  ...
+# Subtest: Stage 06.12 creature selection cards use the same full-body art as the battlefield
+ok 110 - Stage 06.12 creature selection cards use the same full-body art as the battlefield
+  ---
+  duration_ms: 1.933831
+  type: 'test'
+  ...
+# Subtest: Stage 06.12 keeps all five selection cards mapped and preserves schema 4
+ok 111 - Stage 06.12 keeps all five selection cards mapped and preserves schema 4
+  ---
+  duration_ms: 3.83172
+  type: 'test'
+  ...
+# Subtest: Stage 06.6 articulated-rig history remains documented, but its joints are no longer active
+ok 112 - Stage 06.6 articulated-rig history remains documented, but its joints are no longer active
+  ---
+  duration_ms: 1.21375
+  type: 'test'
+  ...
+# Subtest: Stage 06.8 keeps the assassin actor and nameplate fixed while full-body poses animate
+ok 113 - Stage 06.8 keeps the assassin actor and nameplate fixed while full-body poses animate
+  ---
+  duration_ms: 0.482311
+  type: 'test'
+  ...
+# Subtest: Stage 06.8 remains presentation-only and preserves schema version 4
+ok 114 - Stage 06.8 remains presentation-only and preserves schema version 4
+  ---
+  duration_ms: 1.554242
+  type: 'test'
+  ...
+# Subtest: Stage 06.7 final articulated attempt is explicitly retired after browser review
+ok 115 - Stage 06.7 final articulated attempt is explicitly retired after browser review
+  ---
+  duration_ms: 4.657397
+  type: 'test'
+  ...
+# Subtest: Stage 06.8 maps every assassin combat state to a dedicated full-body pose asset
+ok 116 - Stage 06.8 maps every assassin combat state to a dedicated full-body pose asset
+  ---
+  duration_ms: 0.267385
+  type: 'test'
+  ...
+# Subtest: Stage 06.8 is a visual-only patch with no schema or gameplay change
+ok 117 - Stage 06.8 is a visual-only patch with no schema or gameplay change
+  ---
+  duration_ms: 0.373701
+  type: 'test'
+  ...
+# Subtest: Assassin returns to the new guard after active actions; keyframe sequences finish on guard
+ok 118 - Assassin returns to the new guard after active actions; keyframe sequences finish on guard
+  ---
+  duration_ms: 1.601081
+  type: 'test'
+  ...
+# Subtest: Grave Warden uses the new realistic full-body battlefield asset
+ok 119 - Grave Warden uses the new realistic full-body battlefield asset
+  ---
+  duration_ms: 0.336756
+  type: 'test'
+  ...
+# Subtest: every enemy has an individual attack animation and impact effect
+ok 120 - every enemy has an individual attack animation and impact effect
+  ---
+  duration_ms: 0.304238
+  type: 'test'
+  ...
+# Subtest: Ashen Camp recovery is partial, expensive, server-authoritative and blocked during combat
+ok 121 - Ashen Camp recovery is partial, expensive, server-authoritative and blocked during combat
+  ---
+  duration_ms: 0.775784
+  type: 'test'
+  ...
+# Subtest: Stage 07.1 local cartographic asset and five interactive markers match the existing route
+ok 122 - Stage 07.1 local cartographic asset and five interactive markers match the existing route
+  ---
+  duration_ms: 1.455106
+  type: 'test'
+  ...
+# Subtest: Stage 07.2 area board and Trial Tower are separate destinations inside the map viewport
+ok 123 - Stage 07.2 area board and Trial Tower are separate destinations inside the map viewport
+  ---
+  duration_ms: 1.451531
+  type: 'test'
+  ...
+# Subtest: expanded creatures use premium WebP where delivered and retain unique local placeholders for the rest
+ok 124 - expanded creatures use premium WebP where delivered and retain unique local placeholders for the rest
+  ---
+  duration_ms: 12.822536
+  type: 'test'
+  ...
+# Subtest: Stage 07.2 supplies five distinct local environment placeholders
+ok 125 - Stage 07.2 supplies five distinct local environment placeholders
+  ---
+  duration_ms: 0.564172
+  type: 'test'
+  ...
+# Subtest: expanded encounters are enabled by the local server and placeholder status is exposed to the UI
+ok 126 - expanded encounters are enabled by the local server and placeholder status is exposed to the UI
+  ---
+  duration_ms: 0.344558
+  type: 'test'
+  ...
+# Subtest: new enemy cards and battlefield actors share each creature placeholder asset
+ok 127 - new enemy cards and battlefield actors share each creature placeholder asset
+  ---
+  duration_ms: 0.376055
+  type: 'test'
+  ...
+# Subtest: Stage 08.5 preserves the original four gear slots and adds Ring and Necklace without wings or aura
+ok 128 - Stage 08.5 preserves the original four gear slots and adds Ring and Necklace without wings or aura
+  ---
+  duration_ms: 2.294603
+  type: 'test'
+  ...
+# Subtest: Stage 08 camp shop sells only common generic gear; Trial Tower gear is explicitly reserved
+ok 129 - Stage 08 camp shop sells only common generic gear; Trial Tower gear is explicitly reserved
+  ---
+  duration_ms: 0.524893
+  type: 'test'
+  ...
+# Subtest: Stage 08 equipment effects feed server-authoritative combat and cannot be client supplied
+ok 130 - Stage 08 equipment effects feed server-authoritative combat and cannot be client supplied
+  ---
+  duration_ms: 0.544323
+  type: 'test'
+  ...
+# Subtest: Stage 08 migration is additive, version 007 and preserves the prior six migrations
+ok 131 - Stage 08 migration is additive, version 007 and preserves the prior six migrations
+  ---
+  duration_ms: 0.593215
+  type: 'test'
+  ...
+# Subtest: Introduction uses the same premium primary image as combat for all five starter creatures, not the fallback
+ok 132 - Introduction uses the same premium primary image as combat for all five starter creatures, not the fallback
+  ---
+  duration_ms: 6.491762
+  type: 'test'
+  ...
+# Subtest: compact stat rows retain live server totals, explicit gear bonuses and detailed keyboard accessible explanations
+ok 133 - compact stat rows retain live server totals, explicit gear bonuses and detailed keyboard accessible explanations
+  ---
+  duration_ms: 1.475055
+  type: 'test'
+  ...
+# Subtest: duplicate right-side stat guide removed while six rarity levels remain
+ok 134 - duplicate right-side stat guide removed while six rarity levels remain
+  ---
+  duration_ms: 1.616954
+  type: 'test'
+  ...
+# Subtest: Forgotten Barrow local artwork is available for the area board, encounter and hunt
+ok 135 - Forgotten Barrow local artwork is available for the area board, encounter and hunt
+  ---
+  duration_ms: 5.352061
+  type: 'test'
+  ...
+# Subtest: Tower victory banner reports actual gear grant events rather than hardcoded milestone claims
+ok 136 - Tower victory banner reports actual gear grant events rather than hardcoded milestone claims
+  ---
+  duration_ms: 1.034595
+  type: 'test'
+  ...
+# Subtest: navigation stays above a single adventure viewport that swaps map/boards and battlefield
+ok 137 - navigation stays above a single adventure viewport that swaps map/boards and battlefield
+  ---
+  duration_ms: 1.456838
+  type: 'test'
+  ...
+# Subtest: introductory Forsaken Path is isolated in its own tab and gates the expanded World Map
+ok 138 - introductory Forsaken Path is isolated in its own tab and gates the expanded World Map
+  ---
+  duration_ms: 0.464915
+  type: 'test'
+  ...
+# Subtest: repeatable hunts and Ashen Camp remain separate accessible tabs
+ok 139 - repeatable hunts and Ashen Camp remain separate accessible tabs
+  ---
+  duration_ms: 0.635537
+  type: 'test'
+  ...
+# Subtest: active encounter preserves the selected tab and blocks new fights/equipment changes
+ok 140 - active encounter preserves the selected tab and blocks new fights/equipment changes
+  ---
+  duration_ms: 0.493578
+  type: 'test'
+  ...
+# Subtest: six-slot loadout is visible below the character stats in the left profile
+ok 141 - six-slot loadout is visible below the character stats in the left profile
+  ---
+  duration_ms: 0.872676
+  type: 'test'
+  ...
+# Subtest: defeat screen offers free emergency recovery without requiring the player to open Camp
+ok 142 - defeat screen offers free emergency recovery without requiring the player to open Camp
+  ---
+  duration_ms: 0.388693
+  type: 'test'
+  ...
+# Subtest: recovered characters no longer display a fallen pose or dead-state message
+ok 143 - recovered characters no longer display a fallen pose or dead-state message
+  ---
+  duration_ms: 1.238977
+  type: 'test'
+  ...
+# Subtest: free emergency recovery remains available in Camp and uses the existing server endpoint
+ok 144 - free emergency recovery remains available in Camp and uses the existing server endpoint
+  ---
+  duration_ms: 0.19622
+  type: 'test'
+  ...
+# Subtest: Stage 08.5 schema 9 to 10 migration remains present in the current build
+ok 145 - Stage 08.5 schema 9 to 10 migration remains present in the current build
+  ---
+  duration_ms: 1.175052
+  type: 'test'
+  ...
+# (node:14461) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Balance warrior floor 11 level 16: 10 turns, 94/490 HP
+# Balance warrior floor 11 level 21: 7 turns, 332/590 HP
+# Balance warrior floor 25 level 35: 11 turns, 270/930 HP
+# Balance mage floor 11 level 16: 9 turns, 90/450 HP
+# Balance mage floor 11 level 21: 7 turns, 292/550 HP
+# Balance mage floor 25 level 35: 11 turns, 230/890 HP
+# Balance ranger floor 11 level 16: 10 turns, 74/470 HP
+# Balance ranger floor 11 level 21: 7 turns, 312/570 HP
+# Balance ranger floor 25 level 35: 11 turns, 250/910 HP
+# Balance assassin floor 11 level 16: 9 turns, 100/460 HP
+# Balance assassin floor 11 level 21: 7 turns, 302/560 HP
+# Balance assassin floor 25 level 35: 10 turns, 306/900 HP
+# Balance necromancer floor 11 level 16: 11 turns, 125/470 HP
+# Balance necromancer floor 11 level 21: 8 turns, 344/570 HP
+# Balance necromancer floor 25 level 35: 12 turns, 384/910 HP
+# Balance paladin floor 11 level 16: 9 turns, 234/490 HP
+# Balance paladin floor 11 level 21: 7 turns, 419/590 HP
+# Balance paladin floor 25 level 35: 11 turns, 500/930 HP
+# Subtest: expanded-area monsters unlock strictly one at a time; guardian remains fifth
+ok 146 - expanded-area monsters unlock strictly one at a time; guardian remains fifth
+  ---
+  duration_ms: 213.640844
+  type: 'test'
+  ...
+# Subtest: Trial Tower unlocks after three regions, has 40 sequential unique floors and grants tower-only gear once
+ok 147 - Trial Tower unlocks after three regions, has 40 sequential unique floors and grants tower-only gear once
+  ---
+  duration_ms: 737.611561
+  type: 'test'
+  ...
+# Subtest: selling a first-clear Tower reward cannot regenerate it by replaying the floor
+ok 148 - selling a first-clear Tower reward cannot regenerate it by replaying the floor
+  ---
+  duration_ms: 249.33292
+  type: 'test'
+  ...
+# Subtest: Trial Tower catalog contains 50 distinct floors, elite floor five and boss floor ten
+ok 149 - Trial Tower catalog contains 50 distinct floors, elite floor five and boss floor ten
+  ---
+  duration_ms: 0.308655
+  type: 'test'
+  ...
+# Subtest: equipment stat breakdown exposes base plus gear totals; unequip removes effects but keeps the item
+ok 150 - equipment stat breakdown exposes base plus gear totals; unequip removes effects but keeps the item
+  ---
+  duration_ms: 133.18529
+  type: 'test'
+  ...
+# Subtest: unequip rejects active encounters, invalid slots and foreign character access
+ok 151 - unequip rejects active encounters, invalid slots and foreign character access
+  ---
+  duration_ms: 110.152516
+  type: 'test'
+  ...
+# Subtest: schema 7 to 9 migrations preserve existing characters, gear, equipped slots, encounters and receipts
+ok 152 - schema 7 to 9 migrations preserve existing characters, gear, equipped slots, encounters and receipts
+  ---
+  duration_ms: 207.011158
+  type: 'test'
+  ...
+# Subtest: Stage 08.3 UI swaps map and fight views, enforces visible stat math and exposes unequip
+ok 153 - Stage 08.3 UI swaps map and fight views, enforces visible stat math and exposes unequip
+  ---
+  duration_ms: 3.80516
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum warrior: real combat at floors 11 and 25 with prior earned gear
+ok 154 - Hollow Sanctum warrior: real combat at floors 11 and 25 with prior earned gear
+  ---
+  duration_ms: 295.881454
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum mage: real combat at floors 11 and 25 with prior earned gear
+ok 155 - Hollow Sanctum mage: real combat at floors 11 and 25 with prior earned gear
+  ---
+  duration_ms: 261.382556
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum ranger: real combat at floors 11 and 25 with prior earned gear
+ok 156 - Hollow Sanctum ranger: real combat at floors 11 and 25 with prior earned gear
+  ---
+  duration_ms: 208.045203
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum assassin: real combat at floors 11 and 25 with prior earned gear
+ok 157 - Hollow Sanctum assassin: real combat at floors 11 and 25 with prior earned gear
+  ---
+  duration_ms: 218.926066
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum necromancer: real combat at floors 11 and 25 with prior earned gear
+ok 158 - Hollow Sanctum necromancer: real combat at floors 11 and 25 with prior earned gear
+  ---
+  duration_ms: 247.388798
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum paladin: real combat at floors 11 and 25 with prior earned gear
+ok 159 - Hollow Sanctum paladin: real combat at floors 11 and 25 with prior earned gear
+  ---
+  duration_ms: 260.361015
+  type: 'test'
+  ...
+# Subtest: Tower XP is first-victory only per character and floor, including legacy in-progress replays
+ok 160 - Tower XP is first-victory only per character and floor, including legacy in-progress replays
+  ---
+  duration_ms: 253.463245
+  type: 'test'
+  ...
+# Subtest: Frontier enforces completion, level-independent sequence, ownership and permanent first-clear gear
+ok 161 - Frontier enforces completion, level-independent sequence, ownership and permanent first-clear gear
+  ---
+  duration_ms: 303.682802
+  type: 'test'
+  ...
+# Subtest: Shattered Glacier gates, rewards, replay and character isolation
+ok 162 - Shattered Glacier gates, rewards, replay and character isolation
+  ---
+  duration_ms: 372.471467
+  type: 'test'
+  ...
+# Subtest: Schema 25 upgrade retains active encounters, potion use, cooldowns, gear and history byte-for-value
+ok 163 - Schema 25 upgrade retains active encounters, potion use, cooldowns, gear and history byte-for-value
+  ---
+  duration_ms: 322.717577
+  type: 'test'
+  ...
+# Subtest: Winter Citadel victory gates, optional cave eligibility, reward replay and base class preservation
+ok 164 - Winter Citadel victory gates, optional cave eligibility, reward replay and base class preservation
+  ---
+  duration_ms: 384.038327
+  type: 'test'
+  ...
+# Subtest: Schema 26 to 27 preserves active Glacier combat and dependent records
+ok 165 - Schema 26 to 27 preserves active Glacier combat and dependent records
+  ---
+  duration_ms: 359.604556
+  type: 'test'
+  ...
+# Subtest: Region 03 discovery is independent of optional trials, promotion and stars; real trial victory and replay settle shards
+ok 166 - Region 03 discovery is independent of optional trials, promotion and stars; real trial victory and replay settle shards
+  ---
+  duration_ms: 393.306373
+  type: 'test'
+  ...
+# (node:14467) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Hunt Contracts are a separate optional roster, unlock by reached region, and never advance map progression
+ok 167 - Hunt Contracts are a separate optional roster, unlock by reached region, and never advance map progression
+  ---
+  duration_ms: 184.606238
+  type: 'test'
+  ...
+# Subtest: combat actions preserve the existing view, scroll position and cached battle art
+ok 168 - combat actions preserve the existing view, scroll position and cached battle art
+  ---
+  duration_ms: 1.710903
+  type: 'test'
+  ...
+# Subtest: all eight character stats have expandable explanations matching the combat formulas
+ok 169 - all eight character stats have expandable explanations matching the combat formulas
+  ---
+  duration_ms: 0.844244
+  type: 'test'
+  ...
+# Subtest: Tower marker is moved clear of the printed map title and the premium area scenes are used
+ok 170 - Tower marker is moved clear of the printed map title and the premium area scenes are used
+  ---
+  duration_ms: 1.415016
+  type: 'test'
+  ...
+# Subtest: Introduction remains the five-node story route while Repeatable Hunts render the separate contract board
+ok 171 - Introduction remains the five-node story route while Repeatable Hunts render the separate contract board
+  ---
+  duration_ms: 1.233218
+  type: 'test'
+  ...
+# Subtest: schema 8 to 9 migration preserves characters, gear, active encounters and receipts and adds hunt provenance
+ok 172 - schema 8 to 9 migration preserves characters, gear, active encounters and receipts and adds hunt provenance
+  ---
+  duration_ms: 211.897748
+  type: 'test'
+  ...
+# (node:14483) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: schema 9 to 10 migration preserves existing character, gear, equipment, encounter history and receipts
+ok 173 - schema 9 to 10 migration preserves existing character, gear, equipment, encounter history and receipts
+  ---
+  duration_ms: 188.634838
+  type: 'test'
+  ...
+# Subtest: six equipment slots and rarity palette are explicit and no extra cosmetic slots are introduced
+ok 174 - six equipment slots and rarity palette are explicit and no extra cosmetic slots are introduced
+  ---
+  duration_ms: 1.321598
+  type: 'test'
+  ...
+# Subtest: equipment sell quote is server-calculated and repurchase is deliberately more expensive
+ok 175 - equipment sell quote is server-calculated and repurchase is deliberately more expensive
+  ---
+  duration_ms: 0.345639
+  type: 'test'
+  ...
+# Subtest: Introduction uses original starter creature artwork and Tower marker coordinates match the illustrated tower
+ok 176 - Introduction uses original starter creature artwork and Tower marker coordinates match the illustrated tower
+  ---
+  duration_ms: 1.831691
+  type: 'test'
+  ...
+# Subtest: local-only build records online World Boss, weekly leaderboard, Diamonds and pet companions as future hosted features
+ok 177 - local-only build records online World Boss, weekly leaderboard, Diamonds and pet companions as future hosted features
+  ---
+  duration_ms: 3.030388
+  type: 'test'
+  ...
+# Subtest: Stage 08.6 maps all eight remaining expanded creatures to local premium art in cards and battles
+ok 178 - Stage 08.6 maps all eight remaining expanded creatures to local premium art in cards and battles
+  ---
+  duration_ms: 5.149492
+  type: 'test'
+  ...
+# Subtest: Stage 08.6 art remains present after Stage 09.0 migration
+ok 179 - Stage 08.6 art remains present after Stage 09.0 migration
+  ---
+  duration_ms: 0.507698
+  type: 'test'
+  ...
+# Subtest: Stage 08.7 provides one shared premium equipment image for each universal gear slot
+ok 180 - Stage 08.7 provides one shared premium equipment image for each universal gear slot
+  ---
+  duration_ms: 4.792226
+  type: 'test'
+  ...
+# Subtest: all six classes share slot artwork while rarity controls the premium frame treatment
+ok 181 - all six classes share slot artwork while rarity controls the premium frame treatment
+  ---
+  duration_ms: 2.405547
+  type: 'test'
+  ...
+# Subtest: Stage 08.7 equipment art remains present in the schema 11 build
+ok 182 - Stage 08.7 equipment art remains present in the schema 11 build
+  ---
+  duration_ms: 0.387501
+  type: 'test'
+  ...
+# Subtest: all ten Tower enemies have unique local WebP cutouts and fallbacks in cards and battles
+ok 183 - all ten Tower enemies have unique local WebP cutouts and fallbacks in cards and battles
+  ---
+  duration_ms: 7.189721
+  type: 'test'
+  ...
+# Subtest: premium map keeps dynamic progress, fallback coordinates and real navigation
+ok 184 - premium map keeps dynamic progress, fallback coordinates and real navigation
+  ---
+  duration_ms: 3.205597
+  type: 'test'
+  ...
+# Subtest: Briars and Bone art is a local WebP used by area board and battle, with SVG fallback retained
+ok 185 - Briars and Bone art is a local WebP used by area board and battle, with SVG fallback retained
+  ---
+  duration_ms: 5.881201
+  type: 'test'
+  ...
+# Subtest: primary realm navigation is real, locks during combat and clearly disables unreleased features
+ok 186 - primary realm navigation is real, locks during combat and clearly disables unreleased features
+  ---
+  duration_ms: 2.022372
+  type: 'test'
+  ...
+# Subtest: sidebar equipment has full-width readable labels, responsive cards and retained unequip action
+ok 187 - sidebar equipment has full-width readable labels, responsive cards and retained unequip action
+  ---
+  duration_ms: 6.918441
+  type: 'test'
+  ...
+# (node:14538) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: schema 10 → 11 preserves all saved rows including old victories, active battle, hunt, receipts, equipped gear and buyback
+ok 188 - schema 10 → 11 preserves all saved rows including old victories, active battle, hunt, receipts, equipped gear and buyback
+  ---
+  duration_ms: 265.381223
+  type: 'test'
+  ...
+# Subtest: Hollow Sanctum chapter, reward slots and local temporary artwork are complete
+ok 189 - Hollow Sanctum chapter, reward slots and local temporary artwork are complete
+  ---
+  duration_ms: 2.994816
+  type: 'test'
+  ...
+# Subtest: Tower pages follow first uncleared floor, preserve manual paging, advance at boundaries, and scale beyond 25
+ok 190 - Tower pages follow first uncleared floor, preserve manual paging, advance at boundaries, and scale beyond 25
+  ---
+  duration_ms: 2.360481
+  type: 'test'
+  ...
+# Subtest: Equipment compares same slot: gains, losses, equal, mixed, empty and equipped; no rarity score
+ok 191 - Equipment compares same slot: gains, losses, equal, mixed, empty and equipped; no rarity score
+  ---
+  duration_ms: 0.483172
+  type: 'test'
+  ...
+# Subtest: Start combat jumps to active battlefield after redraw; camp art and markers locally served
+ok 192 - Start combat jumps to active battlefield after redraw; camp art and markers locally served
+  ---
+  duration_ms: 1.533131
+  type: 'test'
+  ...
+# Subtest: Blacksmith UI and Tower reward thumbnails are wired into the camp and victory flows
+ok 193 - Blacksmith UI and Tower reward thumbnails are wired into the camp and victory flows
+  ---
+  duration_ms: 0.341393
+  type: 'test'
+  ...
+# Subtest: Expanded camp uses full artwork, uncropped normalized hotspots and a collapsible fallback; all destinations remain
+ok 194 - Expanded camp uses full artwork, uncropped normalized hotspots and a collapsible fallback; all destinations remain
+  ---
+  duration_ms: 0.606313
+  type: 'test'
+  ...
+# Subtest: Camp home only displays map and destinations; every destination replaces it and returns home
+ok 195 - Camp home only displays map and destinations; every destination replaces it and returns home
+  ---
+  duration_ms: 17.272127
+  type: 'test'
+  ...
+# Subtest: Forge has twelve items per page, a single selected detail, correct action target and retains selection when upgraded
+ok 196 - Forge has twelve items per page, a single selected detail, correct action target and retains selection when upgraded
+  ---
+  duration_ms: 3.822496
+  type: 'test'
+  ...
+# Subtest: Inventory filtering, hiding equipped gear and sell protection work without duplicating store/forge
+ok 197 - Inventory filtering, hiding equipped gear and sell protection work without duplicating store/forge
+  ---
+  duration_ms: 3.640248
+  type: 'test'
+  ...
+# Subtest: Potion shop is a dedicated camp screen and purchase targets correct stock
+ok 198 - Potion shop is a dedicated camp screen and purchase targets correct stock
+  ---
+  duration_ms: 1.466763
+  type: 'test'
+  ...
+# Subtest: Combat potion controls show stock and exact usable recovery, submit current turn and disable invalid uses
+ok 199 - Combat potion controls show stock and exact usable recovery, submit current turn and disable invalid uses
+  ---
+  duration_ms: 1.531938
+  type: 'test'
+  ...
+# Subtest: Potion shop shortcut appears before camp map, shows stock and is reachable from recovery; battle buttons expose disabled reasons
+ok 200 - Potion shop shortcut appears before camp map, shows stock and is reachable from recovery; battle buttons expose disabled reasons
+  ---
+  duration_ms: 1.453163
+  type: 'test'
+  ...
+# Subtest: New inventory items propagate a red dot to both camp inventory controls and clear individually on selection
+ok 201 - New inventory items propagate a red dot to both camp inventory controls and clear individually on selection
+  ---
+  duration_ms: 3.92642
+  type: 'test'
+  ...
+# (node:14571) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real HTTP server accepts enhancement, persists Gold/stats, rejects replay and protects equipped gear
+ok 202 - real HTTP server accepts enhancement, persists Gold/stats, rejects replay and protects equipped gear
+  ---
+  duration_ms: 4286.475109
+  type: 'test'
+  ...
+# (node:14593) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Only +1 guaranteed; every subsequent enhancement chance is strictly lower
+ok 203 - Only +1 guaranteed; every subsequent enhancement chance is strictly lower
+  ---
+  duration_ms: 0.978883
+  type: 'test'
+  ...
+# Subtest: Schema 12 to 13 adds empty potion tables without modifying prior rows
+ok 204 - Schema 12 to 13 adds empty potion tables without modifying prior rows
+  ---
+  duration_ms: 235.953919
+  type: 'test'
+  ...
+# (node:14609) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Schema 13 to 14 preserves active encounters, consumed potions, potion stock, gear, and receipts
+ok 205 - Schema 13 to 14 preserves active encounters, consumed potions, potion stock, gear, and receipts
+  ---
+  duration_ms: 273.203046
+  type: 'test'
+  ...
+# Subtest: Frontier assets, separate screen and five increasing enemy levels are connected
+ok 206 - Frontier assets, separate screen and five increasing enemy levels are connected
+  ---
+  duration_ms: 3.497076
+  type: 'test'
+  ...
+# (node:14620) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Frontier handler admits a level-one hero only to the next earned encounter; victories, not levels, unlock the route
+ok 207 - Frontier handler admits a level-one hero only to the next earned encounter; victories, not levels, unlock the route
+  ---
+  duration_ms: 282.561975
+  type: 'test'
+  ...
+# Subtest: Frontier board shows enemy levels as difficulty and enables the earned next challenge at any player level
+ok 208 - Frontier board shows enemy levels as difficulty and enables the earned next challenge at any player level
+  ---
+  duration_ms: 135.099413
+  type: 'test'
+  ...
+# Subtest: Frontier board keeps territory, active battle, defeated hero and content-disabled locks
+ok 209 - Frontier board keeps territory, active battle, defeated hero and content-disabled locks
+  ---
+  duration_ms: 119.803475
+  type: 'test'
+  ...
+# Subtest: All six classes have distinct local WebP portraits, original Assassin is unchanged, SVGs retained
+ok 210 - All six classes have distinct local WebP portraits, original Assassin is unchanged, SVGs retained
+  ---
+  duration_ms: 4.337676
+  type: 'test'
+  ...
+# Subtest: Class gallery selects real native select value; dropdown selection updates preview and pressed state for all six paths
+ok 211 - Class gallery selects real native select value; dropdown selection updates preview and pressed state for all six paths
+  ---
+  duration_ms: 2.944711
+  type: 'test'
+  ...
+# Subtest: Actual HTTP server serves exact bytes of all six portraits with WebP content type
+ok 212 - Actual HTTP server serves exact bytes of all six portraits with WebP content type
+  ---
+  duration_ms: 1014.096845
+  type: 'test'
+  ...
+# Subtest: Five distinct local transparent WebP sprites are explicitly allowlisted; old cutouts retained
+ok 213 - Five distinct local transparent WebP sprites are explicitly allowlisted; old cutouts retained
+  ---
+  duration_ms: 3.05829
+  type: 'test'
+  ...
+# Subtest: All five premium battle classes use genuine pose sequences and static premium fallbacks; Assassin remains separate
+ok 214 - All five premium battle classes use genuine pose sequences and static premium fallbacks; Assassin remains separate
+  ---
+  duration_ms: 2.742404
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all five new battle sprites with exact bytes and WebP content type
+ok 215 - Live HTTP serves all five new battle sprites with exact bytes and WebP content type
+  ---
+  duration_ms: 854.283458
+  type: 'test'
+  ...
+# (node:14664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Roster mounts only one adventure; new hero preference, manual switch, refresh and stale stored selection are safe
+ok 216 - Roster mounts only one adventure; new hero preference, manual switch, refresh and stale stored selection are safe
+  ---
+  duration_ms: 3.632547
+  type: 'test'
+  ...
+# Subtest: Real server creates all six classes, starts independent encounters, and serves the exact hotfix and matching battle images
+ok 217 - Real server creates all six classes, starts independent encounters, and serves the exact hotfix and matching battle images
+  ---
+  duration_ms: 10045.732624
+  type: 'test'
+  ...
+# (node:14670) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Delete confirmation requires exact case-sensitive name, checkbox, and no pending deletion
+ok 218 - Delete confirmation requires exact case-sensitive name, checkbox, and no pending deletion
+  ---
+  duration_ms: 2.205171
+  type: 'test'
+  ...
+# Subtest: Live deletion is scoped to owned hero, clears dependencies, rejects stale mutations and frees slot/name; new Tower art served
+ok 219 - Live deletion is scoped to owned hero, clears dependencies, rejects stale mutations and frees slot/name; new Tower art served
+  ---
+  duration_ms: 5748.212482
+  type: 'test'
+  ...
+# (node:14719) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Fair play blocks rapid attacks and repeat starts across heroes; no losses, challenge survives reopen, incorrect response rotates, correct response resumes
+ok 220 - Fair play blocks rapid attacks and repeat starts across heroes; no losses, challenge survives reopen, incorrect response rotates, correct response resumes
+  ---
+  duration_ms: 372.759347
+  type: 'test'
+  ...
+# Subtest: Ordinary breaks reset sustained-repeat timer; pending checks are not cleared by breaks
+ok 221 - Ordinary breaks reset sustained-repeat timer; pending checks are not cleared by breaks
+  ---
+  duration_ms: 98.295462
+  type: 'test'
+  ...
+# Subtest: Schema 14 to 15 retains existing rows; adds empty account-scoped state
+ok 222 - Schema 14 to 15 retains existing rows; adds empty account-scoped state
+  ---
+  duration_ms: 283.213111
+  type: 'test'
+  ...
+# (node:14730) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Daily progress is UTC-scoped and distinct; server-owned claims are atomic, single-use, scoped to each hero and reject stale days; title unlocks use existing history
+ok 223 - Daily progress is UTC-scoped and distinct; server-owned claims are atomic, single-use, scoped to each hero and reject stale days; title unlocks use existing history
+  ---
+  duration_ms: 163.839928
+  type: 'test'
+  ...
+# Subtest: Actual server accepts journal routes, preserves titles across reload, and cascades journal rows on confirmed deletion
+ok 224 - Actual server accepts journal routes, preserves titles across reload, and cascades journal rows on confirmed deletion
+  ---
+  duration_ms: 1580.382671
+  type: 'test'
+  ...
+# Subtest: Schema 15 migration preserves prior hero history and supplies retroactive achievements
+ok 225 - Schema 15 migration preserves prior hero history and supplies retroactive achievements
+  ---
+  duration_ms: 189.988983
+  type: 'test'
+  ...
+# Subtest: Actual combat victory advances the journal without a client progress report
+ok 226 - Actual combat victory advances the journal without a client progress report
+  ---
+  duration_ms: 91.005266
+  type: 'test'
+  ...
+# Subtest: Title effects are server-verified, additive to gear, non-stacking, and actually affect combat damage
+ok 227 - Title effects are server-verified, additive to gear, non-stacking, and actually affect combat damage
+  ---
+  duration_ms: 99.352084
+  type: 'test'
+  ...
+# Subtest: Hall of Honors previews one title at a time, shows locked progress and equips or removes only earned titles
+ok 228 - Hall of Honors previews one title at a time, shows locked progress and equips or removes only earned titles
+  ---
+  duration_ms: 3.318153
+  type: 'test'
+  ...
+# Subtest: Relics unlock from existing history, persist one selection, and apply real combat bonuses
+ok 229 - Relics unlock from existing history, persist one selection, and apply real combat bonuses
+  ---
+  duration_ms: 202.452563
+  type: 'test'
+  ...
+# Subtest: Schema 21 saves gain an empty relic slot without changing prior hero and encounter records
+ok 230 - Schema 21 saves gain an empty relic slot without changing prior hero and encounter records
+  ---
+  duration_ms: 226.762944
+  type: 'test'
+  ...
+# Subtest: Companions are earned retroactively, persist a single selection and apply perks once per victory
+ok 231 - Companions are earned retroactively, persist a single selection and apply perks once per victory
+  ---
+  duration_ms: 189.2308
+  type: 'test'
+  ...
+# Subtest: Schema 23 companion selections persist and begin at Bond I with no retroactive bond wins
+ok 232 - Schema 23 companion selections persist and begin at Bond I with no retroactive bond wins
+  ---
+  duration_ms: 295.042199
+  type: 'test'
+  ...
+# Subtest: Journal gallery shows artwork, locked progress, equipped status, and sends collection choices
+ok 233 - Journal gallery shows artwork, locked progress, equipped status, and sends collection choices
+  ---
+  duration_ms: 2.076983
+  type: 'test'
+  ...
+# (node:14752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Schema 16 upgrades additively, no fabricated history, rare reward history survives restart and older accomplishments are not reannounced
+ok 234 - Schema 16 upgrades additively, no fabricated history, rare reward history survives restart and older accomplishments are not reannounced
+  ---
+  duration_ms: 202.608852
+  type: 'test'
+  ...
+# Subtest: Milestone modal renders combined exact values, deduplicates live notifications, permits silent history review and ignores another hero
+ok 235 - Milestone modal renders combined exact values, deduplicates live notifications, permits silent history review and ignores another hero
+  ---
+  duration_ms: 2.248505
+  type: 'test'
+  ...
+# Subtest: Confirmed victory uses actual receipt rewards and defers celebration until one acknowledgement
+ok 236 - Confirmed victory uses actual receipt rewards and defers celebration until one acknowledgement
+  ---
+  duration_ms: 3.223103
+  type: 'test'
+  ...
+# Subtest: Repeat tower victory shows zero XP, no unearned drop, and stale or other hero callbacks cannot dismiss it
+ok 237 - Repeat tower victory shows zero XP, no unearned drop, and stale or other hero callbacks cannot dismiss it
+  ---
+  duration_ms: 0.858335
+  type: 'test'
+  ...
+# Subtest: Combat receipt is saved before rendering and a victory never opens milestone early
+ok 238 - Combat receipt is saved before rendering and a victory never opens milestone early
+  ---
+  duration_ms: 1.113522
+  type: 'test'
+  ...
+# Subtest: One manual buffered move, no early dispatch, no repeating and no cross-turn queue
+ok 239 - One manual buffered move, no early dispatch, no repeating and no cross-turn queue
+  ---
+  duration_ms: 2.983079
+  type: 'test'
+  ...
+# Subtest: Buffered input is cancelled on replacement, switch, flee, hidden or late tab, pending action and modal
+ok 240 - Buffered input is cancelled on replacement, switch, flee, hidden or late tab, pending action and modal
+  ---
+  duration_ms: 4.53659
+  type: 'test'
+  ...
+# Subtest: Reduced motion uses only remaining server cooldown; starts and potions are never queued
+ok 241 - Reduced motion uses only remaining server cooldown; starts and potions are never queued
+  ---
+  duration_ms: 0.618823
+  type: 'test'
+  ...
+# Subtest: Successful combat refresh begins immediately after response, no fixed delay or speculative damage
+ok 242 - Successful combat refresh begins immediately after response, no fixed delay or speculative damage
+  ---
+  duration_ms: 1.426744
+  type: 'test'
+  ...
+# Subtest: Aligned transparent APNG contains seven frames, one playback, distinct timing, and true per-frame pixel changes
+ok 243 - Aligned transparent APNG contains seven frames, one playback, distinct timing, and true per-frame pixel changes
+  ---
+  duration_ms: 4.727982
+  type: 'test'
+  ...
+# Subtest: Warrior normal/special/combo/final strike select real pose files; repeat playback, idle and reduced motion safe
+ok 244 - Warrior normal/special/combo/final strike select real pose files; repeat playback, idle and reduced motion safe
+  ---
+  duration_ms: 1.30187
+  type: 'test'
+  ...
+# Subtest: Confirmed Warrior techniques select separate one-shot animations for a hit, miss, and finishing blow
+ok 245 - Confirmed Warrior techniques select separate one-shot animations for a hit, miss, and finishing blow
+  ---
+  duration_ms: 3.181451
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves exact Warrior guard and animated PNG bytes including playback query
+ok 246 - Live HTTP serves exact Warrior guard and animated PNG bytes including playback query
+  ---
+  duration_ms: 978.304409
+  type: 'test'
+  ...
+# Subtest: Frostveil premium battle and card art resolve to five distinct transparent WebPs, with legacy fallback and no temporary labels
+ok 247 - Frostveil premium battle and card art resolve to five distinct transparent WebPs, with legacy fallback and no temporary labels
+  ---
+  duration_ms: 5.877422
+  type: 'test'
+  ...
+# Subtest: Frontier snapshot advertises premium art, preserves sequential gates and reward identity
+ok 248 - Frontier snapshot advertises premium art, preserves sequential gates and reward identity
+  ---
+  duration_ms: 1.954882
+  type: 'test'
+  ...
+# Subtest: Every canonical weapon has distinct identity-based transparent artwork and preserves slot fallback
+ok 249 - Every canonical weapon has distinct identity-based transparent artwork and preserves slot fallback
+  ---
+  duration_ms: 2.931102
+  type: 'test'
+  ...
+# Subtest: Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+ok 250 - Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+  ---
+  duration_ms: 1.397481
+  type: 'test'
+  ...
+# Subtest: Every canonical helmet has distinct identity-based transparent artwork and preserves slot fallback
+ok 251 - Every canonical helmet has distinct identity-based transparent artwork and preserves slot fallback
+  ---
+  duration_ms: 2.122049
+  type: 'test'
+  ...
+# Subtest: Helmet Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+ok 252 - Helmet Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+  ---
+  duration_ms: 1.15321
+  type: 'test'
+  ...
+# Subtest: Every canonical armor item has distinct identity-based transparent artwork and preserves slot fallback
+ok 253 - Every canonical armor item has distinct identity-based transparent artwork and preserves slot fallback
+  ---
+  duration_ms: 3.194851
+  type: 'test'
+  ...
+# Subtest: Armor Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+ok 254 - Armor Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+  ---
+  duration_ms: 0.491895
+  type: 'test'
+  ...
+# Subtest: Every canonical boots has distinct identity-based transparent artwork and preserves slot fallback
+ok 255 - Every canonical boots has distinct identity-based transparent artwork and preserves slot fallback
+  ---
+  duration_ms: 4.363965
+  type: 'test'
+  ...
+# Subtest: Boots Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+ok 256 - Boots Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+  ---
+  duration_ms: 0.825848
+  type: 'test'
+  ...
+# Subtest: Glacier reward art uses stable item IDs in inventory, equip, buyback and reward previews
+ok 257 - Glacier reward art uses stable item IDs in inventory, equip, buyback and reward previews
+  ---
+  duration_ms: 0.962319
+  type: 'test'
+  ...
+# Subtest: Every canonical ring has distinct identity-based transparent artwork and preserves slot fallback
+ok 258 - Every canonical ring has distinct identity-based transparent artwork and preserves slot fallback
+  ---
+  duration_ms: 4.80842
+  type: 'test'
+  ...
+# Subtest: Ring Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+ok 259 - Ring Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+  ---
+  duration_ms: 0.642277
+  type: 'test'
+  ...
+# Subtest: Every canonical pendant has distinct identity-based transparent artwork and preserves slot fallback
+ok 260 - Every canonical pendant has distinct identity-based transparent artwork and preserves slot fallback
+  ---
+  duration_ms: 2.919455
+  type: 'test'
+  ...
+# Subtest: Pendant Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+ok 261 - Pendant Tower snapshot includes stable reward identities without changing rewards; all equipment surfaces pass the actual item
+  ---
+  duration_ms: 0.57644
+  type: 'test'
+  ...
+# Subtest: Citadel first-clear rewards have distinct identity-based artwork in all equipment views
+ok 262 - Citadel first-clear rewards have distinct identity-based artwork in all equipment views
+  ---
+  duration_ms: 0.781362
+  type: 'test'
+  ...
+# Subtest: Aligned transparent APNG contains six/seven frames, one playback, distinct timing, and true per-frame pixel changes
+ok 263 - Aligned transparent APNG contains six/seven frames, one playback, distinct timing, and true per-frame pixel changes
+  ---
+  duration_ms: 5.3583
+  type: 'test'
+  ...
+# Subtest: Mage normal/special/combo/final strike select real pose files; repeat playback, idle and reduced motion safe
+ok 264 - Mage normal/special/combo/final strike select real pose files; repeat playback, idle and reduced motion safe
+  ---
+  duration_ms: 1.689842
+  type: 'test'
+  ...
+# Subtest: Confirmed Mage techniques select separate one-shot animations for a hit, miss, and finishing blow
+ok 265 - Confirmed Mage techniques select separate one-shot animations for a hit, miss, and finishing blow
+  ---
+  duration_ms: 3.867903
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves exact Mage guard and animated PNG bytes including playback query
+ok 266 - Live HTTP serves exact Mage guard and animated PNG bytes including playback query
+  ---
+  duration_ms: 649.888137
+  type: 'test'
+  ...
+# Subtest: Aligned transparent APNG contains seven frames, one playback, distinct timing, and true per-frame pixel changes
+ok 267 - Aligned transparent APNG contains seven frames, one playback, distinct timing, and true per-frame pixel changes
+  ---
+  duration_ms: 5.090897
+  type: 'test'
+  ...
+# Subtest: Ranger normal/special/combo/final strike select real pose files; repeat playback, idle and reduced motion safe
+ok 268 - Ranger normal/special/combo/final strike select real pose files; repeat playback, idle and reduced motion safe
+  ---
+  duration_ms: 1.366565
+  type: 'test'
+  ...
+# Subtest: Confirmed Ranger techniques select separate one-shot animations for a hit, miss, and finishing blow
+ok 269 - Confirmed Ranger techniques select separate one-shot animations for a hit, miss, and finishing blow
+  ---
+  duration_ms: 3.362788
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves exact Ranger guard and animated PNG bytes including playback query
+ok 270 - Live HTTP serves exact Ranger guard and animated PNG bytes including playback query
+  ---
+  duration_ms: 673.74704
+  type: 'test'
+  ...
+# Subtest: Aligned transparent APNG contains seven frames, one playback, distinct timing, and true per-frame pixel changes
+ok 271 - Aligned transparent APNG contains seven frames, one playback, distinct timing, and true per-frame pixel changes
+  ---
+  duration_ms: 5.55456
+  type: 'test'
+  ...
+# Subtest: Necromancer normal/special/combo/final strike select real pose files; repeat playback, idle and reduced motion safe
+ok 272 - Necromancer normal/special/combo/final strike select real pose files; repeat playback, idle and reduced motion safe
+  ---
+  duration_ms: 1.820254
+  type: 'test'
+  ...
+# Subtest: Confirmed Necromancer techniques select separate one-shot animations for a hit, miss, and finishing blow
+ok 273 - Confirmed Necromancer techniques select separate one-shot animations for a hit, miss, and finishing blow
+  ---
+  duration_ms: 3.793343
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves exact Necromancer guard and animated PNG bytes including playback query
+ok 274 - Live HTTP serves exact Necromancer guard and animated PNG bytes including playback query
+  ---
+  duration_ms: 898.423745
+  type: 'test'
+  ...
+# Subtest: Discovery indicators are per-hero, persistent after reload, acknowledge only selected item, and reflect current claimable rewards
+ok 275 - Discovery indicators are per-hero, persistent after reload, acknowledge only selected item, and reflect current claimable rewards
+  ---
+  duration_ms: 7.106498
+  type: 'test'
+  ...
+# Subtest: Journal navigation renders one section at a time and routes new-title, quest and history notifications
+ok 276 - Journal navigation renders one section at a time and routes new-title, quest and history notifications
+  ---
+  duration_ms: 22.622296
+  type: 'test'
+  ...
+# Subtest: Wider camp retains original height ratio and map-marker positioning; notification scopes exist on real menu and item renderers
+ok 277 - Wider camp retains original height ratio and map-marker positioning; notification scopes exist on real menu and item renderers
+  ---
+  duration_ms: 0.767993
+  type: 'test'
+  ...
+# Subtest: Aligned transparent APNG contains seven frames, one playback, distinct timing, and true per-frame pixel changes
+ok 278 - Aligned transparent APNG contains seven frames, one playback, distinct timing, and true per-frame pixel changes
+  ---
+  duration_ms: 5.414583
+  type: 'test'
+  ...
+# Subtest: Paladin normal/special/combo/final strike select real pose files; repeat playback, idle and reduced motion safe
+ok 279 - Paladin normal/special/combo/final strike select real pose files; repeat playback, idle and reduced motion safe
+  ---
+  duration_ms: 1.982803
+  type: 'test'
+  ...
+# Subtest: Confirmed Paladin techniques select separate one-shot animations for a hit, miss, and finishing blow
+ok 280 - Confirmed Paladin techniques select separate one-shot animations for a hit, miss, and finishing blow
+  ---
+  duration_ms: 3.850547
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves exact Paladin guard and animated PNG bytes including playback query
+ok 281 - Live HTTP serves exact Paladin guard and animated PNG bytes including playback query
+  ---
+  duration_ms: 938.194396
+  type: 'test'
+  ...
+# Subtest: Aligned transparent APNG contains six or seven frames, one playback, distinct timing, and true per-frame pixel changes
+ok 282 - Aligned transparent APNG contains six or seven frames, one playback, distinct timing, and true per-frame pixel changes
+  ---
+  duration_ms: 4.662915
+  type: 'test'
+  ...
+# Subtest: Assassin normal, special, combo, final strike, reduced motion and legacy non-attack routes
+ok 283 - Assassin normal, special, combo, final strike, reduced motion and legacy non-attack routes
+  ---
+  duration_ms: 1.936395
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves exact Assassin guard and animated PNG bytes including playback query
+ok 284 - Live HTTP serves exact Assassin guard and animated PNG bytes including playback query
+  ---
+  duration_ms: 685.221865
+  type: 'test'
+  ...
+# Subtest: Assassin cinematic uses the confirmed ability identity for hits, misses and finishing blows
+ok 285 - Assassin cinematic uses the confirmed ability identity for hits, misses and finishing blows
+  ---
+  duration_ms: 3.654278
+  type: 'test'
+  ...
+# Subtest: All 35 canonical Tower floors resolve to their unique premium card and battle art, with legacy fallbacks
+ok 286 - All 35 canonical Tower floors resolve to their unique premium card and battle art, with legacy fallbacks
+  ---
+  duration_ms: 10.153842
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves exact premium battle and collector artwork bytes and correct content types
+ok 287 - Live HTTP serves exact premium battle and collector artwork bytes and correct content types
+  ---
+  duration_ms: 1055.740265
+  type: 'test'
+  ...
+# Subtest: Glacier battle art resolves to five unique premium sprites with legacy fallbacks
+ok 288 - Glacier battle art resolves to five unique premium sprites with legacy fallbacks
+  ---
+  duration_ms: 2.830283
+  type: 'test'
+  ...
+# Subtest: Citadel battle art resolves to five unique premium sprites with legacy fallbacks
+ok 289 - Citadel battle art resolves to five unique premium sprites with legacy fallbacks
+  ---
+  duration_ms: 2.681954
+  type: 'test'
+  ...
+# Subtest: Dedicated arena renders for all 25 Tower floors, including victory and defeat, without changing elite roles
+ok 290 - Dedicated arena renders for all 25 Tower floors, including victory and defeat, without changing elite roles
+  ---
+  duration_ms: 125.300707
+  type: 'test'
+  ...
+# Subtest: Campaign, ordinary encounters, and hunt contracts keep their existing scenery
+ok 291 - Campaign, ordinary encounters, and hunt contracts keep their existing scenery
+  ---
+  duration_ms: 8.170918
+  type: 'test'
+  ...
+# Subtest: Live HTTP delivers the exact arena WebP and cache-bumped client files
+ok 292 - Live HTTP delivers the exact arena WebP and cache-bumped client files
+  ---
+  duration_ms: 821.067173
+  type: 'test'
+  ...
+# Subtest: All 25 Tower portrait cards keep canonical names, levels, floor roles, reward states and request identities across ten-floor pages
+ok 293 - All 25 Tower portrait cards keep canonical names, levels, floor roles, reward states and request identities across ten-floor pages
+  ---
+  duration_ms: 3.733915
+  type: 'test'
+  ...
+# Subtest: Campaign, Frostveil, intro and hunt cards use canonical names and correct encounter actions; placeholder and gates remain explicit
+ok 294 - Campaign, Frostveil, intro and hunt cards use canonical names and correct encounter actions; placeholder and gates remain explicit
+  ---
+  duration_ms: 4.82221
+  type: 'test'
+  ...
+# Subtest: Card presentation keeps locked text legible, supports keyboard focus, reduced motion and separates scene artwork from battle assets
+ok 295 - Card presentation keeps locked text legible, supports keyboard focus, reduced motion and separates scene artwork from battle assets
+  ---
+  duration_ms: 0.395403
+  type: 'test'
+  ...
+# Subtest: Collector card art is restricted to all twenty-five canonical Tower identities and switches only after a successful image load
+ok 296 - Collector card art is restricted to all twenty-five canonical Tower identities and switches only after a successful image load
+  ---
+  duration_ms: 2.524993
+  type: 'test'
+  ...
+# Subtest: Intro collector art maps all five canonical route identities with original fallback and unchanged lock/action behavior
+ok 297 - Intro collector art maps all five canonical route identities with original fallback and unchanged lock/action behavior
+  ---
+  duration_ms: 0.435352
+  type: 'test'
+  ...
+# Subtest: Blackened Treeline collector images map canonical encounters only; fallback, rewards, locks, guardian role and actions stay intact
+ok 298 - Blackened Treeline collector images map canonical encounters only; fallback, rewards, locks, guardian role and actions stay intact
+  ---
+  duration_ms: 0.461821
+  type: 'test'
+  ...
+# Subtest: Drowned Hollow collector images map canonical encounters only; fallback, rewards, locks, guardian role and actions stay intact
+ok 299 - Drowned Hollow collector images map canonical encounters only; fallback, rewards, locks, guardian role and actions stay intact
+  ---
+  duration_ms: 0.688295
+  type: 'test'
+  ...
+# Subtest: Fallen Ruins collector images map canonical encounters only; fallback, rewards, locks, guardian role and actions stay intact
+ok 300 - Fallen Ruins collector images map canonical encounters only; fallback, rewards, locks, guardian role and actions stay intact
+  ---
+  duration_ms: 1.150968
+  type: 'test'
+  ...
+# Subtest: Disabled controls use a normal arrow, not a loading cursor; enabled buttons retain pointer
+ok 301 - Disabled controls use a normal arrow, not a loading cursor; enabled buttons retain pointer
+  ---
+  duration_ms: 0.532315
+  type: 'test'
+  ...
+# Subtest: Briars collector images map all five canonical encounters with rewards, locks, guardian role, action identity and load fallback
+ok 302 - Briars collector images map all five canonical encounters with rewards, locks, guardian role, action identity and load fallback
+  ---
+  duration_ms: 0.594687
+  type: 'test'
+  ...
+# Subtest: Forgotten Barrow collector images map all five canonical encounters with rewards, locks, guardian role, action identity and load fallback
+ok 303 - Forgotten Barrow collector images map all five canonical encounters with rewards, locks, guardian role, action identity and load fallback
+  ---
+  duration_ms: 0.380741
+  type: 'test'
+  ...
+# Subtest: Repeatable bounties reuse the correct regional collector artwork for all five hunts and preserve live bounty identities and locks
+ok 304 - Repeatable bounties reuse the correct regional collector artwork for all five hunts and preserve live bounty identities and locks
+  ---
+  duration_ms: 0.577741
+  type: 'test'
+  ...
+# Subtest: Bonebound Archer bounty remains selectable when its region unlocks
+ok 305 - Bonebound Archer bounty remains selectable when its region unlocks
+  ---
+  duration_ms: 0.342815
+  type: 'test'
+  ...
+# Subtest: Frostveil Pass environment is premium on entry and encounter board with fallback; entry gates stay intact
+ok 306 - Frostveil Pass environment is premium on entry and encounter board with fallback; entry gates stay intact
+  ---
+  duration_ms: 1.263343
+  type: 'test'
+  ...
+# Subtest: Frostveil collector cards keep canonical names, sequential gates, rewards, actions and separate battle fallback
+ok 307 - Frostveil collector cards keep canonical names, sequential gates, rewards, actions and separate battle fallback
+  ---
+  duration_ms: 0.967637
+  type: 'test'
+  ...
+# Subtest: Glacier collector cards keep canonical names, sequential gates, rewards, actions and separate battle fallback
+ok 308 - Glacier collector cards keep canonical names, sequential gates, rewards, actions and separate battle fallback
+  ---
+  duration_ms: 0.419368
+  type: 'test'
+  ...
+# Subtest: Glacier and Citadel use dedicated environments in map and area board
+ok 309 - Glacier and Citadel use dedicated environments in map and area board
+  ---
+  duration_ms: 1.26126
+  type: 'test'
+  ...
+# Subtest: Citadel collector cards keep canonical names, sequential gates, rewards, actions and separate battle fallback
+ok 310 - Citadel collector cards keep canonical names, sequential gates, rewards, actions and separate battle fallback
+  ---
+  duration_ms: 1.03702
+  type: 'test'
+  ...
+# Subtest: Winter Citadel active battlefield and portrait use dedicated artwork with placeholder fallback
+ok 311 - Winter Citadel active battlefield and portrait use dedicated artwork with placeholder fallback
+  ---
+  duration_ms: 0.353972
+  type: 'test'
+  ...
+# Subtest: All six hotbars show the exact primary and tactical art, cost, and lock state; manual actions preserve IDs and expected turn
+ok 312 - All six hotbars show the exact primary and tactical art, cost, and lock state; manual actions preserve IDs and expected turn
+  ---
+  duration_ms: 11.96393
+  type: 'test'
+  ...
+# Subtest: Cooldown overlay, low Mana, and tactical unlock remain independent
+ok 313 - Cooldown overlay, low Mana, and tactical unlock remain independent
+  ---
+  duration_ms: 1.195753
+  type: 'test'
+  ...
+# Subtest: Opt-in hotkeys use the same buttons and reject repeat, modifiers, dialogs, typing, hidden and pending states, and disabled moves
+ok 314 - Opt-in hotkeys use the same buttons and reject repeat, modifiers, dialogs, typing, hidden and pending states, and disabled moves
+  ---
+  duration_ms: 1.943135
+  type: 'test'
+  ...
+# Subtest: All twelve canonical abilities have distinct effects, retain legacy pose families, and use finite timings
+ok 315 - All twelve canonical abilities have distinct effects, retain legacy pose families, and use finite timings
+  ---
+  duration_ms: 2.669696
+  type: 'test'
+  ...
+# Subtest: Misses never render impact, guard, critical or return effects; ordinary attacks and unknown IDs retain legacy rendering
+ok 316 - Misses never render impact, guard, critical or return effects; ordinary attacks and unknown IDs retain legacy rendering
+  ---
+  duration_ms: 0.686211
+  type: 'test'
+  ...
+# Subtest: Victory, critical effects and protective effects reflect server events; animation is gated by the existing renderer and reduced motion
+ok 317 - Victory, critical effects and protective effects reflect server events; animation is gated by the existing renderer and reduced motion
+  ---
+  duration_ms: 0.693443
+  type: 'test'
+  ...
+# Subtest: Quest ledger preserves progress, claims, exact reward arguments and refresh, without automatic claims
+ok 318 - Quest ledger preserves progress, claims, exact reward arguments and refresh, without automatic claims
+  ---
+  duration_ms: 4.436812
+  type: 'test'
+  ...
+# Subtest: Weekly ledger dispatches the Monday period key and never a daily date
+ok 319 - Weekly ledger dispatches the Monday period key and never a daily date
+  ---
+  duration_ms: 0.878275
+  type: 'test'
+  ...
+# (node:15093) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Five daily contracts use completed UTC history, count distinct regional foes without hunts, allow Tower replays, and keep claims single-use
+ok 320 - Five daily contracts use completed UTC history, count distinct regional foes without hunts, allow Tower replays, and keep claims single-use
+  ---
+  duration_ms: 185.908678
+  type: 'test'
+  ...
+# Subtest: Schema 19 migration preserves every old claim and all other records; new IDs persist and cascade
+ok 321 - Schema 19 migration preserves every old claim and all other records; new IDs persist and cascade
+  ---
+  duration_ms: 331.616972
+  type: 'test'
+  ...
+# (node:15104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Weekly contracts track UTC Monday through Sunday, independent of daily claims and other heroes
+ok 322 - Weekly contracts track UTC Monday through Sunday, independent of daily claims and other heroes
+  ---
+  duration_ms: 197.572372
+  type: 'test'
+  ...
+# Subtest: Schema 20 to 21 adds separate weekly history, preserving daily claims and every previous table
+ok 323 - Schema 20 to 21 adds separate weekly history, preserving daily claims and every previous table
+  ---
+  duration_ms: 327.60315
+  type: 'test'
+  ...
+# Subtest: Bundled honor markup exactly matches all eight original SVG files and scopes every paint server per emblem
+ok 324 - Bundled honor markup exactly matches all eight original SVG files and scopes every paint server per emblem
+  ---
+  duration_ms: 4.774991
+  type: 'test'
+  ...
+# Subtest: A failed refresh pauses stale actions and replaces the old error rather than appending repeated messages
+ok 325 - A failed refresh pauses stale actions and replaces the old error rather than appending repeated messages
+  ---
+  duration_ms: 3.877167
+  type: 'test'
+  ...
+# (node:15126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Calendar rotations are fixed within UTC periods, retain stable claim slots, and do not change reward caps or require new regions
+ok 326 - Calendar rotations are fixed within UTC periods, retain stable claim slots, and do not change reward caps or require new regions
+  ---
+  duration_ms: 109.118558
+  type: 'test'
+  ...
+# Subtest: Potion-free rotations count only eligible wins, reject premature and duplicate claims, preserve earlier claims and reset at boundaries
+ok 327 - Potion-free rotations count only eligible wins, reject premature and duplicate claims, preserve earlier claims and reset at boundaries
+  ---
+  duration_ms: 149.616226
+  type: 'test'
+  ...
+# Subtest: Weekly activity rotation counts distinct UTC victory days, not consecutive logins or repeated battles
+ok 328 - Weekly activity rotation counts distinct UTC victory days, not consecutive logins or repeated battles
+  ---
+  duration_ms: 94.507339
+  type: 'test'
+  ...
+# Subtest: Expanded rotations preserve earlier periods and track potion-free variety and repeat foes separately
+ok 329 - Expanded rotations preserve earlier periods and track potion-free variety and repeat foes separately
+  ---
+  duration_ms: 122.42932
+  type: 'test'
+  ...
+# (node:15132) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Every class has two distinct branches, six nodes and a non-maxable budget; level and rank prerequisites enforced
+ok 330 - Every class has two distinct branches, six nodes and a non-maxable budget; level and rank prerequisites enforced
+  ---
+  duration_ms: 106.66052
+  type: 'test'
+  ...
+# Subtest: Server-authoritative rank spending rejects foreign heroes, invalid payloads, wrong class, stale ranks, combat training and replays
+ok 331 - Server-authoritative rank spending rejects foreign heroes, invalid payloads, wrong class, stale ranks, combat training and replays
+  ---
+  duration_ms: 144.289616
+  type: 'test'
+  ...
+# Subtest: Skill bonuses feed the real combat damage formula without modifying saved base stats or gear
+ok 332 - Skill bonuses feed the real combat damage formula without modifying saved base stats or gear
+  ---
+  duration_ms: 99.58755
+  type: 'test'
+  ...
+# Subtest: Schema 17 upgrade preserves existing rows, retroactively exposes points and persists ranks through reopen
+ok 333 - Schema 17 upgrade preserves existing rows, retroactively exposes points and persists ranks through reopen
+  ---
+  duration_ms: 270.249012
+  type: 'test'
+  ...
+# Subtest: Production skill renderer exposes connected nodes, gates, selected details and confirms training
+ok 334 - Production skill renderer exposes connected nodes, gates, selected details and confirms training
+  ---
+  duration_ms: 105.596811
+  type: 'test'
+  ...
+# Subtest: Actual server accepts the skill route and returns the persisted allocation after reload
+ok 335 - Actual server accepts the skill route and returns the persisted allocation after reload
+  ---
+  duration_ms: 2554.702813
+  type: 'test'
+  ...
+# (node:15148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Respec refunds exactly the earned point budget, preserves base stats and other heroes, and rejects stale builds
+ok 336 - Respec refunds exactly the earned point budget, preserves base stats and other heroes, and rejects stale builds
+  ---
+  duration_ms: 108.38463
+  type: 'test'
+  ...
+# Subtest: Reset endpoint checks ownership, exact confirmation, stale allocations, active combat and replay safety
+ok 337 - Reset endpoint checks ownership, exact confirmation, stale allocations, active combat and replay safety
+  ---
+  duration_ms: 117.551968
+  type: 'test'
+  ...
+# (node:15159) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: All twelve Tier II passives preserve old stat gains and ranks; zero ranks have no effect; respec clears effects
+ok 338 - All twelve Tier II passives preserve old stat gains and ranks; zero ranks have no effect; respec clears effects
+  ---
+  duration_ms: 119.770389
+  type: 'test'
+  ...
+# Subtest: Warrior penetration affects basic and special attacks; defensive passives reduce actual incoming damage with minimum one
+ok 339 - Warrior penetration affects basic and special attacks; defensive passives reduce actual incoming damage with minimum one
+  ---
+  duration_ms: 177.959908
+  type: 'test'
+  ...
+# Subtest: Mage actual casting cost, API display and low-Mana guard agree; receipts do not charge twice
+ok 340 - Mage actual casting cost, API display and low-Mana guard agree; receipts do not charge twice
+  ---
+  duration_ms: 141.616626
+  type: 'test'
+  ...
+# Subtest: Assassin critical chance and Ranger accuracy apply at controlled roll boundaries, with dodge for both
+ok 341 - Assassin critical chance and Ranger accuracy apply at controlled roll boundaries, with dodge for both
+  ---
+  duration_ms: 159.558871
+  type: 'test'
+  ...
+# Subtest: Necromancer bonus drain uses actual HP removed, Paladin bonus heal uses max HP; neither changes rewards
+ok 342 - Necromancer bonus drain uses actual HP removed, Paladin bonus heal uses max HP; neither changes rewards
+  ---
+  duration_ms: 163.178628
+  type: 'test'
+  ...
+# Subtest: Skill tree displays the precise passive value and next rank without replacing the existing stat details
+ok 343 - Skill tree displays the precise passive value and next rank without replacing the existing stat details
+  ---
+  duration_ms: 225.858184
+  type: 'test'
+  ...
+# (node:15170) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Six tactical abilities use existing rank budget and level gate; respec locks them again
+ok 344 - Six tactical abilities use existing rank budget and level gate; respec locks them again
+  ---
+  duration_ms: 100.218285
+  type: 'test'
+  ...
+# Subtest: Server rejects locked, foreign-class and insufficient-Mana tactical actions without changing the turn or resources
+ok 345 - Server rejects locked, foreign-class and insufficient-Mana tactical actions without changing the turn or resources
+  ---
+  duration_ms: 155.250869
+  type: 'test'
+  ...
+# Subtest: Guarded Slash and Aegis Strike halve the immediate hit, spend Mana once, and do not heal
+ok 346 - Guarded Slash and Aegis Strike halve the immediate hit, spend Mana once, and do not heal
+  ---
+  duration_ms: 115.700678
+  type: 'test'
+  ...
+# Subtest: Frost Lance, Pinning Shot and Veil Cut affect only a successful immediate counterattack; a miss grants no protection
+ok 347 - Frost Lance, Pinning Shot and Veil Cut affect only a successful immediate counterattack; a miss grants no protection
+  ---
+  duration_ms: 184.446363
+  type: 'test'
+  ...
+# Subtest: Bone Spear uses its own penetration and no healing; tactical victory grants ordinary rewards exactly once
+ok 348 - Bone Spear uses its own penetration and no healing; tactical victory grants ordinary rewards exactly once
+  ---
+  duration_ms: 143.229469
+  type: 'test'
+  ...
+# Subtest: Battle beat selects the tactical ability name and uses existing animation routing, including misses and victory
+ok 349 - Battle beat selects the tactical ability name and uses existing animation routing, including misses and victory
+  ---
+  duration_ms: 3.493531
+  type: 'test'
+  ...
+# Subtest: Night Pierce unlocks on the offensive branch and enforces eligibility, Mana and independent recovery
+ok 350 - Night Pierce unlocks on the offensive branch and enforces eligibility, Mana and independent recovery
+  ---
+  duration_ms: 260.229502
+  type: 'test'
+  ...
+# Subtest: Every offensive technique has its own branch gate, cast, Mana cost and cooldown
+ok 351 - Every offensive technique has its own branch gate, cast, Mana cost and cooldown
+  ---
+  duration_ms: 161.237442
+  type: 'test'
+  ...
+# Subtest: Eagle Eye Shot can hit and Judgment Strike can crit at rolls just above the normal threshold
+ok 352 - Eagle Eye Shot can hit and Judgment Strike can crit at rolls just above the normal threshold
+  ---
+  duration_ms: 119.382047
+  type: 'test'
+  ...
+# (node:15209) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Primary and tactical abilities have independent turn cooldowns; rejected casts consume no resources or turns, receipts are replay safe
+ok 353 - Primary and tactical abilities have independent turn cooldowns; rejected casts consume no resources or turns, receipts are replay safe
+  ---
+  duration_ms: 135.175183
+  type: 'test'
+  ...
+# Subtest: Missed cast still triggers recovery; hero isolation and victory cleanup preserve rewards
+ok 354 - Missed cast still triggers recovery; hero isolation and victory cleanup preserve rewards
+  ---
+  duration_ms: 106.906642
+  type: 'test'
+  ...
+# Subtest: Schema 18 migration preserves all existing records and recovery rows persist through database reopen
+ok 355 - Schema 18 migration preserves all existing records and recovery rows persist through database reopen
+  ---
+  duration_ms: 263.816061
+  type: 'test'
+  ...
+# Subtest: Client displays turn countdown with independent disabled state and normal cursor
+ok 356 - Client displays turn countdown with independent disabled state and normal cursor
+  ---
+  duration_ms: 1.428095
+  type: 'test'
+  ...
+# (node:15220) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Every class has six passive circles, two active diamonds, header reset and closed contextual dialog
+ok 357 - Every class has six passive circles, two active diamonds, header reset and closed contextual dialog
+  ---
+  duration_ms: 117.00672
+  type: 'test'
+  ...
+# (node:15231) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Every canonical title has a distinct local SVG emblem explicitly registered by the server; no extra title definitions or unsafe SVG content
+ok 358 - Every canonical title has a distinct local SVG emblem explicitly registered by the server; no extra title definitions or unsafe SVG content
+  ---
+  duration_ms: 111.102999
+  type: 'test'
+  ...
+# (node:15242) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: All six classes have fifty-four unique allowlisted illustrated skill nodes and matching detail assets
+ok 359 - All six classes have fifty-four unique allowlisted illustrated skill nodes and matching detail assets
+  ---
+  duration_ms: 105.082512
+  type: 'test'
+  ...
+# Subtest: All six server-defined advanced classes receive distinct cosmetic layers; ordinary, mismatched and unknown classes do not
+ok 360 - All six server-defined advanced classes receive distinct cosmetic layers; ordinary, mismatched and unknown classes do not
+  ---
+  duration_ms: 2.378888
+  type: 'test'
+  ...
+# Subtest: Portrait and promotion preview reuse original base class assets with cosmetic layers; no alternate animation assets needed
+ok 361 - Portrait and promotion preview reuse original base class assets with cosmetic layers; no alternate animation assets needed
+  ---
+  duration_ms: 0.597131
+  type: 'test'
+  ...
+# Subtest: Real battle renderer preserves base class animation dispatch and adds a surge only on confirmed hero actions
+ok 362 - Real battle renderer preserves base class animation dispatch and adds a surge only on confirmed hero actions
+  ---
+  duration_ms: 4.282735
+  type: 'test'
+  ...
+# Subtest: Guardian battle renderer resolves premium WebP and keeps original fallback; quest portrait matches new actor
+ok 363 - Guardian battle renderer resolves premium WebP and keeps original fallback; quest portrait matches new actor
+  ---
+  duration_ms: 2.561327
+  type: 'test'
+  ...
+# (node:15270) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Schema 30 save upgrades preserve Tower history, active battle, cooldowns, potions and existing enhanced gear; tuning applies once
+ok 364 - Schema 30 save upgrades preserve Tower history, active battle, cooldowns, potions and existing enhanced gear; tuning applies once
+  ---
+  duration_ms: 394.642913
+  type: 'test'
+  ...
+# Subtest: Frostbound Spire progression has no class or level gate; exact provenance and first-clear rewards enforced
+ok 365 - Frostbound Spire progression has no class or level gate; exact provenance and first-clear rewards enforced
+  ---
+  duration_ms: 117.399924
+  type: 'test'
+  ...
+# Subtest: New reward stats beat earlier comparable items at equal enhancements
+ok 366 - New reward stats beat earlier comparable items at equal enhancements
+  ---
+  duration_ms: 0.80726
+  type: 'test'
+  ...
+# Subtest: Frostbound Spire collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+ok 367 - Frostbound Spire collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+  ---
+  duration_ms: 6.431293
+  type: 'test'
+  ...
+# (node:15297) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Schema 31 to 32 preserves active floor 30, previous wins, potion/cooldown records, and gear; restart is idempotent
+ok 368 - Schema 31 to 32 preserves active floor 30, previous wins, potion/cooldown records, and gear; restart is idempotent
+  ---
+  duration_ms: 428.080595
+  type: 'test'
+  ...
+# Subtest: Bastion is victory-only, preserves first-clear reward entitlement and rejects mismatched provenance
+ok 369 - Bastion is victory-only, preserves first-clear reward entitlement and rejects mismatched provenance
+  ---
+  duration_ms: 97.051079
+  type: 'test'
+  ...
+# Subtest: New weapon improves on all existing weapon rewards at equal enhancement and five premium sprites retain placeholder fallback
+ok 370 - New weapon improves on all existing weapon rewards at equal enhancement and five premium sprites retain placeholder fallback
+  ---
+  duration_ms: 3.198175
+  type: 'test'
+  ...
+# Subtest: Ascendant Bastion collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+ok 371 - Ascendant Bastion collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+  ---
+  duration_ms: 5.03996
+  type: 'test'
+  ...
+# Subtest: All three new Tower reward illustrations follow stable item identities in equipment, inventory, reward and buyback views
+ok 372 - All three new Tower reward illustrations follow stable item identities in equipment, inventory, reward and buyback views
+  ---
+  duration_ms: 3.756189
+  type: 'test'
+  ...
+# (node:15319) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Vault requires introductory victories, not level, and rejects tampered inputs/foreign hero
+ok 373 - Vault requires introductory victories, not level, and rejects tampered inputs/foreign hero
+  ---
+  duration_ms: 123.206286
+  type: 'test'
+  ...
+# Subtest: Each difficulty earns its listed ranks; two clears shared across all tiers; receipt replay and sibling isolation
+ok 374 - Each difficulty earns its listed ranks; two clears shared across all tiers; receipt replay and sibling isolation
+  ---
+  duration_ms: 151.045433
+  type: 'test'
+  ...
+# Subtest: Flee and defeat do not spend the daily reward; UTC midnight credits completion day and allows next-day clear
+ok 375 - Flee and defeat do not spend the daily reward; UTC midnight credits completion day and allows next-day clear
+  ---
+  duration_ms: 122.10449
+  type: 'test'
+  ...
+# Subtest: Schema 33→34 preserves active battle, potion usage, cooldowns and gem inventory; ledger persists
+ok 376 - Schema 33→34 preserves active battle, potion usage, cooldowns and gem inventory; ledger persists
+  ---
+  duration_ms: 575.959576
+  type: 'test'
+  ...
+# Subtest: Live HTTP Vault entry, victory, exact reward replay, daily lock and fusion inventory
+ok 377 - Live HTTP Vault entry, victory, exact reward replay, daily lock and fusion inventory
+  ---
+  duration_ms: 5082.701741
+  type: 'test'
+  ...
+# Subtest: Daily potion mail is authenticated, per hero, atomic, replay safe and UTC day bound
+ok 378 - Daily potion mail is authenticated, per hero, atomic, replay safe and UTC day bound
+  ---
+  duration_ms: 130.147255
+  type: 'test'
+  ...
+# Subtest: Schema 35 to 36 retains the earlier daily clear; second allowed, third blocked, next day unaffected
+ok 379 - Schema 35 to 36 retains the earlier daily clear; second allowed, third blocked, next day unaffected
+  ---
+  duration_ms: 577.869543
+  type: 'test'
+  ...
+# (node:15330) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: All six slots consume earned rank-three gems, apply equipped bonuses, charge no Gold and prevent duplicate consumption
+ok 380 - All six slots consume earned rank-three gems, apply equipped bonuses, charge no Gold and prevent duplicate consumption
+  ---
+  duration_ms: 136.690297
+  type: 'test'
+  ...
+# Subtest: Socket validates ownership, compatible type, exact rank, enhancement, stale state and combat; rejects old Gold-only requests
+ok 381 - Socket validates ownership, compatible type, exact rank, enhancement, stale state and combat; rejects old Gold-only requests
+  ---
+  duration_ms: 99.417479
+  type: 'test'
+  ...
+# Subtest: Legacy gems become removable rank-one gems; rank-five replacement, buyback and removal conserve gem ownership
+ok 382 - Legacy gems become removable rank-one gems; rank-five replacement, buyback and removal conserve gem ownership
+  ---
+  duration_ms: 104.506904
+  type: 'test'
+  ...
+# Subtest: Migration 34 to 35 preserves legacy gear and gem stock, enforces exclusive ranked socket constraints, persists and cascades
+ok 383 - Migration 34 to 35 preserves legacy gear and gem stock, enforces exclusive ranked socket constraints, persists and cascades
+  ---
+  duration_ms: 585.001002
+  type: 'test'
+  ...
+# Subtest: Vitality and Intelligence sockets update resource maxima without free healing; a full inventory blocks replacement atomically
+ok 384 - Vitality and Intelligence sockets update resource maxima without free healing; a full inventory blocks replacement atomically
+  ---
+  duration_ms: 129.833768
+  type: 'test'
+  ...
+# Subtest: Vault artwork resolves stable catalog IDs and all ten local images are distinct valid WebP files
+ok 385 - Vault artwork resolves stable catalog IDs and all ten local images are distinct valid WebP files
+  ---
+  duration_ms: 10.581342
+  type: 'test'
+  ...
+# Subtest: Vault renderer and Blacksmith show actual gem icons, readable ranks, enemy portraits and unchanged reward lock
+ok 386 - Vault renderer and Blacksmith show actual gem icons, readable ranks, enemy portraits and unchanged reward lock
+  ---
+  duration_ms: 3.87297
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves every new Vault illustration with correct MIME and exact bytes
+ok 387 - Live HTTP serves every new Vault illustration with correct MIME and exact bytes
+  ---
+  duration_ms: 871.336927
+  type: 'test'
+  ...
+# Subtest: All three Vault battle actors use distinct dedicated transparent WebP sprites
+ok 388 - All three Vault battle actors use distinct dedicated transparent WebP sprites
+  ---
+  duration_ms: 1.100343
+  type: 'test'
+  ...
+# (node:15363) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Cumulative schema 30 to 35 playtest migration preserves hero roster, accounts, advancement, contracts, gear, legacy sockets and active combat across repeated opens
+ok 389 - Cumulative schema 30 to 35 playtest migration preserves hero roster, accounts, advancement, contracts, gear, legacy sockets and active combat across repeated opens
+  ---
+  duration_ms: 473.586494
+  type: 'test'
+  ...
+# (node:15380) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Six gem families fuse exactly three matching loose gems, preserving other ranks, types, Gold and socketed gear
+ok 390 - Six gem families fuse exactly three matching loose gems, preserving other ranks, types, Gold and socketed gear
+  ---
+  duration_ms: 143.593356
+  type: 'test'
+  ...
+# Subtest: Fusion consumes exactly 81 base gems for one five-star gem; cannot exceed the cap
+ok 391 - Fusion consumes exactly 81 base gems for one five-star gem; cannot exceed the cap
+  ---
+  duration_ms: 120.157649
+  type: 'test'
+  ...
+# Subtest: Fusion rejects insufficient or mixed gems, invalid ranks, foreign characters, origin and unauthenticated requests, and active battles
+ok 392 - Fusion rejects insufficient or mixed gems, invalid ranks, foreign characters, origin and unauthenticated requests, and active battles
+  ---
+  duration_ms: 100.388441
+  type: 'test'
+  ...
+# Subtest: Fusion receipt replay is idempotent, conflicting payload rejected and failed capacity check preserves input
+ok 393 - Fusion receipt replay is idempotent, conflicting payload rejected and failed capacity check preserves input
+  ---
+  duration_ms: 109.683736
+  type: 'test'
+  ...
+# Subtest: Schema 32→33 migration preserves existing character, equipment and buyback rows and persists loose gems with deletion cascade
+ok 394 - Schema 32→33 migration preserves existing character, equipment and buyback rows and persists loose gems with deletion cascade
+  ---
+  duration_ms: 431.18682
+  type: 'test'
+  ...
+# Subtest: Live HTTP transport accepts authorized fusion, serves inventory and replays exact receipt
+ok 395 - Live HTTP transport accepts authorized fusion, serves inventory and replays exact receipt
+  ---
+  duration_ms: 1665.289466
+  type: 'test'
+  ...
+# (node:15396) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Dusahri example transfer Gold: 2887
+# Subtest: Dusahri weapon example: server quote transfers +6 to Legendary, returns legacy Ruby, auto-equips and charges once
+ok 396 - Dusahri weapon example: server quote transfers +6 to Legendary, returns legacy Ruby, auto-equips and charges once
+  ---
+  duration_ms: 121.949102
+  type: 'test'
+  ...
+# Subtest: Every equipment slot transfers exact +15 increments, returns ranked source gem, preserves destination gem and never grants free resources
+ok 397 - Every equipment slot transfers exact +15 increments, returns ranked source gem, preserves destination gem and never grants free resources
+  ---
+  duration_ms: 139.720069
+  type: 'test'
+  ...
+# Subtest: Transfer rejects wrong slot, equal rank, ownership, forged/stale quote, insufficient Gold and full gem stock atomically
+ok 398 - Transfer rejects wrong slot, equal rank, ownership, forged/stale quote, insufficient Gold and full gem stock atomically
+  ---
+  duration_ms: 105.892021
+  type: 'test'
+  ...
+# Subtest: Active combat blocks quote and confirmation; malformed stored rank is refused
+ok 399 - Active combat blocks quote and confirmation; malformed stored rank is refused
+  ---
+  duration_ms: 128.835585
+  type: 'test'
+  ...
+# (node:15407) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real HTTP transfer preview and confirmation persist exact ranks after server mutation
+ok 400 - real HTTP transfer preview and confirmation persist exact ranks after server mutation
+  ---
+  duration_ms: 1622.545065
+  type: 'test'
+  ...
+# (node:15440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Skill chance grows with Dexterity and accuracy bonuses, retains evasion and stays bounded
+ok 401 - Skill chance grows with Dexterity and accuracy bonuses, retains evasion and stays bounded
+  ---
+  duration_ms: 0.668456
+  type: 'test'
+  ...
+# Subtest: Ascension renderer expands the boss stage and renders a live Health meter, phases, warning and controls
+ok 402 - Ascension renderer expands the boss stage and renders a live Health meter, phases, warning and controls
+  ---
+  duration_ms: 2.345208
+  type: 'test'
+  ...
+# Subtest: Buyback snapshot retains older items for the paginated merchant screen
+ok 403 - Buyback snapshot retains older items for the paginated merchant screen
+  ---
+  duration_ms: 99.549454
+  type: 'test'
+  ...
+# Subtest: Explicit map selections scroll to the ascension action, fall back to detail, and respect reduced motion
+ok 404 - Explicit map selections scroll to the ascension action, fall back to detail, and respect reduced motion
+  ---
+  duration_ms: 2.186454
+  type: 'test'
+  ...
+# (node:15451) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Schema 36 to 37 retains all prior rows, active encounter and daily limits, and reopens idempotently
+ok 405 - Schema 36 to 37 retains all prior rows, active encounter and daily limits, and reopens idempotently
+  ---
+  duration_ms: 887.580745
+  type: 'test'
+  ...
+# Subtest: New Tower floors preserve all prior victories and consume each reward entitlement once without promotion gate
+ok 406 - New Tower floors preserve all prior victories and consume each reward entitlement once without promotion gate
+  ---
+  duration_ms: 119.836866
+  type: 'test'
+  ...
+# Subtest: Ember Throne rewards exceed existing comparable armor and necklaces at equal enhancement, with explicit premium routing and retained fallback
+ok 407 - Ember Throne rewards exceed existing comparable armor and necklaces at equal enhancement, with explicit premium routing and retained fallback
+  ---
+  duration_ms: 5.483054
+  type: 'test'
+  ...
+# Subtest: Ember Throne collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+ok 408 - Ember Throne collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+  ---
+  duration_ms: 5.400693
+  type: 'test'
+  ...
+# Subtest: Both new Tower reward illustrations follow stable item identities in equipment, inventory, reward and buyback views
+ok 409 - Both new Tower reward illustrations follow stable item identities in equipment, inventory, reward and buyback views
+  ---
+  duration_ms: 3.694006
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all twelve Ember Throne assets with correct MIME and exact bytes
+ok 410 - Live HTTP serves all twelve Ember Throne assets with correct MIME and exact bytes
+  ---
+  duration_ms: 745.297294
+  type: 'test'
+  ...
+# (node:15484) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Every ability has a stable cost between mastery ranks; techniques have rank-only cost and discounts survive
+ok 411 - Every ability has a stable cost between mastery ranks; techniques have rank-only cost and discounts survive
+  ---
+  duration_ms: 10.545359
+  type: 'test'
+  ...
+# Subtest: Migration 38 grants one new ring per recorded Winter Crown victory, keeps original equipped armor and ranked gem, preserves sold armor and does not regrant after sale/reopen
+ok 412 - Migration 38 grants one new ring per recorded Winter Crown victory, keeps original equipped armor and ranked gem, preserves sold armor and does not regrant after sale/reopen
+  ---
+  duration_ms: 424.236127
+  type: 'test'
+  ...
+# Subtest: New campaign reward is a ring and a meaningful upgrade over both previous frontier and Tower rings at equal enhancement
+ok 413 - New campaign reward is a ring and a meaningful upgrade over both previous frontier and Tower rings at equal enhancement
+  ---
+  duration_ms: 1.767135
+  type: 'test'
+  ...
+# Subtest: Scaled hunts require explicit start, render a large selected portrait, and preserve selected difficulty and locked states
+ok 414 - Scaled hunts require explicit start, render a large selected portrait, and preserve selected difficulty and locked states
+  ---
+  duration_ms: 3.414294
+  type: 'test'
+  ...
+# (node:15495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: All 12 techniques rank at exact staggered milestones, improve power, retain tactical effects and cost discounts, never bypass branch gates
+ok 415 - All 12 techniques rank at exact staggered milestones, improve power, retain tactical effects and cost discounts, never bypass branch gates
+  ---
+  duration_ms: 2.867698
+  type: 'test'
+  ...
+# Subtest: New technique mastery milestone is persisted and displays only actually unlocked rank increases
+ok 416 - New technique mastery milestone is persisted and displays only actually unlocked rank increases
+  ---
+  duration_ms: 103.670285
+  type: 'test'
+  ...
+# Subtest: Forge distinguishes loose ownership, socketed gems and recipe placeholders, switches selected recipe, blocks unavailable fusion and sends only selected stack
+ok 417 - Forge distinguishes loose ownership, socketed gems and recipe placeholders, switches selected recipe, blocks unavailable fusion and sends only selected stack
+  ---
+  duration_ms: 2.608065
+  type: 'test'
+  ...
+# (node:15506) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Chronicle tracks are fixed by prior-week Tower access; current week and claims stay unchanged
+ok 418 - Chronicle tracks are fixed by prior-week Tower access; current week and claims stay unchanged
+  ---
+  duration_ms: 108.530536
+  type: 'test'
+  ...
+# Subtest: Actual authenticated veteran claims count earned Vault rewards, grant full completion once and roll back at stock cap
+ok 419 - Actual authenticated veteran claims count earned Vault rewards, grant full completion once and roll back at stock cap
+  ---
+  duration_ms: 232.616477
+  type: 'test'
+  ...
+# Subtest: Schema 38 to 39 retains historical claim rows and all prior save data, including after reopen
+ok 420 - Schema 38 to 39 retains historical claim rows and all prior save data, including after reopen
+  ---
+  duration_ms: 544.654767
+  type: 'test'
+  ...
+# Subtest: Starter Chronicle is claimable entirely through introductory foes and completion awards no ranked gem
+ok 421 - Starter Chronicle is claimable entirely through introductory foes and completion awards no ranked gem
+  ---
+  duration_ms: 153.930795
+  type: 'test'
+  ...
+# (node:15517) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Six distinct advancement-only techniques have rank-only costs, no branch gate, and bounded progression
+ok 422 - Six distinct advancement-only techniques have rank-only costs, no branch gate, and bounded progression
+  ---
+  duration_ms: 1.065371
+  type: 'test'
+  ...
+# Subtest: Authenticated casts require an earned matching promotion, expose actual hit chance, consume Mana, and apply class-specific effects and independent cooldowns
+ok 423 - Authenticated casts require an earned matching promotion, expose actual hit chance, consume Mana, and apply class-specific effects and independent cooldowns
+  ---
+  duration_ms: 209.985064
+  type: 'test'
+  ...
+# Subtest: Misses grant no healing, Mana refund or guard; failed foreign and insufficient Mana actions do not mutate combat
+ok 424 - Misses grant no healing, Mana refund or guard; failed foreign and insufficient Mana actions do not mutate combat
+  ---
+  duration_ms: 149.787211
+  type: 'test'
+  ...
+# Subtest: Finishing a foe with Soul Requiem cannot heal for overkill damage and does not duplicate victory rewards
+ok 425 - Finishing a foe with Soul Requiem cannot heal for overkill damage and does not duplicate victory rewards
+  ---
+  duration_ms: 125.944812
+  type: 'test'
+  ...
+# Subtest: Advanced abilities route to existing class combat FX, display in hotbar, skill tree, and history
+ok 426 - Advanced abilities route to existing class combat FX, display in hotbar, skill tree, and history
+  ---
+  duration_ms: 3.265545
+  type: 'test'
+  ...
+# Subtest: New promotions record their exclusive ability and later rank milestones; historical promotion stays unique
+ok 427 - New promotions record their exclusive ability and later rank milestones; historical promotion stays unique
+  ---
+  duration_ms: 109.706128
+  type: 'test'
+  ...
+# Subtest: Each exclusive ability has dedicated canonical icon; skill tree, detail and hotbar use same route
+ok 428 - Each exclusive ability has dedicated canonical icon; skill tree, detail and hotbar use same route
+  ---
+  duration_ms: 3.832791
+  type: 'test'
+  ...
+# Subtest: Winter Sovereign signet art is stable through enhancement and buyback, legacy armor retains its own art
+ok 429 - Winter Sovereign signet art is stable through enhancement and buyback, legacy armor retains its own art
+  ---
+  duration_ms: 2.350596
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all seven Ascendant assets with correct MIME and exact bytes
+ok 430 - Live HTTP serves all seven Ascendant assets with correct MIME and exact bytes
+  ---
+  duration_ms: 703.419964
+  type: 'test'
+  ...
+# (node:15555) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Schema 39 to 40 preserves all existing save rows, active floor 40, cooldowns and daily records on repeated opens
+ok 431 - Schema 39 to 40 preserves all existing save rows, active floor 40, cooldowns and daily records on repeated opens
+  ---
+  duration_ms: 870.249182
+  type: 'test'
+  ...
+# Subtest: Astral Citadel progression preserves existing floor rewards, unlocks on victories without promotion and prohibits duplicate helm rewards
+ok 432 - Astral Citadel progression preserves existing floor rewards, unlocks on victories without promotion and prohibits duplicate helm rewards
+  ---
+  duration_ms: 146.481006
+  type: 'test'
+  ...
+# Subtest: Legendary Astral Sovereign Helm improves on every earlier helmet at every equal enhancement rank; premium art and local placeholder fallback resolve
+ok 433 - Legendary Astral Sovereign Helm improves on every earlier helmet at every equal enhancement rank; premium art and local placeholder fallback resolve
+  ---
+  duration_ms: 8.021326
+  type: 'test'
+  ...
+# Subtest: Astral Citadel collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+ok 434 - Astral Citadel collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+  ---
+  duration_ms: 6.594813
+  type: 'test'
+  ...
+# Subtest: Astral Sovereign Helm illustration follow stable item identities in equipment, inventory, reward and buyback views
+ok 435 - Astral Sovereign Helm illustration follow stable item identities in equipment, inventory, reward and buyback views
+  ---
+  duration_ms: 4.372597
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all eleven Astral Citadel assets with correct MIME and exact bytes
+ok 436 - Live HTTP serves all eleven Astral Citadel assets with correct MIME and exact bytes
+  ---
+  duration_ms: 740.280702
+  type: 'test'
+  ...
+# (node:15588) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Schema 40 to 41 preserves all existing save rows, active floor 45, cooldowns and daily records on repeated opens
+ok 437 - Schema 40 to 41 preserves all existing save rows, active floor 45, cooldowns and daily records on repeated opens
+  ---
+  duration_ms: 1649.407061
+  type: 'test'
+  ...
+# Subtest: Eternal Summit progression preserves existing floor rewards, unlocks on victories without promotion and prohibits duplicate milestone rewards
+ok 438 - Eternal Summit progression preserves existing floor rewards, unlocks on victories without promotion and prohibits duplicate milestone rewards
+  ---
+  duration_ms: 140.867068
+  type: 'test'
+  ...
+# Subtest: Eternal Summit boots and weapon dominate earlier obtainable items at equal enhancement; fallback art resolves
+ok 439 - Eternal Summit boots and weapon dominate earlier obtainable items at equal enhancement; fallback art resolves
+  ---
+  duration_ms: 10.31254
+  type: 'test'
+  ...
+# Subtest: Eternal Summit collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+ok 440 - Eternal Summit collector cards use canonical IDs and all five battle sprites retain alpha and SVG fallback
+  ---
+  duration_ms: 7.960758
+  type: 'test'
+  ...
+# Subtest: Eternal Striders and Monarch’s Legacy illustrations follow stable item identities in equipment, inventory, reward and buyback views
+ok 441 - Eternal Striders and Monarch’s Legacy illustrations follow stable item identities in equipment, inventory, reward and buyback views
+  ---
+  duration_ms: 3.517676
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all twelve Eternal Summit assets with correct MIME and exact bytes
+ok 442 - Live HTTP serves all twelve Eternal Summit assets with correct MIME and exact bytes
+  ---
+  duration_ms: 1201.400692
+  type: 'test'
+  ...
+# (node:15621) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Fissures opens only after Citadel, progresses sequentially, and rewards once without promotion
+ok 443 - Fissures opens only after Citadel, progresses sequentially, and rewards once without promotion
+  ---
+  duration_ms: 104.648117
+  type: 'test'
+  ...
+# Subtest: Schema 41 to 42 preserves an active Citadel encounter and all existing tables, with idempotent reopen
+ok 444 - Schema 41 to 42 preserves an active Citadel encounter and all existing tables, with idempotent reopen
+  ---
+  duration_ms: 1556.43251
+  type: 'test'
+  ...
+# Subtest: Fissure armor exceeds earlier armor, ring is a deliberate defensive sidegrade, and map preserves real names and branch
+ok 445 - Fissure armor exceeds earlier armor, ring is a deliberate defensive sidegrade, and map preserves real names and branch
+  ---
+  duration_ms: 7.787923
+  type: 'test'
+  ...
+# Subtest: Fissures cards and environment are distinct canonical assets with dedicated premium battle sprites
+ok 446 - Fissures cards and environment are distinct canonical assets with dedicated premium battle sprites
+  ---
+  duration_ms: 10.386264
+  type: 'test'
+  ...
+# Subtest: Both Legendary Fissures item illustrations retain stable IDs and slot fallbacks
+ok 447 - Both Legendary Fissures item illustrations retain stable IDs and slot fallbacks
+  ---
+  duration_ms: 1.79753
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all thirteen Ashen Fissures assets with correct MIME and exact bytes
+ok 448 - Live HTTP serves all thirteen Ashen Fissures assets with correct MIME and exact bytes
+  ---
+  duration_ms: 1172.671517
+  type: 'test'
+  ...
+# Subtest: Fissures sprites route to five distinct alpha WebPs with original SVG fallbacks
+ok 449 - Fissures sprites route to five distinct alpha WebPs with original SVG fallbacks
+  ---
+  duration_ms: 33.772415
+  type: 'test'
+  ...
+# (node:15665) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Descent unlocks after Fissures, sequential victories and two first-clear rewards without advancement
+ok 450 - Descent unlocks after Fissures, sequential victories and two first-clear rewards without advancement
+  ---
+  duration_ms: 131.12484
+  type: 'test'
+  ...
+# Subtest: Schema 42 to 43 preserves an active Fissures encounter and all existing tables, with idempotent reopen
+ok 451 - Schema 42 to 43 preserves an active Fissures encounter and all existing tables, with idempotent reopen
+  ---
+  duration_ms: 1127.459636
+  type: 'test'
+  ...
+# Subtest: Descent necklace upgrades prior necklace rewards, boots offer deliberate defensive sidegrade at every enhancement rank
+ok 452 - Descent necklace upgrades prior necklace rewards, boots offer deliberate defensive sidegrade at every enhancement rank
+  ---
+  duration_ms: 7.551645
+  type: 'test'
+  ...
+# Subtest: Descent cards and environment are distinct canonical assets with matching premium battle sprites
+ok 453 - Descent cards and environment are distinct canonical assets with matching premium battle sprites
+  ---
+  duration_ms: 5.191684
+  type: 'test'
+  ...
+# Subtest: Both Legendary Descent item illustrations retain stable IDs and slot fallbacks
+ok 454 - Both Legendary Descent item illustrations retain stable IDs and slot fallbacks
+  ---
+  duration_ms: 2.206243
+  type: 'test'
+  ...
+# Subtest: Live HTTP serves all thirteen Obsidian Descent assets with correct MIME and exact bytes
+ok 455 - Live HTTP serves all thirteen Obsidian Descent assets with correct MIME and exact bytes
+  ---
+  duration_ms: 804.493099
+  type: 'test'
+  ...
+# Subtest: Obsidian Stalker: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 456 - Obsidian Stalker: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 1.171598
+  type: 'test'
+  ...
+# Subtest: Riftbound Executioner: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 457 - Riftbound Executioner: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.330067
+  type: 'test'
+  ...
+# Subtest: Voidglass Matriarch: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 458 - Voidglass Matriarch: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.248706
+  type: 'test'
+  ...
+# Subtest: Hollowflame Oracle: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 459 - Hollowflame Oracle: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.389394
+  type: 'test'
+  ...
+# Subtest: The Obsidian Archon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 460 - The Obsidian Archon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.300714
+  type: 'test'
+  ...
+# Subtest: All five sprites and matching collector cards are distinct
+ok 461 - All five sprites and matching collector cards are distinct
+  ---
+  duration_ms: 2.683937
+  type: 'test'
+  ...
+# Subtest: Descent dedicated landscape is opaque, high-resolution and approximately 16:9
+ok 462 - Descent dedicated landscape is opaque, high-resolution and approximately 16:9
+  ---
+  duration_ms: 2.2992
+  type: 'test'
+  ...
+# Subtest: Descent art is shared by battle, board and map destination, with original fallback
+ok 463 - Descent art is shared by battle, board and map destination, with original fallback
+  ---
+  duration_ms: 2.283867
+  type: 'test'
+  ...
+# Subtest: Release footer and both client cache keys agree with package version
+ok 464 - Release footer and both client cache keys agree with package version
+  ---
+  duration_ms: 0.459507
+  type: 'test'
+  ...
+# (node:15731) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Gate adds exactly five increasingly difficult encounters after Descent; trial follows Gate
+ok 465 - Gate adds exactly five increasingly difficult encounters after Descent; trial follows Gate
+  ---
+  duration_ms: 2.172893
+  type: 'test'
+  ...
+# Subtest: Exact v44 SQL preserves active encounter, potion and cooldown rows from exact v43 combat DDL
+ok 466 - Exact v44 SQL preserves active encounter, potion and cooldown rows from exact v43 combat DDL
+  ---
+  duration_ms: 12.047894
+  type: 'test'
+  ...
+# Subtest: Gate unlocks sequentially on victory, no class-change or level gate; rewards cannot repeat
+ok 467 - Gate unlocks sequentially on victory, no class-change or level gate; rewards cannot repeat
+  ---
+  duration_ms: 25.517915
+  type: 'test'
+  ...
+# Subtest: New ring and helmet dominate existing same-slot frontier, tower and camp rewards at equal rank
+ok 468 - New ring and helmet dominate existing same-slot frontier, tower and camp rewards at equal rank
+  ---
+  duration_ms: 0.669717
+  type: 'test'
+  ...
+# Subtest: Original fallback art registered and version consistent
+ok 469 - Original fallback art registered and version consistent
+  ---
+  duration_ms: 1.662391
+  type: 'test'
+  ...
+# Subtest: Abyssal Gatehound: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 470 - Abyssal Gatehound: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 1.569108
+  type: 'test'
+  ...
+# Subtest: Riftseal Knight: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 471 - Riftseal Knight: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.435843
+  type: 'test'
+  ...
+# Subtest: Abyssal Hexweaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 472 - Abyssal Hexweaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.324118
+  type: 'test'
+  ...
+# Subtest: Gatebound Behemoth: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 473 - Gatebound Behemoth: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.638451
+  type: 'test'
+  ...
+# Subtest: The Abyssal Gatekeeper: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 474 - The Abyssal Gatekeeper: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.390566
+  type: 'test'
+  ...
+# Subtest: All five sprites and matching collector cards are distinct
+ok 475 - All five sprites and matching collector cards are distinct
+  ---
+  duration_ms: 3.156554
+  type: 'test'
+  ...
+# Subtest: Gate collector cards match combat identities and preserve the fallback when card loading fails
+ok 476 - Gate collector cards match combat identities and preserve the fallback when card loading fails
+  ---
+  duration_ms: 1.737421
+  type: 'test'
+  ...
+# Subtest: Both Gate Legendary item illustrations resolve by stable ID with slot fallback
+ok 477 - Both Gate Legendary item illustrations resolve by stable ID with slot fallback
+  ---
+  duration_ms: 1.379534
+  type: 'test'
+  ...
+# Subtest: Gate premium environment and original SVG fallback are registered
+ok 478 - Gate premium environment and original SVG fallback are registered
+  ---
+  duration_ms: 1.222632
+  type: 'test'
+  ...
+# Subtest: Dedicated Gate battlefield has opaque 1672×941 WebP dimensions
+ok 479 - Dedicated Gate battlefield has opaque 1672×941 WebP dimensions
+  ---
+  duration_ms: 1.68876
+  type: 'test'
+  ...
+# Subtest: Gate map, board, battlefield and portrait paths share dedicated art and original fallback
+ok 480 - Gate map, board, battlefield and portrait paths share dedicated art and original fallback
+  ---
+  duration_ms: 1.867774
+  type: 'test'
+  ...
+# Subtest: All five final Gate collector cards are opaque 420×630 WebP
+ok 481 - All five final Gate collector cards are opaque 420×630 WebP
+  ---
+  duration_ms: 0.872417
+  type: 'test'
+  ...
+# (node:15760) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Trial catalog follows Gate with five escalating encounters and fixed rewards
+ok 482 - Trial catalog follows Gate with five escalating encounters and fixed rewards
+  ---
+  duration_ms: 1.582523
+  type: 'test'
+  ...
+# Subtest: Exact v45 migration preserves v44 active Gate fight, potion usage and cooldowns
+ok 483 - Exact v45 migration preserves v44 active Gate fight, potion usage and cooldowns
+  ---
+  duration_ms: 11.905524
+  type: 'test'
+  ...
+# Subtest: Gate defeat or flee cannot unlock trials; optional class promotion and level do not gate entry
+ok 484 - Gate defeat or flee cannot unlock trials; optional class promotion and level do not gate entry
+  ---
+  duration_ms: 30.169152
+  type: 'test'
+  ...
+# Subtest: Only settled victories earn shards, first clears and replays are deterministic; rollback and repeated reads grant nothing extra
+ok 485 - Only settled victories earn shards, first clears and replays are deterministic; rollback and repeated reads grant nothing extra
+  ---
+  duration_ms: 9.61731
+  type: 'test'
+  ...
+# Subtest: Trial placeholder paths registered, UI shows first clear/replay materials and combat uses existing victory settlement
+ok 486 - Trial placeholder paths registered, UI shows first clear/replay materials and combat uses existing victory settlement
+  ---
+  duration_ms: 2.290897
+  type: 'test'
+  ...
+# Subtest: Ashmaw Demon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 487 - Ashmaw Demon: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.953056
+  type: 'test'
+  ...
+# Subtest: Soulreaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 488 - Soulreaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.331509
+  type: 'test'
+  ...
+# Subtest: Bloodweaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 489 - Bloodweaver: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.222579
+  type: 'test'
+  ...
+# Subtest: Iron Tyrant: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 490 - Iron Tyrant: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.458697
+  type: 'test'
+  ...
+# Subtest: The Demon Sovereign: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+ok 491 - The Demon Sovereign: canonical premium sprite, alpha, static HTTP registration and SVG fallback
+  ---
+  duration_ms: 0.315906
+  type: 'test'
+  ...
+# Subtest: All five sprites and matching collector cards are distinct
+ok 492 - All five sprites and matching collector cards are distinct
+  ---
+  duration_ms: 2.803153
+  type: 'test'
+  ...
+# Subtest: Demon collector cards match combat identities and preserve the fallback when card loading fails
+ok 493 - Demon collector cards match combat identities and preserve the fallback when card loading fails
+  ---
+  duration_ms: 1.231396
+  type: 'test'
+  ...
+# Subtest: Demon Shard icon registered and integrated into earned notice
+ok 494 - Demon Shard icon registered and integrated into earned notice
+  ---
+  duration_ms: 0.320222
+  type: 'test'
+  ...
+# Subtest: Demon collector card dimensions are 420×630 and original fallback retained
+ok 495 - Demon collector card dimensions are 420×630 and original fallback retained
+  ---
+  duration_ms: 1.169244
+  type: 'test'
+  ...
+# Subtest: Dedicated Demon Trials battlefield is opaque 1672×941 WebP
+ok 496 - Dedicated Demon Trials battlefield is opaque 1672×941 WebP
+  ---
+  duration_ms: 1.891519
+  type: 'test'
+  ...
+# Subtest: Demon Trials map, board, battlefield and portrait paths share dedicated environment and original fallback
+ok 497 - Demon Trials map, board, battlefield and portrait paths share dedicated environment and original fallback
+  ---
+  duration_ms: 2.689386
+  type: 'test'
+  ...
+# Subtest: Five final Demon Trials collector cards are opaque 420×630 WebP
+ok 498 - Five final Demon Trials collector cards are opaque 420×630 WebP
+  ---
+  duration_ms: 1.086112
+  type: 'test'
+  ...
+# (node:15797) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Additive v46 migration preserves equipment, buyback, ranked gems, gold, and defaults old gear to zero stars
+ok 499 - Additive v46 migration preserves equipment, buyback, ranked gems, gold, and defaults old gear to zero stars
+  ---
+  duration_ms: 3.87896
+  type: 'test'
+  ...
+# Subtest: Gold cannot buy stars; only owned item, earned victory material, no active combat
+ok 500 - Gold cannot buy stars; only owned item, earned victory material, no active combat
+  ---
+  duration_ms: 2.108259
+  type: 'test'
+  ...
+# Subtest: All five guaranteed ranks, exact ledger costs and max cap; stale and duplicate requests never debit twice
+ok 501 - All five guaranteed ranks, exact ledger costs and max cap; stale and duplicate requests never debit twice
+  ---
+  duration_ms: 3.748507
+  type: 'test'
+  ...
+# Subtest: Rollback restores stars and shard balance together, and retry can settle once
+ok 502 - Rollback restores stars and shard balance together, and retry can settle once
+  ---
+  duration_ms: 1.629562
+  type: 'test'
+  ...
+# Subtest: Two items cannot overspend shared character shard balance, defeated and hunt rows earn nothing
+ok 503 - Two items cannot overspend shared character shard balance, defeated and hunt rows earn nothing
+  ---
+  duration_ms: 1.377511
+  type: 'test'
+  ...
+# Subtest: Star bonuses add independently to enhanced and socketed values without mutating base stats
+ok 504 - Star bonuses add independently to enhanced and socketed values without mutating base stats
+  ---
+  duration_ms: 1.51236
+  type: 'test'
+  ...
+# Subtest: Persisted rank and ledger survive reopen; removing item does not refund shards, character deletion cascades ledger
+ok 505 - Persisted rank and ledger survive reopen; removing item does not refund shards, character deletion cascades ledger
+  ---
+  duration_ms: 51.247351
+  type: 'test'
+  ...
+# Subtest: Source integrates stars in stat aggregation and sale/repurchase, not enhancement or gem mutation; API uses existing receipt transaction
+ok 506 - Source integrates stars in stat aggregation and sale/repurchase, not enhancement or gem mutation; API uses existing receipt transaction
+  ---
+  duration_ms: 2.401191
+  type: 'test'
+  ...
+# (node:15803) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real HTTP star ascension, replay, equipped stats, and buyback persistence
+ok 507 - real HTTP star ascension, replay, equipped stats, and buyback persistence
+  ---
+  duration_ms: 1157.98318
+  type: 'test'
+  ...
+# (node:15809) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Future passage is a ninth landmark, never a combat area or travel destination in this release
+ok 508 - Future passage is a ninth landmark, never a combat area or travel destination in this release
+  ---
+  duration_ms: 1.840404
+  type: 'test'
+  ...
+# Subtest: Gate clear discovers passage with zero trial victories; defeats/flees cannot substitute; optional trials never revoke it
+ok 509 - Gate clear discovers passage with zero trial victories; defeats/flees cannot substitute; optional trials never revoke it
+  ---
+  duration_ms: 34.100434
+  type: 'test'
+  ...
+# Subtest: Future passage inspection is read-only and never enters an area; both states explain requirements
+ok 510 - Future passage inspection is read-only and never enters an area; both states explain requirements
+  ---
+  duration_ms: 21.890496
+  type: 'test'
+  ...
+# Subtest: Map route branches directly from Gate to northern edge, with matching marker CSS and cache key
+ok 511 - Map route branches directly from Gate to northern edge, with matching marker CSS and cache key
+  ---
+  duration_ms: 1.439803
+  type: 'test'
+  ...
+# Subtest: All nine compact directory buttons have matching map IDs, symbols, explicit readable status and accessible names
+ok 512 - All nine compact directory buttons have matching map IDs, symbols, explicit readable status and accessible names
+  ---
+  duration_ms: 5.95554
+  type: 'test'
+  ...
+# Subtest: Directory uses identical navigation and selection state as map pins, including locked exit
+ok 513 - Directory uses identical navigation and selection state as map pins, including locked exit
+  ---
+  duration_ms: 5.5549
+  type: 'test'
+  ...
+# Subtest: Responsive layout uses actual container width, visible keyboard focus, minimum directory targets and fixed-width route strokes
+ok 514 - Responsive layout uses actual container width, visible keyboard focus, minimum directory targets and fixed-width route strokes
+  ---
+  duration_ms: 1.313106
+  type: 'test'
+  ...
+# Subtest: Stage 06 artwork exists and every new asset is explicitly allowlisted
+ok 515 - Stage 06 artwork exists and every new asset is explicitly allowlisted
+  ---
+  duration_ms: 3.882344
+  type: 'test'
+  ...
+# Subtest: Assassin uses full-body pose sequences instead of articulated body-part rigging
+ok 516 - Assassin uses full-body pose sequences instead of articulated body-part rigging
+  ---
+  duration_ms: 7.617511
+  type: 'test'
+  ...
+# Subtest: combat renderer connects server events to class, enemy and outcome animation states
+ok 517 - combat renderer connects server events to class, enemy and outcome animation states
+  ---
+  duration_ms: 0.293213
+  type: 'test'
+  ...
+# Subtest: Stage 06.4 remains presentation-only with no new database migration
+ok 518 - Stage 06.4 remains presentation-only with no new database migration
+  ---
+  duration_ms: 0.422403
+  type: 'test'
+  ...
+# Subtest: Stage 06.2 uses premium Ash Wolf artwork and event-specific CSS motion without gameplay changes
+ok 519 - Stage 06.2 uses premium Ash Wolf artwork and event-specific CSS motion without gameplay changes
+  ---
+  duration_ms: 0.641986
+  type: 'test'
+  ...
+# Subtest: Stage 06.3 provides a longer, visible assassin attack sequence and class-specific combat choreography
+ok 520 - Stage 06.3 provides a longer, visible assassin attack sequence and class-specific combat choreography
+  ---
+  duration_ms: 1.694098
+  type: 'test'
+  ...
+# Subtest: Stage 06.4 replaces every starter mob placeholder with premium encounter artwork
+ok 521 - Stage 06.4 replaces every starter mob placeholder with premium encounter artwork
+  ---
+  duration_ms: 0.991993
+  type: 'test'
+  ...
+# Subtest: Stage 06.4 hides authenticated login UI and moves character creation into a modal
+ok 522 - Stage 06.4 hides authenticated login UI and moves character creation into a modal
+  ---
+  duration_ms: 0.275316
+  type: 'test'
+  ...
+# Subtest: XP and gold resources use separate accessible SVG icons in profiles and victory rewards
+ok 523 - XP and gold resources use separate accessible SVG icons in profiles and victory rewards
+  ---
+  duration_ms: 0.302155
+  type: 'test'
+  ...
+# Subtest: Stage 06.8 retires the articulated rig while preserving its source assets for rollback
+ok 524 - Stage 06.8 retires the articulated rig while preserving its source assets for rollback
+  ---
+  duration_ms: 0.788223
+  type: 'test'
+  ...
+# Subtest: Stage 06.5 preserves the old APNG as a resilient fallback and does not add a migration
+ok 525 - Stage 06.5 preserves the old APNG as a resilient fallback and does not add a migration
+  ---
+  duration_ms: 0.314855
+  type: 'test'
+  ...
+1..525
+# tests 525
+# suites 0
+# pass 525
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37799.145975

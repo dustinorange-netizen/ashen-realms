@@ -38,13 +38,14 @@ test('every enemy has an individual attack animation and impact effect',()=>{
   assert.match(css,/data-beat="enemy-attack"\] \.battle-enemy[\s\S]*?animation:none !important/);
 });
 
-test('Ashen Camp recovery is partial, expensive, server-authoritative and blocked during combat',()=>{
+test('Ashen Camp recovery is partial, proportional, server-authoritative and blocked during combat',()=>{
   const combat=read('src/combat.mjs');
   assert.match(combat,/function restorationOptions/);
   assert.match(combat,/Math\.ceil\(max\.health\*0\.35\)/);
   assert.match(combat,/Math\.ceil\(max\.mana\*0\.35\)/);
-  assert.match(combat,/40\+level\*12/);
-  assert.match(combat,/35\+level\*10/);
+  assert.match(combat,/40\+hero\*12/);
+  assert.match(combat,/35\+hero\*10/);
+  assert.match(combat,/fullPrice\*discount\*Math\.min\(1,amount\/chunk\)/);
   assert.match(combat,/path==='\/api\/combat\/restore'/);
   assert.match(combat,/gold=gold-\?/);
   assert.match(combat,/readActive\.get\(character\.id\)/);

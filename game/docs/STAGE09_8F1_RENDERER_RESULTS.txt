@@ -1,0 +1,20 @@
+clear 1200 {'map': 1118, 'pins': 9, 'clip': [], 'over': [], 'compact': False, 'visibleEntries': 0, 'minEntryHeight': None, 'overflow': False}
+clear 1000 {'map': 918, 'pins': 9, 'clip': [], 'over': [], 'compact': False, 'visibleEntries': 0, 'minEntryHeight': None, 'overflow': False}
+clear 960 {'map': 878, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+clear 900 {'map': 818, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+clear 768 {'map': 686, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+clear 600 {'map': 546, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+clear 480 {'map': 426, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+clear 390 {'map': 336, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+clear 320 {'map': 266, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+clear keyboard activation passed
+mixed 1200 {'map': 1118, 'pins': 9, 'clip': [], 'over': [], 'compact': False, 'visibleEntries': 0, 'minEntryHeight': None, 'overflow': False}
+mixed 1000 {'map': 918, 'pins': 9, 'clip': [], 'over': [], 'compact': False, 'visibleEntries': 0, 'minEntryHeight': None, 'overflow': False}
+mixed 960 {'map': 878, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+mixed 900 {'map': 818, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+mixed 768 {'map': 686, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+mixed 600 {'map': 546, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+mixed 480 {'map': 426, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+mixed 390 {'map': 336, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+mixed 320 {'map': 266, 'pins': 9, 'clip': [], 'over': [], 'compact': True, 'visibleEntries': 9, 'minEntryHeight': 54.09375, 'overflow': False}
+mixed keyboard activation passed

@@ -1,0 +1,1 @@
+Stop server and privately back up game/data. Extract ZIP into repository root. cd game; verify package version 0.9.5-skills.17; npm.cmd test (313 expected); npm.cmd start; Ctrl+F5. Startup migrates schema 19 to 20 automatically and preserves claims. Never db:init. Cumulative from skills.5.

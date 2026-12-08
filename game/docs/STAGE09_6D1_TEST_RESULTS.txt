@@ -1,0 +1,5 @@
+Node 22.16.0
+Final reconstructed full npm test: 342 passed / 0 failed.
+Focused renderer / equipment / HTTP suite: 23 passed / 0 failed.
+Prior 412 art files byte-identical.
+Windows review and missing three original historical tests pending.

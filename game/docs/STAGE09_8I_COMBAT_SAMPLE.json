@@ -1,0 +1,1471 @@
+{
+  "ashmaw": [
+    {
+      "areaIndex": 6,
+      "enemy": "demon_ashmaw",
+      "floor": 1,
+      "promoted": false,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "assassin",
+      "wins": 2,
+      "remaining": [
+        2660,
+        2660
+      ],
+      "losses": [],
+      "casts": 0,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 17,
+          "enemyRemaining": 0,
+          "endHealth": 2660,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 16,
+          "enemyRemaining": 0,
+          "endHealth": 2660,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 1,
+          "mpPots": 1,
+          "potionGold": 1410,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_ashmaw",
+      "floor": 1,
+      "promoted": false,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "warrior",
+      "wins": 2,
+      "remaining": [
+        2690,
+        2690
+      ],
+      "losses": [],
+      "casts": 0,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 22,
+          "enemyRemaining": 0,
+          "endHealth": 2690,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 21,
+          "enemyRemaining": 0,
+          "endHealth": 2690,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_ashmaw",
+      "floor": 1,
+      "promoted": false,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "mage",
+      "wins": 2,
+      "remaining": [
+        2650,
+        2650
+      ],
+      "losses": [],
+      "casts": 0,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 17,
+          "enemyRemaining": 0,
+          "endHealth": 2650,
+          "endMana": 699,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 15,
+          "enemyRemaining": 0,
+          "endHealth": 2650,
+          "endMana": 699,
+          "levelAfter": 96,
+          "hpPots": 1,
+          "mpPots": 0,
+          "potionGold": 805,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_ashmaw",
+      "floor": 1,
+      "promoted": false,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "ranger",
+      "wins": 2,
+      "remaining": [
+        2670,
+        2670
+      ],
+      "losses": [],
+      "casts": 0,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 20,
+          "enemyRemaining": 0,
+          "endHealth": 2670,
+          "endMana": 409,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 23,
+          "enemyRemaining": 0,
+          "endHealth": 2670,
+          "endMana": 409,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_ashmaw",
+      "floor": 1,
+      "promoted": false,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "necromancer",
+      "wins": 2,
+      "remaining": [
+        2670,
+        2670
+      ],
+      "losses": [],
+      "casts": 0,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 20,
+          "enemyRemaining": 0,
+          "endHealth": 2670,
+          "endMana": 691,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 17,
+          "enemyRemaining": 0,
+          "endHealth": 2670,
+          "endMana": 691,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_ashmaw",
+      "floor": 1,
+      "promoted": false,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "paladin",
+      "wins": 2,
+      "remaining": [
+        2690,
+        2690
+      ],
+      "losses": [],
+      "casts": 0,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 17,
+          "enemyRemaining": 0,
+          "endHealth": 2690,
+          "endMana": 528,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 16,
+          "enemyRemaining": 0,
+          "endHealth": 2690,
+          "endMana": 528,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_ashmaw",
+      "floor": 1,
+      "promoted": true,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "assassin",
+      "wins": 2,
+      "remaining": [
+        2780,
+        2780
+      ],
+      "losses": [],
+      "casts": 6,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 11,
+          "enemyRemaining": 0,
+          "endHealth": 2780,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 11,
+          "enemyRemaining": 0,
+          "endHealth": 2780,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_ashmaw",
+      "floor": 1,
+      "promoted": true,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "warrior",
+      "wins": 2,
+      "remaining": [
+        2810,
+        2810
+      ],
+      "losses": [],
+      "casts": 8,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 17,
+          "enemyRemaining": 0,
+          "endHealth": 2810,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 1,
+          "mpPots": 0,
+          "potionGold": 805,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 14,
+          "enemyRemaining": 0,
+          "endHealth": 2810,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_ashmaw",
+      "floor": 1,
+      "promoted": true,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "mage",
+      "wins": 2,
+      "remaining": [
+        2770,
+        2770
+      ],
+      "losses": [],
+      "casts": 6,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 12,
+          "enemyRemaining": 0,
+          "endHealth": 2770,
+          "endMana": 759,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 12,
+          "enemyRemaining": 0,
+          "endHealth": 2770,
+          "endMana": 759,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_ashmaw",
+      "floor": 1,
+      "promoted": true,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "ranger",
+      "wins": 2,
+      "remaining": [
+        2790,
+        2790
+      ],
+      "losses": [],
+      "casts": 8,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 14,
+          "enemyRemaining": 0,
+          "endHealth": 2790,
+          "endMana": 409,
+          "levelAfter": 96,
+          "hpPots": 1,
+          "mpPots": 0,
+          "potionGold": 805,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 13,
+          "enemyRemaining": 0,
+          "endHealth": 2790,
+          "endMana": 409,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_ashmaw",
+      "floor": 1,
+      "promoted": true,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "necromancer",
+      "wins": 2,
+      "remaining": [
+        2790,
+        2790
+      ],
+      "losses": [],
+      "casts": 7,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 16,
+          "enemyRemaining": 0,
+          "endHealth": 2790,
+          "endMana": 751,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 15,
+          "enemyRemaining": 0,
+          "endHealth": 2790,
+          "endMana": 751,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_ashmaw",
+      "floor": 1,
+      "promoted": true,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "paladin",
+      "wins": 2,
+      "remaining": [
+        2810,
+        2810
+      ],
+      "losses": [],
+      "casts": 6,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 13,
+          "enemyRemaining": 0,
+          "endHealth": 2810,
+          "endMana": 556,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 13,
+          "enemyRemaining": 0,
+          "endHealth": 2810,
+          "endMana": 556,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    }
+  ],
+  "soulreaver": [
+    {
+      "areaIndex": 6,
+      "enemy": "demon_soulreaver",
+      "floor": 2,
+      "promoted": false,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "assassin",
+      "wins": 2,
+      "remaining": [
+        2660,
+        2660
+      ],
+      "losses": [],
+      "casts": 0,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 23,
+          "enemyRemaining": 0,
+          "endHealth": 2660,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 23,
+          "enemyRemaining": 0,
+          "endHealth": 2660,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_soulreaver",
+      "floor": 2,
+      "promoted": false,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "warrior",
+      "wins": 2,
+      "remaining": [
+        2690,
+        2690
+      ],
+      "losses": [],
+      "casts": 0,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 27,
+          "enemyRemaining": 0,
+          "endHealth": 2690,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 28,
+          "enemyRemaining": 0,
+          "endHealth": 2690,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_soulreaver",
+      "floor": 2,
+      "promoted": false,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "mage",
+      "wins": 2,
+      "remaining": [
+        2650,
+        2650
+      ],
+      "losses": [],
+      "casts": 0,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 19,
+          "enemyRemaining": 0,
+          "endHealth": 2650,
+          "endMana": 699,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 19,
+          "enemyRemaining": 0,
+          "endHealth": 2650,
+          "endMana": 699,
+          "levelAfter": 96,
+          "hpPots": 1,
+          "mpPots": 0,
+          "potionGold": 805,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_soulreaver",
+      "floor": 2,
+      "promoted": false,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "ranger",
+      "wins": 1,
+      "remaining": [
+        2670
+      ],
+      "losses": [
+        87
+      ],
+      "casts": 0,
+      "details": [
+        {
+          "trial": 1,
+          "status": "defeat",
+          "turns": 26,
+          "enemyRemaining": 87,
+          "endHealth": 0,
+          "endMana": 11,
+          "levelAfter": 95,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 28,
+          "enemyRemaining": 0,
+          "endHealth": 2670,
+          "endMana": 409,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_soulreaver",
+      "floor": 2,
+      "promoted": false,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "necromancer",
+      "wins": 2,
+      "remaining": [
+        2670,
+        2670
+      ],
+      "losses": [],
+      "casts": 0,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 25,
+          "enemyRemaining": 0,
+          "endHealth": 2670,
+          "endMana": 691,
+          "levelAfter": 96,
+          "hpPots": 1,
+          "mpPots": 0,
+          "potionGold": 805,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 21,
+          "enemyRemaining": 0,
+          "endHealth": 2670,
+          "endMana": 691,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_soulreaver",
+      "floor": 2,
+      "promoted": false,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "paladin",
+      "wins": 2,
+      "remaining": [
+        2690,
+        2690
+      ],
+      "losses": [],
+      "casts": 0,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 25,
+          "enemyRemaining": 0,
+          "endHealth": 2690,
+          "endMana": 528,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 19,
+          "enemyRemaining": 0,
+          "endHealth": 2690,
+          "endMana": 528,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 1,
+          "potionGold": 605,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_soulreaver",
+      "floor": 2,
+      "promoted": true,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "assassin",
+      "wins": 2,
+      "remaining": [
+        2780,
+        2780
+      ],
+      "losses": [],
+      "casts": 6,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 16,
+          "enemyRemaining": 0,
+          "endHealth": 2780,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 15,
+          "enemyRemaining": 0,
+          "endHealth": 2780,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 1,
+          "mpPots": 0,
+          "potionGold": 805,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_soulreaver",
+      "floor": 2,
+      "promoted": true,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "warrior",
+      "wins": 2,
+      "remaining": [
+        2810,
+        2810
+      ],
+      "losses": [],
+      "casts": 8,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 22,
+          "enemyRemaining": 0,
+          "endHealth": 2810,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 21,
+          "enemyRemaining": 0,
+          "endHealth": 2810,
+          "endMana": 401,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_soulreaver",
+      "floor": 2,
+      "promoted": true,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "mage",
+      "wins": 2,
+      "remaining": [
+        2770,
+        2770
+      ],
+      "losses": [],
+      "casts": 7,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 15,
+          "enemyRemaining": 0,
+          "endHealth": 2770,
+          "endMana": 759,
+          "levelAfter": 96,
+          "hpPots": 1,
+          "mpPots": 0,
+          "potionGold": 805,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 16,
+          "enemyRemaining": 0,
+          "endHealth": 2770,
+          "endMana": 759,
+          "levelAfter": 96,
+          "hpPots": 1,
+          "mpPots": 0,
+          "potionGold": 805,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_soulreaver",
+      "floor": 2,
+      "promoted": true,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "ranger",
+      "wins": 2,
+      "remaining": [
+        2790,
+        2790
+      ],
+      "losses": [],
+      "casts": 8,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 19,
+          "enemyRemaining": 0,
+          "endHealth": 2790,
+          "endMana": 409,
+          "levelAfter": 96,
+          "hpPots": 2,
+          "mpPots": 0,
+          "potionGold": 1610,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 17,
+          "enemyRemaining": 0,
+          "endHealth": 2790,
+          "endMana": 409,
+          "levelAfter": 96,
+          "hpPots": 1,
+          "mpPots": 1,
+          "potionGold": 1410,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_soulreaver",
+      "floor": 2,
+      "promoted": true,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "necromancer",
+      "wins": 2,
+      "remaining": [
+        2790,
+        2790
+      ],
+      "losses": [],
+      "casts": 8,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 20,
+          "enemyRemaining": 0,
+          "endHealth": 2790,
+          "endMana": 751,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 17,
+          "enemyRemaining": 0,
+          "endHealth": 2790,
+          "endMana": 751,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    },
+    {
+      "areaIndex": 6,
+      "enemy": "demon_soulreaver",
+      "floor": 2,
+      "promoted": true,
+      "level": 95,
+      "enh": 8,
+      "gem": 2,
+      "cls": "paladin",
+      "wins": 2,
+      "remaining": [
+        2810,
+        2810
+      ],
+      "losses": [],
+      "casts": 8,
+      "details": [
+        {
+          "trial": 1,
+          "status": "victory",
+          "turns": 16,
+          "enemyRemaining": 0,
+          "endHealth": 2810,
+          "endMana": 556,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        },
+        {
+          "trial": 2,
+          "status": "victory",
+          "turns": 16,
+          "enemyRemaining": 0,
+          "endHealth": 2810,
+          "endMana": 556,
+          "levelAfter": 96,
+          "hpPots": 0,
+          "mpPots": 0,
+          "potionGold": 0,
+          "expectedEnhancementGold": 120231,
+          "gear": [
+            "frontier_tyrant_edge",
+            "frontier_gatekeepers_crown",
+            "frontier_hellforged_plate",
+            "frontier_archon_treads",
+            "frontier_riftseal_band",
+            "frontier_voidglass_heart"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Node 22.16.0. Reconstructed npm test: 354 passed / 0 failed. Focused ascension tests: 8 passed / 0 failed. Live HTTP promotion and roster readback passed on a fixture. Natural balance, Windows and three unavailable historical tests pending.

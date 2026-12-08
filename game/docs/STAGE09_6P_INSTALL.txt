@@ -1,0 +1,1 @@
+Intermediate checkpoint, no installation requested. Cumulative overlay from current approved world-map build. Stop server; back up game/data; extract at repository root; cd game; npm.cmd test; start only if tests pass. Never run db:init. Version 0.9.5-map.20; schema 33.

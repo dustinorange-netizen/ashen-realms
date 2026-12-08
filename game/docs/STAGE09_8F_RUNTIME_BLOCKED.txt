@@ -1,0 +1,1 @@
+Cumulative overlay is not standalone. src/auth.mjs and migrations/001_foundation.sql are absent. Full runtime, full migration chain, live HTTP integration and gameplay balancing not run at this stage. Previous failed attempts documented in Stage 09.8E. Renderer is isolated fixture with synthetic states and stub navigation. No installation requested.

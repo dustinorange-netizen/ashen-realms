@@ -1,0 +1,1 @@
+Stop server and privately back up game/data. Extract this cumulative ZIP into repository root. cd game; verify 0.9.5-skills.19; npm.cmd test (319 expected); npm.cmd start; Ctrl+F5. Schema 21 unchanged; included prior migrations apply from schema 19/20. Never db:init. Cumulative from skills.5.

@@ -1,0 +1,54 @@
+{
+  "baseline": "Ashen_Realms_STAGE09_8B_CUMULATIVE_DEMON_ART_PATCH.zip",
+  "baseline_files": 562,
+  "previous_art_count": 249,
+  "preserved_art": 244,
+  "preserved_migrations": 24,
+  "replaced_cards": {
+    "game/public/art/card-demon_ashmaw-collector.webp": {
+      "before": "f5462e9d7a9466d6fedbf230c9c02dfc2733613860642af5c167b1dca342d02f",
+      "after": "9eb875b353e203a0520cc15b01d628ff9a00622c80130c84578c70aca58442f4"
+    },
+    "game/public/art/card-demon_bloodweaver-collector.webp": {
+      "before": "e875f613d77c27a78d4d1b69b29d42bd28cb04e42cd9ea71743c88d071c28afa",
+      "after": "8d351a7a30609ae5a07e92e5c4ae9366fb7743ba0163fa723844e83d7022b395"
+    },
+    "game/public/art/card-demon_iron_tyrant-collector.webp": {
+      "before": "97003dc7b087542bbe2a91340ee8c579253c5eb569b8aefc00ca4c75184ec10a",
+      "after": "54953c5965d397855a60fa65ab22e7534692ad44e85b6720d437306224fa4c26"
+    },
+    "game/public/art/card-demon_soulreaver-collector.webp": {
+      "before": "c4a6985b171b2c226b7cd6daf24bebd7b8c6e6e4936381b0cf44b154b913da8f",
+      "after": "dffec1bd1dc2b98e007cbdd06d5727dcecd1d981ef9aa4dba64ed069a519bad9"
+    },
+    "game/public/art/card-demon_trial_sovereign-collector.webp": {
+      "before": "14bf0df6a2bebe5832f7fb415527c8853bd297ce24eb9dbf7e99ead94dd9a90e",
+      "after": "608e0a8ee4a18e9b88505547327bd6f7366b525d65b870b165aeee3a5ba466b0"
+    }
+  },
+  "new_environment": {
+    "game/public/art/area-demon_trials-premium.webp": "25c5899fd75d342087b88e975c549becde3aff5b275e0c5d81711a33cc4f9b46"
+  },
+  "changed_before_logs": [
+    "game/package.json",
+    "game/public/app.js",
+    "game/public/art/card-demon_ashmaw-collector.webp",
+    "game/public/art/card-demon_bloodweaver-collector.webp",
+    "game/public/art/card-demon_iron_tyrant-collector.webp",
+    "game/public/art/card-demon_soulreaver-collector.webp",
+    "game/public/art/card-demon_trial_sovereign-collector.webp",
+    "game/public/index.html",
+    "game/public/style.css",
+    "game/src/server.mjs",
+    "game/test/stage097k_descent_battlefield.test.mjs",
+    "game/test/stage097l_gate_fixture.test.mjs",
+    "game/test/stage097n_gate_environment.test.mjs",
+    "game/test/stage098b_demon_art.test.mjs"
+  ],
+  "added_before_logs": [
+    "game/docs/STAGE09_8C_FOCUSED_TEST_RESULTS.txt",
+    "game/public/art/area-demon_trials-premium.webp",
+    "game/test/stage098c_demon_environment.test.mjs"
+  ],
+  "removed": []
+}

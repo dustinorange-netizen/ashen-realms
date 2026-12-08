@@ -1,0 +1,1 @@
+INTERMEDIATE CHECKPOINT — NO INSTALL REQUESTED. Once batch approved, stop server, back up game/data, overlay ZIP at repository root, npm.cmd test from game, start only on green. Never db:init. Expected version 0.9.5-map.9, schema 28.

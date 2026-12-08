@@ -1,0 +1,1 @@
+Stage 09.5e.15 — cumulative overlay from skills.5 through skills.14. Stop server, back up current game/data privately, extract at repository root, not game/. Verify package version 0.9.5-skills.15; cd game; npm.cmd test (309 expected); npm.cmd start; Ctrl+F5. Never db:init. No schema or save changes.

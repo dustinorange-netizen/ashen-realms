@@ -1,0 +1,158 @@
+[
+  {
+    "level": 42,
+    "cls": "assassin",
+    "wins": 5,
+    "remaining": [
+      161,
+      618,
+      266,
+      893,
+      442
+    ],
+    "losses": []
+  },
+  {
+    "level": 42,
+    "cls": "warrior",
+    "wins": 5,
+    "remaining": [
+      116,
+      378,
+      219,
+      746,
+      204
+    ],
+    "losses": []
+  },
+  {
+    "level": 42,
+    "cls": "mage",
+    "wins": 5,
+    "remaining": [
+      239,
+      790,
+      527,
+      986,
+      804
+    ],
+    "losses": []
+  },
+  {
+    "level": 42,
+    "cls": "ranger",
+    "wins": 5,
+    "remaining": [
+      86,
+      447,
+      282,
+      723,
+      650
+    ],
+    "losses": []
+  },
+  {
+    "level": 42,
+    "cls": "necromancer",
+    "wins": 5,
+    "remaining": [
+      826,
+      1046,
+      926,
+      1069,
+      1056
+    ],
+    "losses": []
+  },
+  {
+    "level": 42,
+    "cls": "paladin",
+    "wins": 5,
+    "remaining": [
+      719,
+      1052,
+      1050,
+      1068,
+      1050
+    ],
+    "losses": []
+  },
+  {
+    "level": 48,
+    "cls": "assassin",
+    "wins": 5,
+    "remaining": [
+      632,
+      1052,
+      504,
+      912,
+      693
+    ],
+    "losses": []
+  },
+  {
+    "level": 48,
+    "cls": "warrior",
+    "wins": 5,
+    "remaining": [
+      288,
+      835,
+      837,
+      920,
+      898
+    ],
+    "losses": []
+  },
+  {
+    "level": 48,
+    "cls": "mage",
+    "wins": 5,
+    "remaining": [
+      632,
+      954,
+      1004,
+      1043,
+      1003
+    ],
+    "losses": []
+  },
+  {
+    "level": 48,
+    "cls": "ranger",
+    "wins": 5,
+    "remaining": [
+      465,
+      790,
+      1024,
+      881,
+      1023
+    ],
+    "losses": []
+  },
+  {
+    "level": 48,
+    "cls": "necromancer",
+    "wins": 5,
+    "remaining": [
+      1212,
+      1063,
+      839,
+      1217,
+      1025
+    ],
+    "losses": []
+  },
+  {
+    "level": 48,
+    "cls": "paladin",
+    "wins": 5,
+    "remaining": [
+      1197,
+      1138,
+      1051,
+      1222,
+      961
+    ],
+    "losses": []
+  }
+]

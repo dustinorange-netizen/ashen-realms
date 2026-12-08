@@ -1,0 +1,315 @@
+{
+  "campaign": [
+    {
+      "name": "Introduction",
+      "encounters": 5,
+      "xp": 270,
+      "gold": 104,
+      "cumulativeXp": 270,
+      "cumulativeGold": 104,
+      "level": 2,
+      "remainingXp": 170
+    },
+    {
+      "name": "The Blackened Treeline",
+      "encounters": 5,
+      "xp": 656,
+      "gold": 273,
+      "cumulativeXp": 926,
+      "cumulativeGold": 377,
+      "level": 4,
+      "remainingXp": 326
+    },
+    {
+      "name": "The Drowned Hollow",
+      "encounters": 5,
+      "xp": 860,
+      "gold": 359,
+      "cumulativeXp": 1786,
+      "cumulativeGold": 736,
+      "level": 6,
+      "remainingXp": 286
+    },
+    {
+      "name": "Scavengers in the Ruins",
+      "encounters": 5,
+      "xp": 1063,
+      "gold": 444,
+      "cumulativeXp": 2849,
+      "cumulativeGold": 1180,
+      "level": 8,
+      "remainingXp": 49
+    },
+    {
+      "name": "Briars and Bone",
+      "encounters": 5,
+      "xp": 1266,
+      "gold": 530,
+      "cumulativeXp": 4115,
+      "cumulativeGold": 1710,
+      "level": 9,
+      "remainingXp": 515
+    },
+    {
+      "name": "The Forgotten Barrow",
+      "encounters": 5,
+      "xp": 1514,
+      "gold": 634,
+      "cumulativeXp": 5629,
+      "cumulativeGold": 2344,
+      "level": 11,
+      "remainingXp": 129
+    },
+    {
+      "name": "Frostveil Pass",
+      "encounters": 5,
+      "xp": 2730,
+      "gold": 1045,
+      "cumulativeXp": 8359,
+      "cumulativeGold": 3389,
+      "level": 13,
+      "remainingXp": 559
+    },
+    {
+      "name": "Shattered Glacier",
+      "encounters": 5,
+      "xp": 5670,
+      "gold": 2150,
+      "cumulativeXp": 14029,
+      "cumulativeGold": 5539,
+      "level": 17,
+      "remainingXp": 429
+    },
+    {
+      "name": "Winter Citadel",
+      "encounters": 5,
+      "xp": 12020,
+      "gold": 4410,
+      "cumulativeXp": 26049,
+      "cumulativeGold": 9949,
+      "level": 23,
+      "remainingXp": 749
+    },
+    {
+      "name": "Ashen Fissures",
+      "encounters": 5,
+      "xp": 18000,
+      "gold": 6150,
+      "cumulativeXp": 44049,
+      "cumulativeGold": 16099,
+      "level": 30,
+      "remainingXp": 549
+    },
+    {
+      "name": "Obsidian Descent",
+      "encounters": 5,
+      "xp": 28950,
+      "gold": 9650,
+      "cumulativeXp": 72999,
+      "cumulativeGold": 25749,
+      "level": 38,
+      "remainingXp": 2699
+    },
+    {
+      "name": "Abyssal Gate",
+      "encounters": 5,
+      "xp": 44350,
+      "gold": 14550,
+      "cumulativeXp": 117349,
+      "cumulativeGold": 40299,
+      "level": 48,
+      "remainingXp": 4549
+    }
+  ],
+  "tower30": {
+    "xp": 20670,
+    "gold": 8460
+  },
+  "combinedWithTower30": {
+    "xp": 138019,
+    "gold": 48759,
+    "level": 53,
+    "remainingXp": 219
+  },
+  "xpTargets": [
+    {
+      "level": 55,
+      "xp": 148500,
+      "gapAfterCampaign": 31151,
+      "gapAfterTower30": 10481
+    },
+    {
+      "level": 75,
+      "xp": 277500,
+      "gapAfterCampaign": 160151,
+      "gapAfterTower30": 139481
+    },
+    {
+      "level": 85,
+      "xp": 357000,
+      "gapAfterCampaign": 239651,
+      "gapAfterTower30": 218981
+    },
+    {
+      "level": 95,
+      "xp": 446500,
+      "gapAfterCampaign": 329151,
+      "gapAfterTower30": 308481
+    },
+    {
+      "level": 100,
+      "xp": 495000,
+      "gapAfterCampaign": 377651,
+      "gapAfterTower30": 356981
+    }
+  ],
+  "starterGear": 395,
+  "enhancement": [
+    {
+      "rank": 5,
+      "common": 10154,
+      "rare": 19187,
+      "epic": 27085,
+      "legendary": 36118
+    },
+    {
+      "rank": 8,
+      "common": 33804,
+      "rare": 63872,
+      "epic": 90163,
+      "legendary": 120231
+    },
+    {
+      "rank": 10,
+      "common": 66488,
+      "rare": 125614,
+      "epic": 177327,
+      "legendary": 236453
+    },
+    {
+      "rank": 15,
+      "common": 490004,
+      "rare": 925633,
+      "epic": 1306749,
+      "legendary": 1742378
+    }
+  ],
+  "hunts": [
+    {
+      "level": 55,
+      "enemyLevel": 50,
+      "xp": 3255,
+      "gold": 1086,
+      "healthPotion": 485,
+      "manaPotion": 365,
+      "netOneHealth": 601,
+      "netOneOfEach": 236
+    },
+    {
+      "level": 75,
+      "enemyLevel": 70,
+      "xp": 4930,
+      "gold": 1590,
+      "healthPotion": 645,
+      "manaPotion": 485,
+      "netOneHealth": 945,
+      "netOneOfEach": 460
+    },
+    {
+      "level": 95,
+      "enemyLevel": 90,
+      "xp": 6330,
+      "gold": 1990,
+      "healthPotion": 805,
+      "manaPotion": 605,
+      "netOneHealth": 1185,
+      "netOneOfEach": 580
+    }
+  ],
+  "vaultTiers": [
+    {
+      "tierId": "normal",
+      "label": "Normal",
+      "id": "vault_crystal_sentinel",
+      "name": "Crystal Sentinel",
+      "level": 15,
+      "health": 400,
+      "attack": 32,
+      "defense": 10,
+      "evasion": 0.06,
+      "xp": 120,
+      "gold": 80,
+      "dropRanks": [
+        1,
+        1
+      ]
+    },
+    {
+      "tierId": "hard",
+      "label": "Hard",
+      "id": "vault_geode_guardian",
+      "name": "Geode Guardian",
+      "level": 32,
+      "health": 1300,
+      "attack": 90,
+      "defense": 28,
+      "evasion": 0.09,
+      "xp": 350,
+      "gold": 200,
+      "dropRanks": [
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "tierId": "elite",
+      "label": "Elite",
+      "id": "vault_prismatic_colossus",
+      "name": "Prismatic Colossus",
+      "level": 48,
+      "health": 3200,
+      "attack": 150,
+      "defense": 52,
+      "evasion": 0.11,
+      "xp": 650,
+      "gold": 350,
+      "dropRanks": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    }
+  ],
+  "gemFusion": [
+    {
+      "rank": 1,
+      "oneStarEquivalent": 1,
+      "sixPieces": 6
+    },
+    {
+      "rank": 2,
+      "oneStarEquivalent": 3,
+      "sixPieces": 18
+    },
+    {
+      "rank": 3,
+      "oneStarEquivalent": 9,
+      "sixPieces": 54
+    },
+    {
+      "rank": 4,
+      "oneStarEquivalent": 27,
+      "sixPieces": 162
+    },
+    {
+      "rank": 5,
+      "oneStarEquivalent": 81,
+      "sixPieces": 486
+    }
+  ]
+}

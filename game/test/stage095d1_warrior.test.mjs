@@ -26,9 +26,42 @@ test('Warrior normal/special/combo/final strike select real pose files; repeat p
  assert.equal(fn('Hero','idle','none','active',false).src,'/art/hero-warrior-guard.png');reduced=true;assert.equal(fn('Hero','attack','basic','active',true).src,'/art/hero-warrior-guard.png');assert.match(css,/warrior-pose\[data-keyframes="true"\].*animation:none!important/);
  assert.match(app,/else if\(kind==='hero'&&id==='warrior'\)/);
 });
+test('Confirmed Warrior techniques select separate one-shot animations for a hit, miss, and finishing blow',()=>{
+ const image=(src,alt,cls,fallback)=>({src,alt,cls,fallback,dataset:{}});
+ const section=(a,b)=>app.slice(app.indexOf(a),app.indexOf(b));
+ const {deriveBattleBeat,makeWarriorPose}=runInNewContext(
+  section('const abilityFx =','const assassinPoseFiles')+
+  section('function makeWarriorPose(','function makeMagePose(')+
+  section('function damageFrom(','function addBattleAtmosphere(')+
+  '\n;({deriveBattleBeat,makeWarriorPose})',
+  {image,window:{matchMedia:()=>({matches:false})}}
+ );
+ for(const [id,name,file] of [
+  ['shieldbreaker','Shieldbreaker','shieldbreaker-full'],
+  ['guarded_slash','Guarded Slash','guarded-slash-full']
+ ]){
+  const asset=chunks(png(file));
+  const meta=asset.find(c=>c.name==='acTL').data;
+  assert.ok(meta.readUInt32BE(0)>=4);
+  assert.equal(meta.readUInt32BE(4),1);
+  for(const [status,lastEvents] of [
+   ['active',[name+' deals 19 damage.','Ash Wolf hits you for 3 damage.']],
+   ['active',[name+' misses.']],
+   ['victory',[name+' deals 19 damage.']]
+  ]){
+   const beat=deriveBattleBeat({status,lastEvents,enemy:{name:'Ash Wolf'}},{id,name},true);
+   assert.equal(beat.effectId,id);
+   const pose=makeWarriorPose('Hero',beat.heroMotion,beat.abilityId,status,true,beat.effectId);
+   assert.ok(pose.src.startsWith('/art/hero-warrior-'+file+'.png?play='));
+   assert.equal(pose.alt,'Hero '+name);
+   assert.match(pose.fallback,/hero-warrior-shieldbreaker\.png\?play=/);
+  }
+ }
+ assert.notDeepEqual(png('shieldbreaker-full'),png('guarded-slash-full'));
+});
 test('Live HTTP serves exact Warrior guard and animated PNG bytes including playback query',{timeout:30000},async()=>{
  const dir=mkdtempSync(join(tmpdir(),'ashen-warrior-'));let child;
  try{for(const part of ['src','public','migrations'])cpSync(new URL('../'+part,import.meta.url),join(dir,part),{recursive:true});const socket=createServer();socket.listen(0,'127.0.0.1');await once(socket,'listening');const port=socket.address().port;await new Promise(r=>socket.close(r));child=spawn(process.execPath,[join(dir,'src','server.mjs')],{env:{...process.env,ASHEN_LOCAL_PORT:String(port)},stdio:['ignore','pipe','pipe']});let output='';child.stdout.on('data',c=>output+=c);child.stderr.on('data',c=>output+=c);const origin=`http://127.0.0.1:${port}`;let ready=false;for(let i=0;i<100;i++){try{ready=(await fetch(origin+'/api/health')).ok;}catch{}if(ready||child.exitCode!==null)break;await delay(80);}assert.ok(ready,output);
- for(const name of ['guard','swing','shieldbreaker']){const r=await fetch(`${origin}/art/hero-warrior-${name}.png?play=1`);assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'image/png');assert.deepEqual(Buffer.from(await r.arrayBuffer()),png(name));}
+ for(const name of ['guard','swing','shieldbreaker','shieldbreaker-full','guarded-slash-full']){const r=await fetch(`${origin}/art/hero-warrior-${name}.png?play=1`);assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'image/png');assert.deepEqual(Buffer.from(await r.arrayBuffer()),png(name));}
  }finally{if(child&&child.exitCode===null){const done=once(child,'exit');child.kill();await done;}rmSync(dir,{recursive:true,force:true});}
 });

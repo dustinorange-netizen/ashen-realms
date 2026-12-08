@@ -36,7 +36,7 @@ test('repeatable hunts and Ashen Camp remain separate accessible tabs',()=>{
  const tabs=app.slice(app.indexOf('function renderAdventureTabs'),app.indexOf('function renderBattleEncounter'));
  assert.match(tabs,/id:'hunts',label:'Repeatable Hunts'/);
  assert.match(tabs,/id:'camp',label:'Ashen Camp'/);
- assert.match(app,/function renderRepeatableHunts\(panel,data\)/);
+ assert.match(app,/function renderRepeatableHunts\(panel,data,difficulty=/);
  assert.match(app,/function renderCampTab\(panel,data\)/);
  assert.match(app,/const services=renderCampServices\(panel,data\)/);
  assert.match(app,/renderCampHub\(panel,data,state.destination,redraw\)/);
